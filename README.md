@@ -3,7 +3,7 @@
 classDiagram
 
     class Character {
-        <<sealed abstract>>
+        <<sealed_abstract>>
         -name : String;
         -gender : char;
         -age : int;
@@ -77,7 +77,7 @@ classDiagram
     Character <|-- Humanoid
     Character <|-- Creature
     
-    Food {
+    class BasicFood {
         <<enumeration>>
         BISCUITS,
         HOT CHOCOLATE,
@@ -92,7 +92,7 @@ classDiagram
     }
 
     class Food {
-        <<sealed interface>>
+        <<sealed_interface>>
         #getNutritionalValue() int
     }
 
@@ -167,7 +167,7 @@ classDiagram
     }
 
     class Building {
-        <<sealed abstract>>
+        <<sealed_abstract>>
         -double area;
         -int capacity;
         -Cleanliness cleanliness;
