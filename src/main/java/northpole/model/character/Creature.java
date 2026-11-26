@@ -4,4 +4,8 @@ package northpole.model.character;
 
 public abstract sealed class Creature extends GameCharacter
         permits Reindeer, Werewolf, LivingSnowman, NorthSpirit {
+
+    protected Creature(String name, char gender, int age) {
+        super(name, gender, age);
+    }
 }
