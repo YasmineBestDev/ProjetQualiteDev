@@ -2,7 +2,7 @@
 ```mermaid
 classDiagram
 
-    class Character {
+    class GameCharacter {
         <<sealed_abstract>>
         -name : String;
         -gender : char;
@@ -12,34 +12,35 @@ classDiagram
         -isResting : boolean;
         -isNoisy: boolean;
         -christmasMagicMetric : int;
-        #makeASound() String;
-        #move() void;
-        #eat() void;
-        #rest() void;
-        #workOut() void;
-        #increaseChristmasMagic() void;
-        #decreaseChristmasMagic() void;
-        #performsActivity() void;
+        +makeASound() String
+        +move() void
+        +eat(Food food) void
+        +rest() void
+        +becomeActive() void
+        +increaseChristmasMagic(int amount) void
+        +decreaseChristmasMagic(int amount) void
+        +performActivity() void
     }
 
     class Humanoid {
-
+        <<sealed_abstract>>
     }
 
     class Elf {
-
+        <<final>>
     }
 
     class PostmanElf {
-
+        <<final>>
     }
 
     class ChristmasFairy {
-
+        <<final>>
     }
 
     class VisitingChild {
-
+        <<final>>
+        +increaseChristmasMagic(int amount) void
     }
 
     Humanoid <|-- Elf
@@ -48,25 +49,28 @@ classDiagram
     Humanoid <|-- VisitingChild
 
     class Creature {
-
+        <<sealed_abstract>>
     }
 
     Creature ..> Humanoid : devours
 
     class Reindeer {
-
+        <<final>>
     }
 
     class Werewolf {
-
+        <<final>>
     }
 
     class LivingSnowman {
+        <<final>>
+        -int timeIndoors
+        +melt() void
 
     }
 
     class NorthSpirit {
-
+        <<final>>
     }
 
     Creature <|-- Reindeer
@@ -74,36 +78,40 @@ classDiagram
     Creature <|-- LivingSnowman
     Creature <|-- NorthSpirit
 
-    Character <|-- Humanoid
-    Character <|-- Creature
+    GameCharacter <|-- Humanoid
+    GameCharacter <|-- Creature
     
     class BasicFood {
         <<enumeration>>
         BISCUITS,
-        HOT CHOCOLATE,
+        HOT_CHOCOLATE,
         MARSHMALLOWS,
         OATMEAL
+        -int nutritionalValue
+        +getNutritionalValue() int
     }
 
     class Sweet {
         <<enumeration>>
-        CANDY CANE,
+        CANDY_CANE,
         CANDY
+        -int nutritionalValue
+        +getNutritionalValue() int
     }
 
     class Food {
         <<sealed_interface>>
-        #getNutritionalValue() int
+        +getNutritionalValue() int
     }
 
     Food <|.. BasicFood
     Food <|.. Sweet
     
-    Character --> Food: eats
+    GameCharacter ..> Food: eats
 
     class Entertainable {
         <<interface>>
-        #entertain() void;
+        +entertain() void;
     }
 
     Entertainable <|.. Elf
@@ -111,7 +119,7 @@ classDiagram
 
     class Worker {
         <<interface>>
-        #work() void;
+        +work() void;
     }
 
     Worker <|.. Elf
@@ -120,7 +128,7 @@ classDiagram
 
     class FantasticBeing {
         <<interface>>
-        #behaveFantastically() void;
+        +behaveFantastically() void;
     }
 
     FantasticBeing <|.. Elf
@@ -134,24 +142,25 @@ classDiagram
     }
 
     class PranksterState {
-
+        +prank() Prank
     }
 
     class NormalState {
 
     }
-
+    Elf --> ElfState
     ElfState <|.. PranksterState
     ElfState <|.. NormalState
 
 
     class Prank {
         <<enumeration>>
-        MAGIC MILK,
+        MAGIC_MILK,
         SOCK_SOUP,
         ROLLED_TOILET_PAPER,
         GOOGLY_EYES,
         ZIP_LINE
+        -int magicEffect
     }
 
     PranksterState --> Prank
@@ -165,18 +174,26 @@ classDiagram
         +trigger(List~Building~ buildings)
         ~computeDevourChance(Humanoid, Creature) double
     }
+    FuneralEncounter ..> Building
+    FuneralEncounter ..> Humanoid
+    FuneralEncounter ..> Creature
 
-    class Building {
+class Building {
         <<sealed_abstract>>
         -double area;
         -int capacity;
         -Cleanliness cleanliness;
         -int numberOfCharacters;
-        -List~Character~ characters;
-        #toString() String;
-        #welcome() void;
-        #clean() void;
-    }
+        -List~GameCharacter~ characters;
+        +toString() String
+        +welcome(GameCharacter c) void
+        +clean() void
+        +canAccept(GameCharacter c) boolean
+        +leave(GameCharacter c) void
+        +isOpen() boolean
+        +canBeMaintained() boolean
+        +runActivities() void
+}
 
     class Cleanliness {
         <<enumeration>>
@@ -192,6 +209,9 @@ classDiagram
     }
 
     class ClockTower {
+        +getTotalMagic() int
+        +getTime() String
+        
 
     }
 
@@ -200,7 +220,7 @@ classDiagram
     }
 
     class Enclosure {
-
+        -boolean open
     }
 
     class CandyShop {
@@ -228,7 +248,10 @@ classDiagram
     }
 
     class Reserve {
-
+        -Map~Food,Integer~ stock
+        -int maxQuantity
+        +addFood(Food food, int quantity) void
+        +takeFood(Food food) boolean
     }
 
     Building <|-- SantaHouse
@@ -242,7 +265,8 @@ classDiagram
     Building <|-- ToyShop
     Building <|-- Playground
     Building <|-- Reserve
-
+    CandyShop ..> Reserve
+    
     class SantaClaus {
         <<singleton>>
         -SantaClaus INSTANCE$
@@ -250,17 +274,30 @@ classDiagram
         +getInstance()$ SantaClaus
         +examine(Building building)
         +requestMaintenance(Building building)
-        +transfer(Character character, Building from, Building to)
+        +transfer(GameCharacter character, Building from, Building to)
     }
 
     class SantaVillage {
-        -SantaClaus INSTANCE$
+        -SantaClaus santaClaus
         -maxArea double;
         -maxCapacity int;
-        
+        -List~Building~ buildings
+        -int winThreshold
+        -int loseThreshold
+        +main(String[] args)$ void
+        +displayCharacterCount() void
+        +displayAllCharacters() void
     }
 
+SantaVillage "1" --> "*" Building
+SantaVillage --> SantaClaus
+Building "1" --> "*" GameCharacter
 
+    class Menu {
+        +display() void
+        +readChoice() int
+        }
+        Menu ..> SantaClaus
 
 
 
