@@ -4,22 +4,22 @@ classDiagram
 
     class Character {
         <<sealed_abstract>>
-        -name : String;
-        -gender : char;
-        -age : int;
-        -hungerMetric : int;
-        -tirednessMetric : int;
-        -isResting : boolean;
-        -isNoisy: boolean;
-        -christmasMagicMetric : int;
-        #makeASound() String;
-        #move() void;
-        #eat() void;
-        #rest() void;
-        #workOut() void;
-        #increaseChristmasMagic() void;
-        #decreaseChristmasMagic() void;
-        #performsActivity() void;
+        -name String
+        -gender char
+        -age int
+        -hungerMetric int
+        -tirednessMetric int
+        -isResting boolean
+        -isNoisy boolean
+        -christmasMagicMetric int
+        +makeASound() String
+        +move() void
+        +eat() void
+        +rest() void
+        +workOut() void
+        +increaseChristmasMagic() void
+        +decreaseChristmasMagic() void
+        +performsActivity() void
     }
 
     class Humanoid {
@@ -93,7 +93,7 @@ classDiagram
 
     class Food {
         <<sealed_interface>>
-        #getNutritionalValue() int
+        +getNutritionalValue() int
     }
 
     Food <|.. BasicFood
@@ -103,7 +103,7 @@ classDiagram
 
     class Entertainable {
         <<interface>>
-        #entertain() void;
+        +entertain() void
     }
 
     Entertainable <|.. Elf
@@ -111,7 +111,7 @@ classDiagram
 
     class Worker {
         <<interface>>
-        #work() void;
+        +work() void
     }
 
     Worker <|.. Elf
@@ -120,7 +120,7 @@ classDiagram
 
     class FantasticBeing {
         <<interface>>
-        #behaveFantastically() void;
+        +behaveFantastically() void
     }
 
     FantasticBeing <|.. Elf
@@ -162,20 +162,20 @@ classDiagram
         -double WEREWOLF_MULTIPLIER$
         -int WITNESS_MAGIC_LOSS$
         -Random random
-        +trigger(List~Building~ buildings)
+        +trigger(List~Building~ buildings) void
         ~computeDevourChance(Humanoid, Creature) double
     }
 
     class Building {
         <<sealed_abstract>>
-        -double area;
-        -int capacity;
-        -Cleanliness cleanliness;
-        -int numberOfCharacters;
-        -List~Character~ characters;
-        #toString() String;
-        #welcome() void;
-        #clean() void;
+        -double area
+        -int capacity
+        -Cleanliness cleanliness
+        -int numberOfCharacters
+        -List~Character~ characters
+        +toString() String
+        +welcome() void
+        +clean() void
     }
 
     class Cleanliness {
@@ -245,7 +245,7 @@ classDiagram
 
     class SantaClaus {
         <<singleton>>
-        -SantaClaus INSTANCE$
+        -INSTANCE$ SantaClaus
         -SantaClaus()
         +getInstance()$ SantaClaus
         +examine(Building building)
@@ -255,15 +255,23 @@ classDiagram
 
     class SantaVillage {
         -SantaClaus INSTANCE$
-        -maxArea double;
-        -maxCapacity int;
-        
+        -maxArea double
+        -maxCapacity int
+        -List~Building~ buildings
+        +displayNumberCharacters() void
+        +displayBuildingsCharacters() void
     }
 
-
-
-
-
+    class Main {
+        -MAX_ACTIONS: int
+        +main(String[] args) void
+        +hungerThread() void
+        +cleanlinessThread() void
+        +foodThread() void
+        +soundThread() void
+        +funeralThread() void
+        +userHandler() void
+    }
 
 ```
     
