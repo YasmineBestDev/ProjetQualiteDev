@@ -1,5 +1,7 @@
 package northpole.model.character;
-
+/**
+ * @author Adam Mankai
+ */
 /** A living being of the village that is not a humanoid. */
 
 public abstract sealed class Creature extends GameCharacter

@@ -1,7 +1,9 @@
 package northpole.model.character;
 
 import northpole.model.ability.Entertainable;
-
+/**
+ * @author Adam Mankai
+ */
 /** A child visiting the village*/
 
 public final class VisitingChild extends Humanoid implements Entertainable {

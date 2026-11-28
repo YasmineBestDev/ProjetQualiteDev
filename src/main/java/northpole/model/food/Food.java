@@ -1,8 +1,11 @@
 package northpole.model.food;
-
+/**
+ * @author Adam Mankai
+ */
 /**
  * Something a character can eat.
  */
+
 public sealed interface Food permits BasicFood, Sweet {
 
     /**

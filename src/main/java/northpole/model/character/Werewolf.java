@@ -1,7 +1,9 @@
 package northpole.model.character;
 import northpole.model.ability.FantasticBeing;
 
-
+/**
+ * @author Adam Mankai
+ */
 public final class Werewolf extends Creature implements  FantasticBeing {
     public Werewolf(String name, char gender, int age) {
         super(name, gender, age);
@@ -9,6 +11,7 @@ public final class Werewolf extends Creature implements  FantasticBeing {
 
     @Override
     public void behaveFantastically() {
+        increaseChristmasMagic(20);
     }
 
     @Override

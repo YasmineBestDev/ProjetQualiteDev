@@ -3,6 +3,9 @@ package northpole.model.character;
 import northpole.model.food.Food;
 
 /**
+ * @author Adam Mankai
+ */
+/**
  * A character of the Santa Claus village.
  */
 
