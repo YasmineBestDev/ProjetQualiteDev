@@ -1,4 +1,5 @@
 package northpole.model.character;
+
 import northpole.model.food.Food;
 
 /**
@@ -17,6 +18,15 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
 
     private boolean resting;
     private boolean noisy;
+
+
+    /**
+     * Give the maximum of hunger and fatigue a character can have
+     */
+
+    private static final int MAX_INDICATOR_VALUE = 100;
+
+    private static final int MOVE_COST = 5;
 
     /**
      * Creates a character with a name, a gender, an age and some ability.
@@ -74,6 +84,9 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
         this.resting = false;
     }
 
+    /**
+     * Calculate the new hunger and after eating
+     */
     public void eat(Food food) {
         if (this.resting) {
             return;
@@ -82,10 +95,30 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
         if (newHunger < 0) {
             newHunger = 0;
         }
+        this.hungerMetric = newHunger;
+    }
 
+    /**
+     * Calculate the new hunger after moving
+     */
+    public void move() {
+        if (this.resting) {
+            return;
+        }
+        int newHunger = this.hungerMetric + MOVE_COST;
+        if (newHunger > MAX_INDICATOR_VALUE) {
+            newHunger = MAX_INDICATOR_VALUE;
+        }
         this.hungerMetric = newHunger;
 
-        
+
+        // Calculate the new tiredness after moving
+        int newTiredness = this.tirednessMetric + MOVE_COST;
+        if (newTiredness > MAX_INDICATOR_VALUE) {
+            newTiredness = MAX_INDICATOR_VALUE;
+        }
+        this.tirednessMetric = newTiredness;
+
     }
 
 }
