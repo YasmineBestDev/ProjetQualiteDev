@@ -4,22 +4,22 @@ classDiagram
 
     class GameCharacter {
         <<sealed_abstract>>
-        -name : String;
-        -gender : char;
-        -age : int;
-        -hungerMetric : int;
-        -tirednessMetric : int;
-        -isResting : boolean;
-        -isNoisy: boolean;
-        -christmasMagicMetric : int;
+        -name String
+        -gender char
+        -age int
+        -hungerMetric int
+        -tirednessMetric int
+        -isResting boolean
+        -isNoisy boolean
+        -christmasMagicMetric int
         +makeASound() String
         +move() void
-        +eat(Food food) void
+        +eat() void
         +rest() void
-        +becomeActive() void
-        +increaseChristmasMagic(int amount) void
-        +decreaseChristmasMagic(int amount) void
-        +performActivity() void
+        +workOut() void
+        +increaseChristmasMagic() void
+        +decreaseChristmasMagic() void
+        +performsActivity() void
     }
 
     class Humanoid {
@@ -111,7 +111,7 @@ classDiagram
 
     class Entertainable {
         <<interface>>
-        +entertain() void;
+        +entertain() void
     }
 
     Entertainable <|.. Elf
@@ -119,7 +119,7 @@ classDiagram
 
     class Worker {
         <<interface>>
-        +work() void;
+        +work() void
     }
 
     Worker <|.. Elf
@@ -128,7 +128,7 @@ classDiagram
 
     class FantasticBeing {
         <<interface>>
-        +behaveFantastically() void;
+        +behaveFantastically() void
     }
 
     FantasticBeing <|.. Elf
@@ -171,7 +171,7 @@ classDiagram
         -double WEREWOLF_MULTIPLIER$
         -int WITNESS_MAGIC_LOSS$
         -Random random
-        +trigger(List~Building~ buildings)
+        +trigger(List~Building~ buildings) void
         ~computeDevourChance(Humanoid, Creature) double
     }
     FuneralEncounter ..> Building
@@ -180,20 +180,15 @@ classDiagram
 
 class Building {
         <<sealed_abstract>>
-        -double area;
-        -int capacity;
-        -Cleanliness cleanliness;
-        -int numberOfCharacters;
-        -List~GameCharacter~ characters;
+        -double area
+        -int capacity
+        -Cleanliness cleanliness
+        -int numberOfCharacters
+        -List~Character~ characters
         +toString() String
-        +welcome(GameCharacter c) void
+        +welcome() void
         +clean() void
-        +canAccept(GameCharacter c) boolean
-        +leave(GameCharacter c) void
-        +isOpen() boolean
-        +canBeMaintained() boolean
-        +runActivities() void
-}
+    }
 
     class Cleanliness {
         <<enumeration>>
@@ -269,7 +264,7 @@ class Building {
     
     class SantaClaus {
         <<singleton>>
-        -SantaClaus INSTANCE$
+        -INSTANCE$ SantaClaus
         -SantaClaus()
         +getInstance()$ SantaClaus
         +examine(Building building)
@@ -278,29 +273,24 @@ class Building {
     }
 
     class SantaVillage {
-        -SantaClaus santaClaus
-        -maxArea double;
-        -maxCapacity int;
+        -SantaClaus INSTANCE$
+        -maxArea double
+        -maxCapacity int
         -List~Building~ buildings
-        -int winThreshold
-        -int loseThreshold
-        +main(String[] args)$ void
-        +displayCharacterCount() void
-        +displayAllCharacters() void
+        +displayNumberCharacters() void
+        +displayBuildingsCharacters() void
     }
 
-SantaVillage "1" --> "*" Building
-SantaVillage --> SantaClaus
-Building "1" --> "*" GameCharacter
-
-    class Menu {
-        +display() void
-        +readChoice() int
-        }
-        Menu ..> SantaClaus
-
-
-
+    class Main {
+        -MAX_ACTIONS: int
+        +main(String[] args) void
+        +hungerThread() void
+        +cleanlinessThread() void
+        +foodThread() void
+        +soundThread() void
+        +funeralThread() void
+        +userHandler() void
+    }
 
 ```
     
