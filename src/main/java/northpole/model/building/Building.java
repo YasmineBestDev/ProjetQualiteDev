@@ -5,6 +5,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * A building of the Santa Claus village.
+ */
+
 public abstract class Building {
     private final double area;
     private final int capacity;
@@ -12,14 +16,20 @@ public abstract class Building {
     private int numberOfCharacters;
     private final List<GameCharacter> characters = new ArrayList<>();
 
+
+    /**
+     * Creates a building with an area and a capacity.
+     */
+
+
     protected Building(double area, int capacity) {
         if (area <= 0) {
-            throw new IllegalArgumentException("area must be positive, got " + area);
+            throw new IllegalArgumentException("L'aire doit être positive, ici : " + area);
         }
         this.area = area;
 
         if (capacity < 0) {
-            throw new IllegalArgumentException("capacity must not be negative, got " + capacity);
+            throw new IllegalArgumentException("La capacité ne doit pas être négative, ici : " + capacity);
         }
         this.capacity = capacity;
 
@@ -45,23 +55,36 @@ public abstract class Building {
 
     public int getNumberOfCharacters() { return numberOfCharacters; }
 
+    /**
+     * return True if the building is ready to accept the character.
+     */
+
     public boolean canAccept(GameCharacter c) {
         return c != null
                 && numberOfCharacters < capacity
                 && !characters.contains(c);
     }
 
+    /**
+     * Add the character if canAccept return true.
+     */
+
     public void welcome(GameCharacter c) {
         if (!canAccept(c)) {
-            throw new IllegalStateException("cannot accept this character");
+            throw new IllegalStateException("Impossible d'accepter le personnage");
         }
         characters.add(c);
         numberOfCharacters++;
     }
 
+    /**
+     * Remove the character from the building.
+     */
+
+
     public void leave(GameCharacter c) {
         if (!characters.remove(c)) {
-            throw new IllegalStateException("the character is not in the building");
+            throw new IllegalStateException("Le personnage n'est pas dans le bâtiment");
         }
         numberOfCharacters--;
     }
@@ -70,13 +93,22 @@ public abstract class Building {
         return false;
     }
 
+    /**
+     * Return True if the building is ready to be cleaned(no character inside and a cleanliness of BAD or CORRECT).
+     */
+
+
     public boolean canBeMaintained() {
         return numberOfCharacters == 0 && cleanliness != Cleanliness.GOOD;
     }
 
+    /**
+     * Put the cleanliness to GOOD if the canBeMaintained return True.
+     */
+
     public void clean() {
         if (!canBeMaintained()) {
-            throw new IllegalStateException("cannot clean " + getClass().getSimpleName());
+            throw new IllegalStateException("Impossible de nettoyer : " + getClass().getSimpleName());
         }
         cleanliness = Cleanliness.GOOD;
     }
