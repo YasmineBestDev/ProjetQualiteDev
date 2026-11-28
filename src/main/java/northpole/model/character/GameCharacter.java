@@ -121,4 +121,34 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
 
     }
 
+    /** Increases the Christmas magic of the character, up to the maximum value. */
+
+    public void increaseChristmasMagic(int amount) {
+        int newMagic = this.christmasMagicMetric + amount;
+        if (newMagic > MAX_INDICATOR_VALUE) {
+            newMagic = MAX_INDICATOR_VALUE;
+        }
+        this.christmasMagicMetric = newMagic;
+    }
+
+    /** Decreases the Christmas magic of the character, down to zero. */
+
+    public void decreaseChristmasMagic(int amount) {
+        int newMagic = this.christmasMagicMetric - amount;
+        if (newMagic < 0) {
+            newMagic = 0;
+        }
+        this.christmasMagicMetric = newMagic;
+    }
+
+    /** returns the real type of the character with his hunger, tiredness and magic */
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() + "(" +
+                "nom='" + name + '\'' +
+                ", faim=" + hungerMetric +
+                ", fatigue=" + tirednessMetric +
+                ", magie=" + christmasMagicMetric +
+                ')';
+    }
 }

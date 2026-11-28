@@ -26,7 +26,7 @@ class GameCharacterTest {
 
     @Test
     void eatReducesHunger() {
-        GameCharacter elf = new Elf("Buddy", 'M', 30);
+        GameCharacter elf = new Elf("kubrick", 'M', 30);
         for (int i = 0; i < 10; i++) {
             elf.move();
         }
@@ -35,14 +35,14 @@ class GameCharacterTest {
     }
 
     @Test
-    void eatDoNotGoToZero() {
-        GameCharacter elf = new Elf("Buddy", 'M', 80);
+    void eatDoNotGoBelowZero() {
+        GameCharacter elf = new Elf("kubrick", 'M', 80);
         elf.eat(BasicFood.OATMEAL);
         assertEquals(0, elf.getHungerMetric());
     }
 
     @Test
-    void restingCharacterNotEat() {
+    void restingCharacterDoesNotEat() {
         GameCharacter elf = new Elf("Kubrick", 'M', 80);
         for (int i = 0; i < 4; i++) {
             elf.move();
@@ -51,4 +51,33 @@ class GameCharacterTest {
         elf.eat(BasicFood.BISCUITS);
         assertEquals(20, elf.getHungerMetric());
     }
+
+    @Test
+    void increaseChristmasMagic() {
+        GameCharacter elf = new Elf("Kubrick", 'M', 80);
+        elf.increaseChristmasMagic(10);
+        assertEquals(60, elf.getChristmasMagicMetric());
+    }
+
+    @Test
+    void increaseChristmasMagicStopAtItsMax() {
+        GameCharacter elf = new Elf("Kubrick", 'M', 80);
+        elf.increaseChristmasMagic(100);
+        assertEquals(100, elf.getChristmasMagicMetric());
+    }
+
+    @Test
+    void decreaseChristmasMagic() {
+        GameCharacter elf = new Elf("Kubrick", 'M', 80);
+        elf.decreaseChristmasMagic(20);
+        assertEquals(30, elf.getChristmasMagicMetric());
+    }
+
+    @Test
+    void decreaseChristmasMagicStopAt0() {
+        GameCharacter elf = new Elf("Kubrick", 'M', 80);
+        elf.decreaseChristmasMagic(100);
+        assertEquals(0, elf.getChristmasMagicMetric());
+    }
+
 }
