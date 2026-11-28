@@ -2,44 +2,45 @@
 ```mermaid
 classDiagram
 
-    class Character {
+    class GameCharacter {
         <<sealed_abstract>>
-        -name : String;
-        -gender : char;
-        -age : int;
-        -hungerMetric : int;
-        -tirednessMetric : int;
-        -isResting : boolean;
-        -isNoisy: boolean;
-        -christmasMagicMetric : int;
-        #makeASound() String;
-        #move() void;
-        #eat() void;
-        #rest() void;
-        #workOut() void;
-        #increaseChristmasMagic() void;
-        #decreaseChristmasMagic() void;
-        #performsActivity() void;
+        -name String
+        -gender char
+        -age int
+        -hungerMetric int
+        -tirednessMetric int
+        -isResting boolean
+        -isNoisy boolean
+        -christmasMagicMetric int
+        +makeASound() String
+        +move() void
+        +eat() void
+        +rest() void
+        +workOut() void
+        +increaseChristmasMagic() void
+        +decreaseChristmasMagic() void
+        +performsActivity() void
     }
 
     class Humanoid {
-
+        <<sealed_abstract>>
     }
 
     class Elf {
-
+        <<final>>
     }
 
     class PostmanElf {
-
+        <<final>>
     }
 
     class ChristmasFairy {
-
+        <<final>>
     }
 
     class VisitingChild {
-
+        <<final>>
+        +increaseChristmasMagic(int amount) void
     }
 
     Humanoid <|-- Elf
@@ -48,25 +49,28 @@ classDiagram
     Humanoid <|-- VisitingChild
 
     class Creature {
-
+        <<sealed_abstract>>
     }
 
     Creature ..> Humanoid : devours
 
     class Reindeer {
-
+        <<final>>
     }
 
     class Werewolf {
-
+        <<final>>
     }
 
     class LivingSnowman {
+        <<final>>
+        -int timeIndoors
+        +melt() void
 
     }
 
     class NorthSpirit {
-
+        <<final>>
     }
 
     Creature <|-- Reindeer
@@ -74,36 +78,40 @@ classDiagram
     Creature <|-- LivingSnowman
     Creature <|-- NorthSpirit
 
-    Character <|-- Humanoid
-    Character <|-- Creature
+    GameCharacter <|-- Humanoid
+    GameCharacter <|-- Creature
     
     class BasicFood {
         <<enumeration>>
         BISCUITS,
-        HOT CHOCOLATE,
+        HOT_CHOCOLATE,
         MARSHMALLOWS,
         OATMEAL
+        -int nutritionalValue
+        +getNutritionalValue() int
     }
 
     class Sweet {
         <<enumeration>>
-        CANDY CANE,
+        CANDY_CANE,
         CANDY
+        -int nutritionalValue
+        +getNutritionalValue() int
     }
 
     class Food {
         <<sealed_interface>>
-        #getNutritionalValue() int
+        +getNutritionalValue() int
     }
 
     Food <|.. BasicFood
     Food <|.. Sweet
     
-    Character --> Food: eats
+    GameCharacter ..> Food: eats
 
     class Entertainable {
         <<interface>>
-        #entertain() void;
+        +entertain() void
     }
 
     Entertainable <|.. Elf
@@ -111,7 +119,7 @@ classDiagram
 
     class Worker {
         <<interface>>
-        #work() void;
+        +work() void
     }
 
     Worker <|.. Elf
@@ -120,7 +128,7 @@ classDiagram
 
     class FantasticBeing {
         <<interface>>
-        #behaveFantastically() void;
+        +behaveFantastically() void
     }
 
     FantasticBeing <|.. Elf
@@ -134,24 +142,25 @@ classDiagram
     }
 
     class PranksterState {
-
+        +prank() Prank
     }
 
     class NormalState {
 
     }
-
+    Elf --> ElfState
     ElfState <|.. PranksterState
     ElfState <|.. NormalState
 
 
     class Prank {
         <<enumeration>>
-        MAGIC MILK,
+        MAGIC_MILK,
         SOCK_SOUP,
         ROLLED_TOILET_PAPER,
         GOOGLY_EYES,
         ZIP_LINE
+        -int magicEffect
     }
 
     PranksterState --> Prank
@@ -162,20 +171,23 @@ classDiagram
         -double WEREWOLF_MULTIPLIER$
         -int WITNESS_MAGIC_LOSS$
         -Random random
-        +trigger(List~Building~ buildings)
+        +trigger(List~Building~ buildings) void
         ~computeDevourChance(Humanoid, Creature) double
     }
+    FuneralEncounter ..> Building
+    FuneralEncounter ..> Humanoid
+    FuneralEncounter ..> Creature
 
-    class Building {
+class Building {
         <<sealed_abstract>>
-        -double area;
-        -int capacity;
-        -Cleanliness cleanliness;
-        -int numberOfCharacters;
-        -List~Character~ characters;
-        #toString() String;
-        #welcome() void;
-        #clean() void;
+        -double area
+        -int capacity
+        -Cleanliness cleanliness
+        -int numberOfCharacters
+        -List~Character~ characters
+        +toString() String
+        +welcome() void
+        +clean() void
     }
 
     class Cleanliness {
@@ -192,6 +204,9 @@ classDiagram
     }
 
     class ClockTower {
+        +getTotalMagic() int
+        +getTime() String
+        
 
     }
 
@@ -200,7 +215,7 @@ classDiagram
     }
 
     class Enclosure {
-
+        -boolean open
     }
 
     class CandyShop {
@@ -228,7 +243,10 @@ classDiagram
     }
 
     class Reserve {
-
+        -Map~Food,Integer~ stock
+        -int maxQuantity
+        +addFood(Food food, int quantity) void
+        +takeFood(Food food) boolean
     }
 
     Building <|-- SantaHouse
@@ -242,28 +260,37 @@ classDiagram
     Building <|-- ToyShop
     Building <|-- Playground
     Building <|-- Reserve
-
+    CandyShop ..> Reserve
+    
     class SantaClaus {
         <<singleton>>
-        -SantaClaus INSTANCE$
+        -INSTANCE$ SantaClaus
         -SantaClaus()
         +getInstance()$ SantaClaus
         +examine(Building building)
         +requestMaintenance(Building building)
-        +transfer(Character character, Building from, Building to)
+        +transfer(GameCharacter character, Building from, Building to)
     }
 
     class SantaVillage {
         -SantaClaus INSTANCE$
-        -maxArea double;
-        -maxCapacity int;
-        
+        -maxArea double
+        -maxCapacity int
+        -List~Building~ buildings
+        +displayNumberCharacters() void
+        +displayBuildingsCharacters() void
     }
 
-
-
-
-
+    class Main {
+        -MAX_ACTIONS: int
+        +main(String[] args) void
+        +hungerThread() void
+        +cleanlinessThread() void
+        +foodThread() void
+        +soundThread() void
+        +funeralThread() void
+        +userHandler() void
+    }
 
 ```
     
