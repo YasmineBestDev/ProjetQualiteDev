@@ -1,0 +1,91 @@
+package northpole.model.character;
+import northpole.model.food.Food;
+
+/**
+ * A character of the Santa Claus village.
+ */
+
+public abstract sealed class GameCharacter permits Humanoid, Creature {
+
+    private final String name;
+    private final char gender;
+    private final int age;
+
+    private int hungerMetric;
+    private int tirednessMetric;
+    private int christmasMagicMetric;
+
+    private boolean resting;
+    private boolean noisy;
+
+    /**
+     * Creates a character with a name, a gender, an age and some ability.
+     */
+
+    protected GameCharacter(String name, char gender, int age) {
+        this.name = name;
+        this.gender = gender;
+        this.age = age;
+        this.hungerMetric = 0;
+        this.tirednessMetric = 0;
+        this.resting = false;
+        this.noisy = false;
+        this.christmasMagicMetric = 50;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public char getGender() {
+        return gender;
+    }
+
+    public int getHungerMetric() {
+        return hungerMetric;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public int getTirednessMetric() {
+        return tirednessMetric;
+    }
+
+    public int getChristmasMagicMetric() {
+        return christmasMagicMetric;
+    }
+
+    public boolean isResting() {
+        return resting;
+    }
+
+    public boolean isNoisy() {
+        return noisy;
+    }
+
+    public void rest() {
+        this.resting = true;
+    }
+
+
+    public void becomeActive() {
+        this.resting = false;
+    }
+
+    public void eat(Food food) {
+        if (this.resting) {
+            return;
+        }
+        int newHunger = this.hungerMetric - food.getNutritionalValue();
+        if (newHunger < 0) {
+            newHunger = 0;
+        }
+
+        this.hungerMetric = newHunger;
+
+        
+    }
+
+}
