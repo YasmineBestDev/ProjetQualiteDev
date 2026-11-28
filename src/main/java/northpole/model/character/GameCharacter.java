@@ -141,6 +141,8 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
         this.christmasMagicMetric = newMagic;
     }
 
+    public abstract String makeASound();
+
     /** returns the real type of the character with his hunger, tiredness and magic */
     @Override
     public String toString() {

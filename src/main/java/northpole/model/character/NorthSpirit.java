@@ -11,4 +11,10 @@ public final class NorthSpirit extends Creature implements  FantasticBeing {
     public void behaveFantastically() {
     }
 
+
+    @Override
+    public String makeASound() {
+        return "Whouuuuuu...!";
+    }
+
 }

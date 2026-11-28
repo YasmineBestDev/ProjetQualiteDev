@@ -11,4 +11,8 @@ public final class Werewolf extends Creature implements  FantasticBeing {
     public void behaveFantastically() {
     }
 
+    @Override
+    public String makeASound() {
+        return "AOUUUUUUU !!";
+    }
 }
