@@ -14,12 +14,13 @@ classDiagram
         -christmasMagicMetric int
         +makeASound() String
         +move() void
-        +eat() void
+        +eat(Food food) void
         +rest() void
-        +workOut() void
-        +increaseChristmasMagic() void
+        +becomeActive() void
+        +increaseChristmasMagic(int amount) void
         +decreaseChristmasMagic() void
         +performsActivity() void
+        +toString() String
     }
 
     class Humanoid {
@@ -184,10 +185,15 @@ class Building {
         -int capacity
         -Cleanliness cleanliness
         -int numberOfCharacters
-        -List~Character~ characters
+        -List~GameCharacter~ characters
         +toString() String
-        +welcome() void
+        +welcome(GameCharacter c) void
         +clean() void
+        +canAccept(GameCharacter c) boolean
+        +leave(GameCharacter c) void
+        +isOpen() boolean
+        +canBeMaintained() boolean
+        +runActivities() void
     }
 
     class Cleanliness {
@@ -198,7 +204,7 @@ class Building {
     }
 
     Building --> Cleanliness : cleanliness
-
+    Building "1" --> "*" GameCharacter
     class SantaHouse {
 
     }
@@ -261,25 +267,31 @@ class Building {
     Building <|-- Playground
     Building <|-- Reserve
     CandyShop ..> Reserve
+    Reserve ..> Food : stocks
     
     class SantaClaus {
         <<singleton>>
         -INSTANCE$ SantaClaus
         -SantaClaus()
         +getInstance()$ SantaClaus
-        +examine(Building building)
-        +requestMaintenance(Building building)
-        +transfer(GameCharacter character, Building from, Building to)
+        +examine(Building building) void
+        +requestMaintenance(Building building) void
+        +transfer(GameCharacter character, Building from, Building to) void
     }
 
     class SantaVillage {
-        -SantaClaus INSTANCE$
+        -SantaClaus santaClaus
         -maxArea double
         -maxCapacity int
         -List~Building~ buildings
+        -int winThreshold
+        -int loseThreshold
         +displayNumberCharacters() void
         +displayBuildingsCharacters() void
     }
+
+    SantaVillage --> SantaClaus
+    SantaVillage "1" --> "*" Building
 
     class Main {
         -MAX_ACTIONS: int
