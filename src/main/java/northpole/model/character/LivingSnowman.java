@@ -11,4 +11,9 @@ public final class LivingSnowman extends Creature implements  FantasticBeing {
     public void behaveFantastically() {
     }
 
+    @Override
+    public String makeASound() {
+        return "chrrr... il fait tellement chaud ici";
+    }
+
 }

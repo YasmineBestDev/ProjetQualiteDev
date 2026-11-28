@@ -16,4 +16,9 @@ public final class ChristmasFairy extends Humanoid implements Worker, FantasticB
     public void behaveFantastically() {
     }
 
+    @Override
+    public String makeASound() {
+        return "Cling Cling !";
+    }
+
 }

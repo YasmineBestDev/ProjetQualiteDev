@@ -21,4 +21,9 @@ public final class Elf extends Humanoid implements Entertainable, Worker, Fantas
     @Override
     public void behaveFantastically() {
     }
+
+    @Override
+    public String makeASound() {
+        return "Hihihi !";
+    }
 }

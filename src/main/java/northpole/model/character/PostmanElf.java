@@ -11,4 +11,9 @@ public final class PostmanElf extends Humanoid implements Worker {
     public void work() {
     }
 
+    @Override
+    public String makeASound() {
+        return "Bonjour!  Courrier !";
+    }
+
 }

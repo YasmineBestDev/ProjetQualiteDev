@@ -11,4 +11,9 @@ public final class VisitingChild extends Humanoid implements Entertainable {
     public void entertain() {
     }
 
+    @Override
+    public String makeASound() {
+        return "Père Noel !!!!";
+    }
+
 }
