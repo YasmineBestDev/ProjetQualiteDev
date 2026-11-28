@@ -1,5 +1,7 @@
 package northpole.model.character;
-
+/**
+ * @author Adam Mankai
+ */
 /** A humanoid character of the village. */
 
 public abstract sealed class Humanoid extends GameCharacter

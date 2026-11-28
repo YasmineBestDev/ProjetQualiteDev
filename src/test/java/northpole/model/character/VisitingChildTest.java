@@ -3,7 +3,9 @@ package northpole.model.character;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+/**
+ * @author Adam Mankai
+ */
 public class VisitingChildTest {
 
     @Test
