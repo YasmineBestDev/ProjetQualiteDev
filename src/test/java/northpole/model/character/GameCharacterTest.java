@@ -10,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Yasmine Djebir / Mankai Adam
  */
 
-class CharacterTest {
-    private Character character;
+class GameCharacterTest {
+    private GameCharacter character;
 
     @BeforeEach
     void setUp(){
@@ -133,7 +133,7 @@ class CharacterTest {
 
     @Test
     void constructor_acceptsAccentedName(){
-        Character santa = new Reindeer("Père Noël", 'M', 8);
+        GameCharacter santa = new Reindeer("Père Noël", 'M', 8);
         assertEquals("Père Noël", santa.getName());
     }
 

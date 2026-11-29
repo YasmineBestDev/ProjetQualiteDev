@@ -73,7 +73,7 @@ public final class Elf extends Humanoid implements Entertainable, Worker, Fantas
      * @param witnesses the characters who perceive the prank
      */
 
-    public void playPrank(Prank prank, List<Character> witnesses) {
+    public void playPrank(Prank prank, List<GameCharacter> witnesses) {
         state.prank(prank, witnesses);
     }
 }
