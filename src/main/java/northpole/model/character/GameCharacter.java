@@ -88,7 +88,7 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
     }
 
     public final String setValidName(String name) {
-    if (name == null || !name.matches("[a-zA-Z]+( [a-zA-Z]+)*")) {
+        if (name == null || !name.matches("\\p{L}+([ '-]\\p{L}+)*")) {
         throw new IllegalArgumentException("Character's name must not be empty or contain any special characters.");
     }
         return name;

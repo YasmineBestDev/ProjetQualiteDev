@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * @author Yasmine Djebir
+ * @author Yasmine Djebir / Mankai Adam
  */
 
 class GameCharacterTest {
@@ -129,6 +129,12 @@ class GameCharacterTest {
     @Test
     void toString_providesAccurateDescription(){
         assertEquals(character.toString(), "Reindeer(Name = 'Rudolph', Gender = M, Age = 8, Hunger = 0, Tiredness = 0, isResting = false, isNoisy = false, Magic = 50)");
+    }
+
+    @Test
+    void constructor_acceptsAccentedName(){
+        GameCharacter santa = new Reindeer("Père Noël", 'M', 8);
+        assertEquals("Père Noël", santa.getName());
     }
 
 }
