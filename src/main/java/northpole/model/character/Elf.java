@@ -5,10 +5,11 @@ import northpole.model.ability.FantasticBeing;
 import northpole.model.ability.Worker;
 
 /**
- * A playful elf of the village.
- *
  * @author Adam Mankai
  */
+
+/* A playful elf of the village. */
+
 public final class Elf extends Humanoid implements Entertainable, Worker, FantasticBeing {
     /** Create an elf with a name, a gender and an age. */
     public Elf(String name, char gender, int age) {

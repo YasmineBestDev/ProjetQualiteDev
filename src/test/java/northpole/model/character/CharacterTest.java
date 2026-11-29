@@ -10,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Yasmine Djebir
  */
 
-class GameCharacterTest {
-    private GameCharacter character;
+class CharacterTest {
+    private Character character;
 
     @BeforeEach
     void setUp(){

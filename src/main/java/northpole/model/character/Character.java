@@ -6,11 +6,9 @@ import northpole.model.food.Food;
  * @author Adam Mankai, Yasmine Djebir
  */
 
-/**
- * A character of the Northpole village.
- */
+/* A character of the Northpole village. */
 
-public abstract sealed class GameCharacter permits Humanoid, Creature {
+public abstract sealed class Character permits Humanoid, Creature {
 
     private final String name;
     private final char gender;
@@ -25,7 +23,7 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
 
 
     /**
-     * Give the maximum of hunger and fatigue a character can have
+     * Defines the movement cost
      */
 
     private static final int MOVE_COST = 3;
@@ -44,7 +42,7 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
      * 
      */
 
-    protected GameCharacter(String name, char gender, int age) {
+    protected Character(String name, char gender, int age) {
         this.name = setValidName(name);
         this.gender = setValidGender(gender);
         this.age = setValidAge(age);
@@ -202,14 +200,14 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
     @Override
     public String toString() {
         return getClass().getSimpleName() + "(" +
-                "Name = '" + getName() + '\'' +
-                ", Gender = " + getGender() +
-                ", Age = " + getAge() +
-                ", Hunger = " + getHungerMetric() +
-                ", Tiredness = " + getTirednessMetric() +
+                "name = '" + getName() + '\'' +
+                ", gender = " + getGender() +
+                ", age = " + getAge() +
+                ", hunger = " + getHungerMetric() +
+                ", tiredness = " + getTirednessMetric() +
                 ", isResting = " + isResting() +
                 ", isNoisy = " + isNoisy() +
-                ", Magic = " + getChristmasMagicMetric() +
+                ", magic = " + getChristmasMagicMetric() +
                 ')';
     }
 }

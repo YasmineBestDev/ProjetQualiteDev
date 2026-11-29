@@ -1,10 +1,12 @@
 package northpole.model.character;
 
 import northpole.model.ability.Entertainable;
+
 /**
  * @author Adam Mankai
  */
-/** A child visiting the village*/
+
+/* A child visiting the village */
 
 public final class VisitingChild extends Humanoid implements Entertainable {
     public VisitingChild(String name, char gender, int age) {
@@ -26,5 +28,4 @@ public final class VisitingChild extends Humanoid implements Entertainable {
     public void increaseChristmasMagic(int amount) {
         super.increaseChristmasMagic(amount * 2);
     }
-
 }

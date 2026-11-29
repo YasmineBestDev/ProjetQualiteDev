@@ -4,7 +4,10 @@ import northpole.model.ability.FantasticBeing;
 /**
  * @author Adam Mankai
  */
-public final class LivingSnowman extends Creature implements  FantasticBeing {
+
+/* A snowman that melts when it stays indoors for too long. */
+
+public final class LivingSnowman extends Creature implements FantasticBeing {
     private int timeIndoors = 0;
     private boolean melted = false;
     private static final int MAX_TIME_INDOORS = 3;
@@ -16,11 +19,6 @@ public final class LivingSnowman extends Creature implements  FantasticBeing {
     @Override
     public void behaveFantastically() {
         increaseChristmasMagic(20);
-    }
-
-    @Override
-    public String makeASound() {
-        return "chrrr... il fait tellement chaud ici";
     }
 
     public void stayIndoors() {
@@ -35,10 +33,15 @@ public final class LivingSnowman extends Creature implements  FantasticBeing {
     }
 
     public void melt() {
-            melted = true;
+        melted = true;
     }
 
     public boolean isMelted() {
         return melted;
+    }
+
+    @Override
+    public String makeASound() {
+        return "chrrr... il fait tellement chaud ici";
     }
 }
