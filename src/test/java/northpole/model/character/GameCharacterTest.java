@@ -25,8 +25,8 @@ class GameCharacterTest {
         assertEquals(8, character.getAge());
         assertEquals(0, character.getHungerMetric());
         assertEquals(0, character.getTirednessMetric());
-        assertEquals(false, character.isResting());
-        assertEquals(false, character.isNoisy());
+        assertFalse(character.isResting());
+        assertFalse(character.isNoisy());
         assertEquals(50, character.getChristmasMagicMetric());
     }
 
