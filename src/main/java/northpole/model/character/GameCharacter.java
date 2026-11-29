@@ -10,7 +10,7 @@ import northpole.model.food.Food;
 
 /* A character of the Northpole village. */
 
-public abstract sealed class Character permits Humanoid, Creature {
+public abstract sealed class GameCharacter permits Humanoid, Creature {
     /* Maximum value of the hunger, tiredness and Christmas magic indicators. */
     private static final int MAX_INDICATOR_VALUE = 100;
     /* Hunger and tiredness added each time a character moves. */
@@ -36,7 +36,7 @@ public abstract sealed class Character permits Humanoid, Creature {
      * @throws IllegalArgumentException if the name, the gender or the age is invalid
      */
 
-    protected Character(String name, char gender, int age) {
+    protected GameCharacter(String name, char gender, int age) {
         this.name = setValidName(name);
         this.gender = setValidGender(gender);
         this.age = setValidAge(age);
@@ -81,7 +81,7 @@ public abstract sealed class Character permits Humanoid, Creature {
 
     public final String setValidName(String name) {
         if (name == null || !name.matches("\\p{L}+([ '-]\\p{L}+)*")) {
-            throw new IllegalArgumentException("Character's name must not be empty or contain any special characters.");
+            throw new IllegalArgumentException("GameCharacter's name must not be empty or contain any special characters.");
         }
         return name;
     }
@@ -145,7 +145,7 @@ public abstract sealed class Character permits Humanoid, Creature {
      */
     public void eat(Food food) {
         if (this.isResting) {
-            throw new IllegalStateException("Character is resting.");
+            throw new IllegalStateException("GameCharacter is resting.");
         }
         setHungerMetric(Math.max(0, this.hungerMetric - food.getNutritionalValue()));
     }
@@ -158,7 +158,7 @@ public abstract sealed class Character permits Humanoid, Creature {
 
     public void move() {
         if (this.isResting) {
-            throw new IllegalStateException("Character is resting.");
+            throw new IllegalStateException("GameCharacter is resting.");
         }
         setHungerMetric(Math.min(MAX_INDICATOR_VALUE, this.hungerMetric + MOVE_COST));
         setTirednessMetric(Math.min(MAX_INDICATOR_VALUE, this.tirednessMetric + MOVE_COST));

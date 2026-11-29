@@ -1,7 +1,7 @@
 package northpole.model.building;
 
 import northpole.model.character.*;
-import northpole.model.character.Character;
+import northpole.model.character.GameCharacter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -17,8 +17,8 @@ import java.util.Collections;
 class BuildingTest {
     Building candyshop;
     Building clocktower;
-    Character elf;
-    Character fairy;
+    GameCharacter elf;
+    GameCharacter fairy;
 
     @BeforeEach
     void setUp(){

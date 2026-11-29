@@ -1,6 +1,6 @@
 package northpole.model.prank;
 
-import northpole.model.character.Character;
+import northpole.model.character.GameCharacter;
 import northpole.model.character.Humanoid;
 import northpole.model.character.Creature;
 
@@ -19,8 +19,8 @@ public final class PranksterState implements ElfState {
      * @param witnesses the characters who would perceive the prank
      */
     @Override
-    public void prank(Prank prank, List<Character> witnesses) {
-        for (Character witness : witnesses) {
+    public void prank(Prank prank, List<GameCharacter> witnesses) {
+        for (GameCharacter witness : witnesses) {
             if (witness instanceof Humanoid) {
                 witness.increaseChristmasMagic(prank.getPrankIntensity());
             }

@@ -1,10 +1,11 @@
 package northpole.model.building;
 
-import northpole.model.character.Character;
+import northpole.model.character.GameCharacter;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 import northpole.model.exceptions.*;
 
 /**
@@ -19,7 +20,7 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
     private final int capacity;
     private Cleanliness cleanliness;
     private int numberOfCharacters;
-    private final List<Character> characters = new ArrayList<>();
+    private final List<GameCharacter> characters = new ArrayList<>();
 
     /**
      * Creates a Northpole Building, with the following attributes :
@@ -53,7 +54,7 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
         return this.numberOfCharacters;
     }
 
-    public List<Character> getCharacters() {
+    public List<GameCharacter> getCharacters() {
         return Collections.unmodifiableList(characters);
     }
 
@@ -87,7 +88,7 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
      * @throws CharacterAlreadyExistsException is the character is already in the building
      **/
 
-    public void welcomeCharacter(Character character){
+    public void welcomeCharacter(GameCharacter character){
         if (character == null){
             throw new IllegalArgumentException("Cannot welcome an empty object.");
         }
@@ -110,7 +111,7 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
      * @throws IllegalStateException if the character is not in the building
      **/
 
-    public void removeCharacter(Character character) {
+    public void removeCharacter(GameCharacter character) {
         if (!characters.remove(character)) {
             throw new CharacterNotFoundException("The specified character is not present in the building.");
         }
