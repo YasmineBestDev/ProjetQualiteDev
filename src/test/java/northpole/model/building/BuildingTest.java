@@ -10,6 +10,10 @@ import northpole.model.exceptions.*;
 
 import java.util.Collections;
 
+/**
+ * @author Djebir Yasmine, Gabriel Gouin
+ */
+
 class BuildingTest {
     Building candyshop;
     Building clocktower;
