@@ -7,11 +7,13 @@ import northpole.model.food.Food;
  *
  * @author Adam Mankai, Yasmine Djebir
  */
-public abstract sealed class GameCharacter permits Humanoid, Creature {
 
-    /** Maximum value of the hunger, tiredness and Christmas magic indicators. */
+/* A character of the Northpole village. */
+
+public abstract sealed class Character permits Humanoid, Creature {
+    /* Maximum value of the hunger, tiredness and Christmas magic indicators. */
     private static final int MAX_INDICATOR_VALUE = 100;
-    /** Hunger and tiredness added each time a character moves. */
+    /* Hunger and tiredness added each time a character moves. */
     private static final int MOVE_COST = 3;
 
     private final String name;
@@ -34,7 +36,7 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
      * @throws IllegalArgumentException if the name, the gender or the age is invalid
      */
 
-    protected GameCharacter(String name, char gender, int age) {
+    protected Character(String name, char gender, int age) {
         this.name = setValidName(name);
         this.gender = setValidGender(gender);
         this.age = setValidAge(age);
@@ -193,14 +195,14 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
     @Override
     public String toString() {
         return getClass().getSimpleName() + "(" +
-                "Name = '" + getName() + '\'' +
-                ", Gender = " + getGender() +
-                ", Age = " + getAge() +
-                ", Hunger = " + getHungerMetric() +
-                ", Tiredness = " + getTirednessMetric() +
+                "name = '" + getName() + '\'' +
+                ", gender = " + getGender() +
+                ", age = " + getAge() +
+                ", hunger = " + getHungerMetric() +
+                ", tiredness = " + getTirednessMetric() +
                 ", isResting = " + isResting() +
                 ", isNoisy = " + isNoisy() +
-                ", Magic = " + getChristmasMagicMetric() +
+                ", magic = " + getChristmasMagicMetric() +
                 ')';
     }
 }

@@ -4,7 +4,10 @@ import northpole.model.ability.FantasticBeing;
 /**
  * @author Adam Mankai
  */
-public final class NorthSpirit extends Creature implements  FantasticBeing {
+
+/* A wolf of the spirit of the North. */
+
+public final class NorthSpirit extends Creature implements FantasticBeing {
     public NorthSpirit(String name, char gender, int age) {
         super(name, gender, age);
     }
@@ -13,8 +16,7 @@ public final class NorthSpirit extends Creature implements  FantasticBeing {
     public void behaveFantastically() {
         increaseChristmasMagic(20);
     }
-
-
+    
     @Override
     public String makeASound() {
         return "Whouuuuuu...!";

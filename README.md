@@ -1,7 +1,6 @@
 # ProjetQualiteDev
 ```mermaid
 classDiagram
-
     class GameCharacter {
         <<sealed_abstract>>
         -name String
@@ -12,14 +11,13 @@ classDiagram
         -isResting boolean
         -isNoisy boolean
         -christmasMagicMetric int
-        +makeASound() String
+        +makeASound()* String
         +move() void
         +eat(Food food) void
         +rest() void
         +becomeActive() void
         +increaseChristmasMagic(int amount) void
-        +decreaseChristmasMagic() void
-        +performsActivity() void
+        +decreaseChristmasMagic(int amount) void
         +toString() String
     }
 
@@ -29,6 +27,10 @@ classDiagram
 
     class Elf {
         <<final>>
+        -ElfState state
+        +becomePrankster() void
+        +becomeNormal() void
+        +playPrank(Prank prank, List~GameCharacter~ witnesses) void
     }
 
     class PostmanElf {
@@ -53,7 +55,7 @@ classDiagram
         <<sealed_abstract>>
     }
 
-    Creature ..> Humanoid : devours
+    Creature ..> Humanoid: devours
 
     class Reindeer {
         <<final>>
@@ -67,7 +69,10 @@ classDiagram
         <<final>>
         -int timeIndoors
         +melt() void
-
+        -boolean melted
+        +stayIndoors() void
+        +leaveIndoors() void
+        +isMelted() boolean
     }
 
     class NorthSpirit {
@@ -78,10 +83,9 @@ classDiagram
     Creature <|-- Werewolf
     Creature <|-- LivingSnowman
     Creature <|-- NorthSpirit
-
     GameCharacter <|-- Humanoid
     GameCharacter <|-- Creature
-    
+
     class BasicFood {
         <<enumeration>>
         BISCUITS,
@@ -107,7 +111,6 @@ classDiagram
 
     Food <|.. BasicFood
     Food <|.. Sweet
-    
     GameCharacter ..> Food: eats
 
     class Entertainable {
@@ -116,7 +119,7 @@ classDiagram
     }
 
     Entertainable <|.. Elf
-    Entertainable <|.. VisitingChild 
+    Entertainable <|.. VisitingChild
 
     class Worker {
         <<interface>>
@@ -140,31 +143,33 @@ classDiagram
 
     class ElfState {
         <<interface>>
+        +prank(Prank prank, List~GameCharacter~ witnesses) void
     }
 
     class PranksterState {
-        +prank() Prank
+        +prank(Prank prank, List~GameCharacter~ witnesses) void
     }
 
     class NormalState {
-
+        +prank(Prank prank, List~GameCharacter~ witnesses) void
     }
-    Elf --> ElfState
+    Elf --> ElfState : state
     ElfState <|.. PranksterState
     ElfState <|.. NormalState
-
 
     class Prank {
         <<enumeration>>
         MAGIC_MILK,
         SOCK_SOUP,
         ROLLED_TOILET_PAPER,
-        GOOGLY_EYES,
+        WIGGLY_EYES,
         ZIP_LINE
-        -int magicEffect
+        -int prankIntensity
+        +getPrankIntensity() int
     }
 
-    PranksterState --> Prank
+    PranksterState ..> Prank : uses
+    ElfState ..> Prank : uses
     
     class FuneralEncounter {
         -double RESTING_CHANCE$
@@ -173,13 +178,13 @@ classDiagram
         -int WITNESS_MAGIC_LOSS$
         -Random random
         +trigger(List~Building~ buildings) void
-        ~computeDevourChance(Humanoid, Creature) double
+        ~ computeDevourChance(Humanoid, Creature) double
     }
     FuneralEncounter ..> Building
     FuneralEncounter ..> Humanoid
     FuneralEncounter ..> Creature
 
-class Building {
+    class Building {
         <<sealed_abstract>>
         -double area
         -int capacity
@@ -203,21 +208,17 @@ class Building {
         GOOD
     }
 
-    Building --> Cleanliness : cleanliness
+    Building --> Cleanliness: cleanliness
     Building "1" --> "*" GameCharacter
     class SantaHouse {
-
     }
 
     class ClockTower {
         +getTotalMagic() int
         +getTime() String
-        
-
     }
 
     class Cabin {
-
     }
 
     class Enclosure {
@@ -225,27 +226,21 @@ class Building {
     }
 
     class CandyShop {
-
     }
 
     class Workshop {
-
     }
 
     class PostOffice {
-
     }
 
     class MagicSchool {
-
     }
 
     class ToyShop {
-
     }
 
     class Playground {
-
     }
 
     class Reserve {
@@ -267,8 +262,8 @@ class Building {
     Building <|-- Playground
     Building <|-- Reserve
     CandyShop ..> Reserve
-    Reserve ..> Food : stocks
-    
+    Reserve ..> Food: stocks
+
     class SantaClaus {
         <<singleton>>
         -INSTANCE$ SantaClaus

@@ -1,8 +1,7 @@
 package northpole.model.food;
 
-/**
- * Sweets sold in the candy shop.
- */
+/* Sweets sold in the candy shop. */
+
 public enum Sweet implements Food {
 
     CANDY_CANE(10),
@@ -14,9 +13,6 @@ public enum Sweet implements Food {
         this.nutritionalValue = nutritionalValue;
     }
 
-    /**
-     * Returns the nutritional value for each sweet.
-     */
     @Override
     public int getNutritionalValue() {
         return nutritionalValue;

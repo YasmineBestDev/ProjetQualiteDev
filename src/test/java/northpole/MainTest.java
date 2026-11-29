@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Unit tests for the {@link Main} class.
  */
+
 class MainTest {
 
     @Test

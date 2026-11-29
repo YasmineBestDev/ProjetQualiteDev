@@ -1,6 +1,6 @@
 package northpole.model.prank;
 
-import northpole.model.character.GameCharacter;
+import northpole.model.character.Character;
 
 import java.util.List;
 
@@ -16,5 +16,5 @@ public interface ElfState {
      *
      * @param witnesses the characters who perceive the prank
      */
-    void prank(Prank prank, List<GameCharacter> witnesses);
+    void prank(Prank prank, List<Character> witnesses);
 }
