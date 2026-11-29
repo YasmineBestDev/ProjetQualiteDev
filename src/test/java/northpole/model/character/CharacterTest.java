@@ -7,7 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * @author Yasmine Djebir
+ * @author Yasmine Djebir / Mankai Adam
  */
 
 class CharacterTest {
@@ -25,8 +25,8 @@ class CharacterTest {
         assertEquals(8, character.getAge());
         assertEquals(0, character.getHungerMetric());
         assertEquals(0, character.getTirednessMetric());
-        assertEquals(false, character.isResting());
-        assertEquals(false, character.isNoisy());
+        assertFalse(character.isResting());
+        assertFalse(character.isNoisy());
         assertEquals(50, character.getChristmasMagicMetric());
     }
 
@@ -128,7 +128,13 @@ class CharacterTest {
 
     @Test
     void toString_providesAccurateDescription(){
-        assertEquals(character.toString(), "Reindeer(Name = 'Rudolph', Gender = M, Age = 8, Hunger = 0, Tiredness = 0, isResting = false, isNoisy = false, Magic = 50)");
+        assertEquals(character.toString(), "Reindeer(name = 'Rudolph', gender = M, age = 8, hunger = 0, tiredness = 0, isResting = false, isNoisy = false, magic = 50)");
+    }
+
+    @Test
+    void constructor_acceptsAccentedName(){
+        Character santa = new Reindeer("Père Noël", 'M', 8);
+        assertEquals("Père Noël", santa.getName());
     }
 
 }
