@@ -50,7 +50,7 @@ public class ActivitiesTest {
 
     @Test
     void werewolfBehaveFantasticallyIncreasesMagic() {
-        Werewolf wolf = new Werewolf("Remus", 'M', 40);
+        Werewolf wolf = new Werewolf("Robert Pattinson", 'M', 40);
         wolf.behaveFantastically();
         assertEquals(70, wolf.getChristmasMagicMetric());
     }
