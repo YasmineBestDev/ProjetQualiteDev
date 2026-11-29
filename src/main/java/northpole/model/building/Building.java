@@ -1,128 +1,151 @@
 package northpole.model.building;
 
-import northpole.model.character.GameCharacter;
+import northpole.model.character.Character;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import northpole.model.exceptions.*;
 
 /**
- * A building of the Santa Claus village.
+ * @author Gabriel Gouin, Djebir Yasmine
  */
 
-public abstract class Building {
+/* A building of the NorthPole village. */
+
+public abstract sealed class Building permits Playground, CandyShop, MagicSchool, ToyShop, PostOffice, WorkShop, ClockTower, Cabin, SantaHouse, Reserve, Enclosure {
+
     private final double area;
     private final int capacity;
     private Cleanliness cleanliness;
     private int numberOfCharacters;
-    private final List<GameCharacter> characters = new ArrayList<>();
-
+    private final List<Character> characters = new ArrayList<>();
 
     /**
-     * Creates a building with an area and a capacity.
+     * Creates a Northpole Building, with the following attributes :
+     * 
+     * @param area
+     * @param capacity
+     * @param cleanliness
+     * @param numberOfCharacters
+     * @param characters
      */
 
-
     protected Building(double area, int capacity) {
-        if (area <= 0) {
-            throw new IllegalArgumentException("L'aire doit être positive, ici : " + area);
-        }
-        this.area = area;
-
-        if (capacity < 0) {
-            throw new IllegalArgumentException("La capacité ne doit pas être négative, ici : " + capacity);
-        }
-        this.capacity = capacity;
-
-        cleanliness = Cleanliness.GOOD;
-
+        this.area = setValidArea(area);
+        this.capacity = setValidCapacity(capacity);
+        setCleanliness(Cleanliness.GOOD);
     }
 
     public double getArea() {
-        return area;
+        return this.area;
     }
 
     public int getCapacity() {
-        return capacity;
+        return this.capacity;
     }
 
     public Cleanliness getCleanliness() {
-        return cleanliness;
+        return this.cleanliness;
     }
 
-    public List<GameCharacter> getCharacters() {
+    public int getNumberOfCharacters() {
+        return this.numberOfCharacters;
+    }
+
+    public List<Character> getCharacters() {
         return Collections.unmodifiableList(characters);
     }
 
-    public int getNumberOfCharacters() { return numberOfCharacters; }
-
-    /**
-     * return True if the building is ready to accept the character.
-     */
-
-    public boolean canAccept(GameCharacter c) {
-        return c != null
-                && numberOfCharacters < capacity
-                && !characters.contains(c);
-    }
-
-    /**
-     * Add the character if canAccept return true.
-     */
-
-    public void welcome(GameCharacter c) {
-        if (!canAccept(c)) {
-            throw new IllegalStateException("Impossible d'accepter le personnage");
+    public final double setValidArea(double area){
+        if (area<=0){
+            throw new IllegalArgumentException("Indicated area is equal to or below 0.");
         }
-        characters.add(c);
-        numberOfCharacters++;
+        return area;
+    }
+
+    public final int setValidCapacity(int capacity){
+        if (capacity<=0){
+            throw new IllegalArgumentException("Indicated capacity is equal to or below 0.");
+        }
+        return capacity;
+    }
+
+    public void setCleanliness(Cleanliness cleanliness){
+        if (cleanliness == null) {
+            throw new IllegalArgumentException("Cleanliness cannot be null.");
+        }
+        this.cleanliness = cleanliness;
     }
 
     /**
-     * Remove the character from the building.
-     */
+     * Welcomes a character into the building.
+     *
+     * @param character
+     * @throws IllegalArgumentException if character is null
+     * @throws BuildingIsFullException if building is full
+     * @throws CharacterAlreadyExistsException is the character is already in the building
+     **/
 
+    public void welcomeCharacter(Character character){
+        if (character == null){
+            throw new IllegalArgumentException("Cannot welcome an empty object.");
+        }
+        if (numberOfCharacters == capacity){
+            throw new BuildingIsFullException("Building is full and cannot welcome another character.");
+        }
+        if (characters.contains(character)){
+            throw new CharacterAlreadyExistsException("Building already contains the specified character.");
+        }
+        else {
+            characters.add(character);
+            numberOfCharacters++;
+        }
+    }
 
-    public void leave(GameCharacter c) {
-        if (!characters.remove(c)) {
-            throw new IllegalStateException("Le personnage n'est pas dans le bâtiment");
+    /**
+     * Removes a character from the building.
+     *
+     * @param character
+     * @throws IllegalStateException if the character is not in the building
+     **/
+
+    public void removeCharacter(Character character) {
+        if (!characters.remove(character)) {
+            throw new CharacterNotFoundException("The specified character is not present in the building.");
         }
         numberOfCharacters--;
     }
 
-    public boolean isOpen() {
-        return false;
-    }
-
     /**
-     * Return True if the building is ready to be cleaned(no character inside and a cleanliness of BAD or CORRECT).
-     */
-
-
-    public boolean canBeMaintained() {
-        return numberOfCharacters == 0 && cleanliness != Cleanliness.GOOD;
-    }
-
-    /**
-     * Put the cleanliness to GOOD if the canBeMaintained return True.
-     */
+     * Cleans a building if its empty and not maintained.
+     * 
+     * @throws IllegalStateException if the building is occupied
+     * @throws BuildingAlreadyCleanException if the building is already clean
+     **/
 
     public void clean() {
-        if (!canBeMaintained()) {
-            throw new IllegalStateException("Impossible de nettoyer : " + getClass().getSimpleName());
+        if (numberOfCharacters != 0) {
+            throw new BuildingIsOccupiedException("Cannot clean an occupied building.");
         }
-        cleanliness = Cleanliness.GOOD;
+        if (cleanliness == Cleanliness.GOOD) {
+            throw new BuildingAlreadyCleanException("Cannot clean an already clean building.");
+        }
+        else {
+            cleanliness = Cleanliness.GOOD;
+        }
     }
 
     public abstract void runActivities();
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + " {" +
-                "area=" + area +
-                ", capacity=" + capacity +
-                ", cleanliness=" + cleanliness +
-                ", numberOfCharacters=" + numberOfCharacters +
-                ", characters=" + characters +
-                '}';
+        return getClass().getSimpleName() + '(' +
+                "area = " + getArea() +
+                ", capacity = " + getCapacity() +
+                ", cleanliness = " + getCleanliness() +
+                ", numberOfCharacters = " + getNumberOfCharacters() +
+                ", characters = " + getCharacters().toString() +
+                ')';
     }
 }

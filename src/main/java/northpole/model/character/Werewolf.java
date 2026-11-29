@@ -4,6 +4,9 @@ import northpole.model.ability.FantasticBeing;
 /**
  * @author Adam Mankai
  */
+
+/* A wolf in human's clothing. */
+
 public final class Werewolf extends Creature implements  FantasticBeing {
     public Werewolf(String name, char gender, int age) {
         super(name, gender, age);

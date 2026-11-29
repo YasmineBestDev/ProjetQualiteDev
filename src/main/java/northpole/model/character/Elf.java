@@ -11,10 +11,11 @@ import northpole.model.prank.PranksterState;
 import java.util.List;
 
 /**
- * A playful elf of the village.
- *
  * @author Adam Mankai
  */
+
+/* A playful elf of the village. */
+
 public final class Elf extends Humanoid implements Entertainable, Worker, FantasticBeing {
     private ElfState state = new NormalState();
 
@@ -72,7 +73,7 @@ public final class Elf extends Humanoid implements Entertainable, Worker, Fantas
      * @param witnesses the characters who perceive the prank
      */
 
-    public void playPrank(Prank prank, List<GameCharacter> witnesses) {
+    public void playPrank(Prank prank, List<Character> witnesses) {
         state.prank(prank, witnesses);
     }
 }

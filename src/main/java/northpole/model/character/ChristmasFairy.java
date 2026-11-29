@@ -2,9 +2,13 @@ package northpole.model.character;
 
 import northpole.model.ability.FantasticBeing;
 import northpole.model.ability.Worker;
+
 /**
  * @author Adam Mankai
  */
+
+/* A Northpole fairy. */
+
 public final class ChristmasFairy extends Humanoid implements Worker, FantasticBeing {
     public ChristmasFairy(String name, char gender, int age) {
         super(name, gender, age);
