@@ -3,10 +3,11 @@ package northpole.model.character;
 import northpole.model.food.Food;
 
 /**
- * @author Adam Mankai
+ * @author Adam Mankai, Yasmine Djebir
  */
+
 /**
- * A character of the Santa Claus village.
+ * A character of the Northpole village.
  */
 
 public abstract sealed class GameCharacter permits Humanoid, Creature {
@@ -19,31 +20,39 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
     private int tirednessMetric;
     private int christmasMagicMetric;
 
-    private boolean resting;
-    private boolean noisy;
+    private boolean isResting;
+    private boolean isNoisy;
 
 
     /**
      * Give the maximum of hunger and fatigue a character can have
      */
 
-    private static final int MAX_INDICATOR_VALUE = 100;
-
-    private static final int MOVE_COST = 5;
+    private static final int MOVE_COST = 3;
 
     /**
-     * Creates a character with a name, a gender, an age and some ability.
+     * Creates a Northpole village character, with the following attributes :
+     * 
+     * @param name
+     * @param gender
+     * @param age
+     * @param hungerMetric: level of hunger, ranging from 0 to 100
+     * @param tirednessMetric: level of tiredness, ranging from 0 to 100
+     * @param isResting: indicates whether the character is resting or not
+     * @param isNoisy: indicates whether the character is noisy or not
+     * @param christmasMagicMetric : level of Christmas magic
+     * 
      */
 
     protected GameCharacter(String name, char gender, int age) {
-        this.name = name;
-        this.gender = gender;
-        this.age = age;
-        this.hungerMetric = 0;
-        this.tirednessMetric = 0;
-        this.resting = false;
-        this.noisy = false;
-        this.christmasMagicMetric = 50;
+        this.name = setValidName(name);
+        this.gender = setValidGender(gender);
+        this.age = setValidAge(age);
+        setHungerMetric(0);
+        setTirednessMetric(0);
+        setIsResting(false);
+        setIsNoisy(false);
+        setChristmasMagicMetric(50);
     }
 
     public String getName() {
@@ -54,106 +63,153 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
         return gender;
     }
 
-    public int getHungerMetric() {
-        return hungerMetric;
-    }
-
     public int getAge() {
         return age;
+    }
+
+    public int getHungerMetric() {
+        return hungerMetric;
     }
 
     public int getTirednessMetric() {
         return tirednessMetric;
     }
 
+    public boolean isResting() {
+        return isResting;
+    }
+
+    public boolean isNoisy() {
+        return isNoisy;
+    }
+
     public int getChristmasMagicMetric() {
         return christmasMagicMetric;
     }
 
-    public boolean isResting() {
-        return resting;
+    public final String setValidName(String name) {
+    if (name == null || !name.matches("[a-zA-Z]+( [a-zA-Z]+)*")) {
+        throw new IllegalArgumentException("Character's name must not be empty or contain any special characters.");
+    }
+        return name;
     }
 
-    public boolean isNoisy() {
-        return noisy;
+    public final int setValidAge(int age){
+        if (age<0){
+            throw new IllegalArgumentException("Indicated age is below 0.");
+        }
+        return age;
+    }
+
+    public final char setValidGender(char gender){
+        if (gender != 'F' && gender != 'M'){
+            throw new IllegalArgumentException("Gender must be either male or female.");
+        }
+        return gender;
+    }
+
+    public final void setHungerMetric(int hungerMetric){
+        if (hungerMetric<0){
+            throw new IllegalArgumentException("Hunger metric is below 0.");
+        }
+        this.hungerMetric = hungerMetric;
+    }
+
+    public final void setTirednessMetric(int tirednessMetric){
+        if (tirednessMetric<0){
+            throw new IllegalArgumentException("Tiredness metric is below 0.");
+        }
+        this.tirednessMetric = tirednessMetric;
+    }
+
+    public final void setIsResting(boolean isResting){
+        this.isResting = isResting;
+    }
+
+    public final void setIsNoisy(boolean isNoisy){
+        this.isNoisy = isNoisy;
+    }
+
+    public final void setChristmasMagicMetric(int christmasMagicMetric){
+        if (christmasMagicMetric<0){
+            throw new IllegalArgumentException("Magic metric is below 0.");
+        }
+        this.christmasMagicMetric = christmasMagicMetric;
     }
 
     public void rest() {
-        this.resting = true;
+        setIsResting(true);
     }
-
 
     public void becomeActive() {
-        this.resting = false;
+        setIsResting(false);
     }
 
     /**
-     * Calculate the new hunger and after eating
-     */
+     * Updates hunger and after eating.
+     *
+     * @param food: amount of food to be consummed, strictly positive
+     * @throws IllegalStateException if character is resting
+     * @throws IllegalArgumentException if food nutritional value is negative
+     **/
+
     public void eat(Food food) {
-        if (this.resting) {
-            return;
+        if (this.isResting) {
+            throw new IllegalStateException("Character is resting.");
         }
-        int newHunger = this.hungerMetric - food.getNutritionalValue();
-        if (newHunger < 0) {
-            newHunger = 0;
-        }
-        this.hungerMetric = newHunger;
+        setHungerMetric(Math.max(0, this.hungerMetric - food.getNutritionalValue()));
     }
 
     /**
-     * Calculate the new hunger after moving
-     */
+     * Updates hunger and tiredness after moving.
+     * 
+     * @throws IllegalStateException if character is resting
+     **/
+
     public void move() {
-        if (this.resting) {
-            return;
+        if (this.isResting) {
+            throw new IllegalStateException("Character is resting.");
         }
-        int newHunger = this.hungerMetric + MOVE_COST;
-        if (newHunger > MAX_INDICATOR_VALUE) {
-            newHunger = MAX_INDICATOR_VALUE;
-        }
-        this.hungerMetric = newHunger;
-
-
-        // Calculate the new tiredness after moving
-        int newTiredness = this.tirednessMetric + MOVE_COST;
-        if (newTiredness > MAX_INDICATOR_VALUE) {
-            newTiredness = MAX_INDICATOR_VALUE;
-        }
-        this.tirednessMetric = newTiredness;
-
+        setHungerMetric(Math.min(100, this.hungerMetric + MOVE_COST));
+        setTirednessMetric(Math.min(100, this.tirednessMetric + MOVE_COST));
     }
 
-    /** Increases the Christmas magic of the character, up to the maximum value. */
+    /** Increases the Christmas magic of the character. 
+     * 
+     * @param amount: amount of Christmas magic to be added
+    **/
 
     public void increaseChristmasMagic(int amount) {
-        int newMagic = this.christmasMagicMetric + amount;
-        if (newMagic > MAX_INDICATOR_VALUE) {
-            newMagic = MAX_INDICATOR_VALUE;
-        }
-        this.christmasMagicMetric = newMagic;
+        setChristmasMagicMetric(Math.min(100, this.christmasMagicMetric+amount));
     }
 
-    /** Decreases the Christmas magic of the character, down to zero. */
+    /** Decreases the Christmas magic of the character.
+     * 
+     * @param amount: amount of Christmas magic to be decreased
+    **/
 
     public void decreaseChristmasMagic(int amount) {
-        int newMagic = this.christmasMagicMetric - amount;
-        if (newMagic < 0) {
-            newMagic = 0;
-        }
-        this.christmasMagicMetric = newMagic;
+        setChristmasMagicMetric(Math.max(0, this.christmasMagicMetric-amount));
     }
 
     public abstract String makeASound();
 
-    /** returns the real type of the character with his hunger, tiredness and magic */
+    /** Provides a description of the character.
+     * 
+     * @return class name and character attributes.
+    **/
+
     @Override
     public String toString() {
         return getClass().getSimpleName() + "(" +
-                "nom='" + name + '\'' +
-                ", faim=" + hungerMetric +
-                ", fatigue=" + tirednessMetric +
-                ", magie=" + christmasMagicMetric +
+                "Name = '" + getName() + '\'' +
+                ", Gender = " + getGender() +
+                ", Age = " + getAge() +
+                ", Hunger = " + getHungerMetric() +
+                ", Tiredness = " + getTirednessMetric() +
+                ", isResting = " + isResting() +
+                ", isNoisy = " + isNoisy() +
+                ", Magic = " + getChristmasMagicMetric() +
                 ')';
     }
 }
