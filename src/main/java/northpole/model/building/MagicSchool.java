@@ -7,7 +7,7 @@ import northpole.model.exceptions.CharacterNotAllowedException;
 import java.util.ArrayList;
 
 /**
- * @author Yasmine Djebir
+ * @author Yasmine Djebir, Gabriel Gouin
  */
 
 public final class MagicSchool extends Building {
