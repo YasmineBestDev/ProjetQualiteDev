@@ -66,7 +66,7 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
     }
 
     public final int setValidCapacity(int capacity){
-        if (capacity<=0){
+        if (capacity<0){
             throw new IllegalArgumentException("Indicated capacity is equal to or below 0.");
         }
         return capacity;
