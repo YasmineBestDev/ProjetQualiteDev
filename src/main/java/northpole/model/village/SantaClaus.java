@@ -1,5 +1,10 @@
 package northpole.model.village;
 
+import northpole.model.building.Building;
+import northpole.model.character.GameCharacter;
+import northpole.model.exceptions.BuildingIsOccupiedException;
+import northpole.model.exceptions.CharacterNotFoundException;
+
 /**
  * Santa Claus of the village: only one instance exists (Singleton).
  *
@@ -26,4 +31,47 @@ public class SantaClaus {
         }
         return santa;
     }
+
+    /**
+     * Displays the caracteristics of a building and their characters.
+     *
+     * @param building the building to examine
+     */
+
+    public void examine(Building building) {
+        System.out.println(building);
+    }
+
+
+    /**
+     * Asks for the maintenance of a building.
+     *
+     * @param building the building to clean
+     * @throws BuildingIsOccupiedException if the building is occupied
+     */
+
+
+    public void requestCleaning(Building building) {
+        building.clean();
+    }
+
+
+    /**
+     * Transfers a character from one building to another.
+     *
+     * @param gameCharacter the character to move
+     * @param from the building the character leaves
+     * @param to the building the character enters
+     * @throws CharacterNotFoundException if the character is not in the source building
+     */
+
+    public void transfer(GameCharacter gameCharacter, Building from, Building to) {
+        if (!from.getCharacters().contains(gameCharacter)) {
+            throw new CharacterNotFoundException("The characters you're asking for is not here or doesn't exist");
+        }
+        to.welcomeCharacter(gameCharacter);
+        from.removeCharacter(gameCharacter);
+    }
+
+
 }
