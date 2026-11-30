@@ -137,6 +137,10 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
         }
     }
 
+    public boolean isOpen() {
+        return false;
+    }
+
     public abstract void runActivities();
 
     @Override

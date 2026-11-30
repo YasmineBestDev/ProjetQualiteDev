@@ -12,11 +12,14 @@ import java.util.ArrayList;
 
 public final class Enclosure extends Building {
 
-    public Enclosure(double area, int capacity){
+    private final boolean open;
+
+    public Enclosure(double area, int capacity, boolean open){
         super(area, capacity);
         this.open = open;
     }
 
+    @Override
     public boolean isOpen() {
         return open;
     }
@@ -25,11 +28,11 @@ public final class Enclosure extends Building {
     public void welcomeCharacter(GameCharacter character) {
         if (character != null) {
             if (!(character instanceof Creature)) {
-                throw new CharacterNotAllowedException("An enclosure only welcomes creatures.");
+                throw new CharacterNotAllowedException("Un enclos n'accueil que des créatures.");
             }
             if (!getCharacters().isEmpty()
                     && getCharacters().get(0).getClass() != character.getClass()) {
-                throw new CharacterNotAllowedException("An enclosure welcomes one type of creature at a time.");
+                throw new CharacterNotAllowedException("Un enclos n'accueil qu'un type de créature à la fois.");
             }
         }
         super.welcomeCharacter(character);
