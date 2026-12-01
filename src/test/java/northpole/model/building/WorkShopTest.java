@@ -1,9 +1,6 @@
 package northpole.model.building;
 
-import northpole.model.character.ChristmasFairy;
-import northpole.model.character.Elf;
-import northpole.model.character.PostalElf;
-import northpole.model.character.Reindeer;
+import northpole.model.character.*;
 import northpole.model.exceptions.CharacterNotAllowedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +14,7 @@ class WorkShopTest {
     private WorkShop workShop;
     private Elf elf;
     private ChristmasFairy fairy;
-    private PostalElf postalElf;
+    private PostmanElf postmanElf;
     private Reindeer reindeer;
 
     @BeforeEach
@@ -25,7 +22,7 @@ class WorkShopTest {
         workShop = new WorkShop(45.0, 12);
         elf = new Elf("Kubrick", 'M', 80);
         fairy = new ChristmasFairy("Layla", 'F', 8);
-        postalElf = new PostalElf("Hermes", 'M', 45);
+        postmanElf = new PostmanElf("Hermes", 'M', 45);
         reindeer = new Reindeer("Rudolph", 'M', 5);
     }
 
@@ -38,7 +35,7 @@ class WorkShopTest {
 
     @Test
     void welcomeCharacter_rejectsPostalElvesAndCreatures() {
-        assertThrows(CharacterNotAllowedException.class, () -> workShop.welcomeCharacter(postalElf));
+        assertThrows(CharacterNotAllowedException.class, () -> workShop.welcomeCharacter(postmanElf));
         assertThrows(CharacterNotAllowedException.class, () -> workShop.welcomeCharacter(reindeer));
     }
 

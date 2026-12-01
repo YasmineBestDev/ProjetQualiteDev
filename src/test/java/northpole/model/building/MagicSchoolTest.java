@@ -1,7 +1,7 @@
 package northpole.model.building;
 
 import northpole.model.character.ChristmasFairy;
-import northpole.model.character.PostalElf;
+import northpole.model.character.PostmanElf;
 import northpole.model.exceptions.CharacterNotAllowedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,13 +14,13 @@ import static org.junit.jupiter.api.Assertions.*;
 class MagicSchoolTest {
     private MagicSchool magicSchool;
     private ChristmasFairy fairy;
-    private PostalElf postalElf;
+    private PostmanElf postmanElf;
 
     @BeforeEach
     void setUp() {
         magicSchool = new MagicSchool(35.0, 8);
         fairy = new ChristmasFairy("Layla", 'F', 8);
-        postalElf = new PostalElf("Hermes", 'M', 45);
+        postmanElf = new PostmanElf("Hermes", 'M', 45);
     }
 
     @Test
@@ -31,7 +31,7 @@ class MagicSchoolTest {
 
     @Test
     void welcomeCharacter_rejectsNonFantasticBeings() {
-        assertThrows(CharacterNotAllowedException.class, () -> magicSchool.welcomeCharacter(postalElf));
+        assertThrows(CharacterNotAllowedException.class, () -> magicSchool.welcomeCharacter(postmanElf));
     }
 
     @Test

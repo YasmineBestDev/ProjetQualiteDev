@@ -2,7 +2,7 @@ package northpole.model.building;
 
 import northpole.model.character.Elf;
 import northpole.model.character.Reindeer;
-import northpole.model.character.Snowman;
+import northpole.model.character.LivingSnowman;
 import northpole.model.exceptions.CharacterNotAllowedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +17,7 @@ class EnclosureTest {
     private Enclosure closedEnclosure;
     private Reindeer rudolph;
     private Reindeer dasher;
-    private Snowman frosty;
+    private LivingSnowman frosty;
     private Elf elf;
 
     @BeforeEach
@@ -26,7 +26,7 @@ class EnclosureTest {
         closedEnclosure = new Enclosure(30.0, 4, false);
         rudolph = new Reindeer("Rudolph", 'M', 5);
         dasher = new Reindeer("Dasher", 'M', 6);
-        frosty = new Snowman("Frosty", 'M', 2);
+        frosty = new LivingSnowman("Frosty", 'M', 2);
         elf = new Elf("Kubrick", 'M', 80);
     }
 

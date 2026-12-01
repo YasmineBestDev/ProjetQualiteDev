@@ -2,7 +2,7 @@ package northpole.model.building;
 
 import northpole.model.character.ChristmasFairy;
 import northpole.model.character.Elf;
-import northpole.model.character.PostalElf;
+import northpole.model.character.PostmanElf;
 import northpole.model.exceptions.CharacterNotAllowedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,14 +16,14 @@ class PlaygroundTest {
     private Playground playground;
     private Elf elf;
     private ChristmasFairy fairy;
-    private PostalElf postalElf;
+    private PostmanElf postmanElf;
 
     @BeforeEach
     void setUp() {
         playground = new Playground(50.0, 15);
         elf = new Elf("Kubrick", 'M', 80);
         fairy = new ChristmasFairy("Layla", 'F', 8);
-        postalElf = new PostalElf("Hermes", 'M', 45);
+        postmanElf = new PostmanElf("Hermes", 'M', 45);
     }
 
     @Test
@@ -40,7 +40,7 @@ class PlaygroundTest {
 
     @Test
     void welcomeCharacter_rejectsNonEntertainableAndNonFantasticCharacters() {
-        assertThrows(CharacterNotAllowedException.class, () -> playground.welcomeCharacter(postalElf));
+        assertThrows(CharacterNotAllowedException.class, () -> playground.welcomeCharacter(postmanElf));
     }
 
     @Test

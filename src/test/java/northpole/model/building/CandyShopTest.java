@@ -30,7 +30,7 @@ class CandyShopTest {
     @Test
     void runActivities_feedsHungryActiveCharacterWhenFoodAvailable() {
         reserve.addFood(BasicFood.BISCUITS, 5);
-        elf.increaseHunger(20);
+        elf.setHungerMetric(20);
         int initialHunger = elf.getHungerMetric();
 
         candyShop.welcomeCharacter(elf);
@@ -42,7 +42,7 @@ class CandyShopTest {
     @Test
     void runActivities_doesNotFeedRestingCharacter() {
         reserve.addFood(BasicFood.BISCUITS, 5);
-        elf.increaseHunger(20);
+        elf.setHungerMetric(20);
         elf.rest();
         int initialHunger = elf.getHungerMetric();
 

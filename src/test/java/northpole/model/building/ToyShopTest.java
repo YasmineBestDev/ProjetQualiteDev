@@ -1,9 +1,6 @@
 package northpole.model.building;
 
-import northpole.model.character.ChristmasFairy;
-import northpole.model.character.Elf;
-import northpole.model.character.PostalElf;
-import northpole.model.character.Reindeer;
+import northpole.model.character.*;
 import northpole.model.exceptions.CharacterNotAllowedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ToyShopTest {
     private ToyShop toyShop;
     private Elf elf;
-    private PostalElf postalElf;
+    private PostmanElf postmanElf;
     private ChristmasFairy fairy;
     private Reindeer reindeer;
 
@@ -24,7 +21,7 @@ class ToyShopTest {
     void setUp() {
         toyShop = new ToyShop(30.0, 10);
         elf = new Elf("Kubrick", 'M', 80);
-        postalElf = new PostalElf("Hermes", 'M', 45);
+        postmanElf = new PostmanElf("Hermes", 'M', 45);
         fairy = new ChristmasFairy("Layla", 'F', 8);
         reindeer = new Reindeer("Rudolph", 'M', 5);
     }
@@ -37,7 +34,7 @@ class ToyShopTest {
 
     @Test
     void welcomeCharacter_rejectsNonEntertainableOrCreatures() {
-        assertThrows(CharacterNotAllowedException.class, () -> toyShop.welcomeCharacter(postalElf));
+        assertThrows(CharacterNotAllowedException.class, () -> toyShop.welcomeCharacter(postmanElf));
         assertThrows(CharacterNotAllowedException.class, () -> toyShop.welcomeCharacter(fairy));
         assertThrows(CharacterNotAllowedException.class, () -> toyShop.welcomeCharacter(reindeer));
     }
