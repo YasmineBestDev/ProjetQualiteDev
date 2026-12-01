@@ -4,6 +4,12 @@ import northpole.model.building.Building;
 import northpole.model.village.SantaClaus;
 import northpole.model.village.SantaVillage;
 
+/**
+ * Menu command that let Santa Claus examine a building.
+ *
+ * @author Adam Mankai
+ */
+
 public class ExamineBuildingCommand implements Command {
 
 

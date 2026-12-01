@@ -6,6 +6,13 @@ import northpole.model.exceptions.BuildingIsOccupiedException;
 import northpole.model.village.SantaClaus;
 import northpole.model.village.SantaVillage;
 
+
+/**
+ * Command menu that ask for the maintenance of a building.
+ *
+ * @author Adam Mankai
+ */
+
 public class CleanBuildingCommand implements Command {
 
 

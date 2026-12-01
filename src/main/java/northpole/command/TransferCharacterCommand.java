@@ -8,6 +8,13 @@ import northpole.model.village.SantaVillage;
 
 import java.util.List;
 
+
+/**
+ * Menu command that moves a character from one building to another.
+ *
+ * @author Adam Mankai
+ */
+
 public class TransferCharacterCommand implements Command {
 
 

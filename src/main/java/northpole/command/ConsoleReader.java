@@ -6,6 +6,12 @@ import northpole.model.village.SantaVillage;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Reads the player choices from the keyboard.
+ *
+ * @author Adam Mankai
+ */
+
 public class ConsoleReader {
 
     private final Scanner scanner = new Scanner(System.in);
