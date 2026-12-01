@@ -1,0 +1,64 @@
+package northpole.command;
+
+import northpole.model.building.Building;
+import northpole.model.character.GameCharacter;
+import northpole.model.exceptions.*;
+import northpole.model.village.SantaClaus;
+import northpole.model.village.SantaVillage;
+
+import java.util.List;
+
+
+/**
+ * Menu command that moves a character from one building to another.
+ *
+ * @author Adam Mankai
+ */
+
+public class TransferCharacterCommand implements Command {
+
+
+    private final SantaClaus santa;
+    private final SantaVillage village;
+    private final ConsoleReader reader;
+
+    public TransferCharacterCommand(SantaClaus santa, SantaVillage village, ConsoleReader reader) {
+        this.santa = santa;
+        this.village = village;
+        this.reader = reader;
+    }
+
+    @Override
+    public void execute() {
+        Building from = reader.chooseBuilding(village, "Batiment de départ ? ");
+        if (from == null || from.getCharacters().isEmpty()) {
+            System.out.println("Rien à transférer.");
+            return;
+        }
+        List<GameCharacter> gameCharacterList= from.getCharacters();
+        for (int i = 0; i < gameCharacterList.size(); i++) {
+            System.out.println((i + 1) + ". " + gameCharacterList.get(i));
+        }
+        int index = reader.readInt("Quel personnage ?") - 1;
+        if (index < 0 || index >= gameCharacterList.size()) {
+            System.out.println("Choix invalide");
+            return;
+        }
+        Building to = reader.chooseBuilding(village, "Bâtiment d'arrivée ? ");
+        if (to == null) {
+            return;
+        }
+        try {
+            santa.transfer(gameCharacterList.get(index), from, to);
+            System.out.println("Personnage tranféré");
+        }
+        catch (BuildingIsFullException | CharacterAlreadyExistsException | CharacterNotFoundException e) {
+            System.out.println("Impossible : " + e.getMessage());
+        }
+    }
+
+    @Override
+    public String getLabel() {
+        return "Tranférer un personnage ! ";
+    }
+}
