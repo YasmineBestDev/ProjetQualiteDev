@@ -4,7 +4,7 @@ import northpole.model.character.GameCharacter;
 import northpole.model.exceptions.CharacterNotAllowedException;
 
 /**
- * @author Yasmine Djebir
+ * @author Yasmine Djebir, Gabriel Gouin
  */
 
 public final class SantaHouse extends Building {
