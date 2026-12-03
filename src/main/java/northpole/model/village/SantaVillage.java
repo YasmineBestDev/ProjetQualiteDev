@@ -19,12 +19,23 @@ import java.util.List;
 public class SantaVillage {
 
     private final List<Building> buildings;
+    private final double maxArea;
+    private final int maxCapacity;
 
     /**
      * Creates a village without any building.
      */
-    public SantaVillage() {
+    public SantaVillage(double maxArea, int maxCapacity) {
+        if (maxArea <= 0 || maxCapacity <= 0) {
+            throw new IllegalArgumentException("The capacity and area must be positive");
+        }
+
+        this.maxArea = maxArea;
+        this.maxCapacity = maxCapacity;
+
         buildings = new ArrayList<>();
+
+
     }
 
     /**
@@ -33,6 +44,18 @@ public class SantaVillage {
      * @param building the building to add
      */
     public void addBuilding(Building building) {
+        double totalArea = building.getArea();
+        int totalCapacity = building.getCapacity();
+
+        for (Building other : buildings) {
+            totalArea += other.getArea();
+            totalCapacity += other.getCapacity();
+
+        }
+
+        if (totalArea > maxArea || totalCapacity > maxCapacity) {
+            throw new IllegalStateException("The village cannot accept this building ");
+        }
         buildings.add(building);
     }
 
@@ -45,9 +68,13 @@ public class SantaVillage {
         return Collections.unmodifiableList(buildings);
     }
 
+
+
+
+
     public static void main(String[] args) {
 
-        SantaVillage village = new SantaVillage();
+        SantaVillage village = new SantaVillage(10000.0, 500);
 
         Cabin cabin1 = new Cabin(50.0, 10);
         Cabin cabin2 = new Cabin(30.0, 5);
