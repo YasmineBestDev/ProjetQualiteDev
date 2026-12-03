@@ -59,6 +59,6 @@ public class TransferCharacterCommand implements Command {
 
     @Override
     public String getLabel() {
-        return "Tranférer un personnage ! ";
+        return "Transférer un personnage ! ";
     }
 }

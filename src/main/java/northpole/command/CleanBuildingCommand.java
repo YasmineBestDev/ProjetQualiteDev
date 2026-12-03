@@ -42,6 +42,6 @@ public class CleanBuildingCommand implements Command {
 
     @Override
     public String getLabel() {
-        return "Examiner un batiment";
+        return "Entretenir un batiment";
     }
 }

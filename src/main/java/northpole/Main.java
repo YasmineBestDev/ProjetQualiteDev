@@ -1,5 +1,7 @@
 package northpole;
 
+import northpole.model.village.SantaVillage;
+
 /**
  * Entry point of the North Pole village simulation.
  */
@@ -9,6 +11,6 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println("Simulation du village du Père Noel");
+        SantaVillage.main(args);
     }
 }
