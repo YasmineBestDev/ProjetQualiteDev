@@ -4,14 +4,27 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+
 /**
  * Unit tests for the {@link Main} class.
  */
+
+/** Replaces the keyboard with a fake input ("0") so
+ *  that the menu quits and the test
+ *  does not wait for the player. */
 
 class MainTest {
 
     @Test
     void mainRunsWithoutError() {
-        assertDoesNotThrow(() -> Main.main(new String[0]));
+        InputStream originalIn = System.in;
+        System.setIn(new ByteArrayInputStream("0\n".getBytes()));
+        try {
+            assertDoesNotThrow(() -> Main.main(new String[0]));
+        } finally {
+            System.setIn(originalIn);
+        }
     }
 }

@@ -1,6 +1,11 @@
 package northpole.model.village;
 
+import northpole.command.*;
 import northpole.model.building.Building;
+import northpole.model.building.Cabin;
+import northpole.model.character.Elf;
+import northpole.model.character.Reindeer;
+import northpole.model.character.VisitingChild;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -38,5 +43,29 @@ public class SantaVillage {
      */
     public List<Building> getBuildings() {
         return Collections.unmodifiableList(buildings);
+    }
+
+    public static void main(String[] args) {
+
+        SantaVillage village = new SantaVillage();
+
+        Cabin cabin1 = new Cabin(50.0, 10);
+        Cabin cabin2 = new Cabin(30.0, 5);
+
+        village.addBuilding(cabin1);
+        village.addBuilding(cabin2);
+
+        cabin1.welcomeCharacter(new Elf("Legolas", 'M', 300));
+        cabin2.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
+
+        ConsoleReader reader =new ConsoleReader();
+        SantaClaus santa = SantaClaus.getInstance();
+
+        ExamineBuildingCommand examine = new ExamineBuildingCommand(santa, village, reader);
+        CleanBuildingCommand clean = new CleanBuildingCommand(santa, village, reader);
+        TransferCharacterCommand transfer = new TransferCharacterCommand(santa, village, reader);
+
+        Menu menu = new Menu(List.of(examine, clean, transfer), reader);
+        menu.run(3);
     }
 }
