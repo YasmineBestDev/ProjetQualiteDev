@@ -9,6 +9,8 @@ import java.io.InputStream;
 
 /**
  * Unit tests for the {@link Main} class.
+ *
+ * @author Adam Mankai
  */
 
 /** Replaces the keyboard with a fake input ("0") so
