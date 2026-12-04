@@ -1,10 +1,13 @@
 package northpole.model.building;
 
+import northpole.model.ability.Worker;
 import northpole.model.character.GameCharacter;
+import northpole.model.character.LivingSnowman;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 import northpole.model.exceptions.*;
 
@@ -21,15 +24,14 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
     private Cleanliness cleanliness;
     private int numberOfCharacters;
     private final List<GameCharacter> characters = new ArrayList<>();
+    private static final double DIRTY_CHANCE = 0.2;
+
 
     /**
      * Creates a Northpole Building, with the following attributes :
      * 
      * @param area
      * @param capacity
-     * @param cleanliness
-     * @param numberOfCharacters
-     * @param characters
      */
 
     protected Building(double area, int capacity) {
@@ -67,7 +69,7 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
 
     public final int setValidCapacity(int capacity){
         if (capacity<0){
-            throw new IllegalArgumentException("Indicated capacity is equal to or below 0.");
+            throw new IllegalArgumentException("Indicated capacity is below 0.");
         }
         return capacity;
     }
@@ -137,8 +139,41 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
         }
     }
 
+
+    public void dirty(){
+        if (cleanliness == Cleanliness.GOOD){
+            cleanliness = Cleanliness.CORRECT;
+        } else if (cleanliness == Cleanliness.CORRECT){
+            cleanliness = Cleanliness.BAD;
+        }
+    }
+
     public boolean isOpen() {
         return false;
+    }
+
+    public void passTime(Random random){
+        if (random.nextDouble() < DIRTY_CHANCE) {
+            dirty();
+        }
+        runActivities();
+
+        for(GameCharacter c: new ArrayList<>(getCharacters())){
+            if (c instanceof LivingSnowman snowman){
+                if (isOpen()) {
+                    snowman.leaveIndoors();
+                } else{
+                     snowman.stayIndoors();
+                    if(snowman.isMelted()){
+                        removeCharacter(snowman);
+                    }
+                }
+            }
+        }
+
+
+
+
     }
 
     public abstract void runActivities();

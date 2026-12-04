@@ -1,5 +1,8 @@
 package northpole.model.building;
 
+import java.util.Random;
+import northpole.model.character.LivingSnowman;
+
 import northpole.model.character.ChristmasFairy;
 import northpole.model.character.Elf;
 import northpole.model.character.GameCharacter;
@@ -24,6 +27,20 @@ class BuildingTest {
     private Building smallCabin;
     private GameCharacter elf;
     private GameCharacter fairy;
+
+    private static final Random ALWAYS_DIRTY = new Random() {
+        @Override
+        public double nextDouble() {
+            return 0.0;
+        }
+    };
+
+    private static final Random NEVER_DIRTY = new Random() {
+        @Override
+        public double nextDouble() {
+            return 0.99;
+        }
+    };
 
     @BeforeEach
     void setUp() {
@@ -137,5 +154,84 @@ class BuildingTest {
                 "CandyShop(area = 5.0, capacity = 9, cleanliness = GOOD, numberOfCharacters = 0, characters = [])",
                 candyshop.toString()
         );
+    }
+
+    // ---------- dirty ----------
+
+    @Test
+    void dirtyLowersCleanlinessByOneLevel() {
+        Building building = new WorkShop(50, 2);
+        building.dirty();
+        assertEquals(Cleanliness.CORRECT, building.getCleanliness());
+        building.dirty();
+        assertEquals(Cleanliness.BAD, building.getCleanliness());
+    }
+
+    @Test
+    void dirtyDoesNotGoBelowBad() {
+        Building building = new WorkShop(50, 2);
+        building.setCleanliness(Cleanliness.BAD);
+        building.dirty();
+        assertEquals(Cleanliness.BAD, building.getCleanliness());
+    }
+
+// ---------- passTime ----------
+
+    @Test
+    void passTimeDirtiesTheBuildingWhenTheDrawIsLow() {
+        Building building = new WorkShop(50, 2);
+        building.passTime(ALWAYS_DIRTY);
+        assertEquals(Cleanliness.CORRECT, building.getCleanliness());
+    }
+
+    @Test
+    void passTimeKeepsTheBuildingCleanWhenTheDrawIsHigh() {
+        Building building = new WorkShop(50, 2);
+        building.passTime(NEVER_DIRTY);
+        assertEquals(Cleanliness.GOOD, building.getCleanliness());
+    }
+
+    @Test
+    void passTimeRunsTheActivitiesOfTheOccupants() {
+        Cabin cabin = new Cabin(50, 4);
+        Elf elf = new Elf("Buddy", 'M', 30);
+        cabin.welcomeCharacter(elf);
+        cabin.passTime(NEVER_DIRTY);
+        assertTrue(elf.isResting());
+    }
+
+    @Test
+    void aSnowmanEventuallyMeltsAndLeavesAClosedBuilding() {
+        MagicSchool school = new MagicSchool(50, 5);
+        LivingSnowman snowman = new LivingSnowman("Frosty", 'M', 3);
+        school.welcomeCharacter(snowman);
+        for (int i = 0; i < 10 && school.getNumberOfCharacters() > 0; i++) {
+            school.passTime(NEVER_DIRTY);
+        }
+        assertTrue(snowman.isMelted());
+        assertEquals(0, school.getNumberOfCharacters());
+    }
+
+    @Test
+    void aSnowmanStaysInAnOpenBuilding() {
+        Playground playground = new Playground(100, 5);
+        LivingSnowman snowman = new LivingSnowman("Frosty", 'M', 3);
+        playground.welcomeCharacter(snowman);
+        for (int i = 0; i < 10; i++) {
+            playground.passTime(NEVER_DIRTY);
+        }
+        assertEquals(1, playground.getNumberOfCharacters());
+        assertFalse(snowman.isMelted());
+    }
+
+    @Test
+    void severalSnowmenCanMeltDuringTheSameTick() {
+        MagicSchool school = new MagicSchool(50, 5);
+        school.welcomeCharacter(new LivingSnowman("Frosty", 'M', 3));
+        school.welcomeCharacter(new LivingSnowman("Olaf", 'M', 2));
+        for (int i = 0; i < 10 && school.getNumberOfCharacters() > 0; i++) {
+            school.passTime(NEVER_DIRTY);
+        }
+        assertEquals(0, school.getNumberOfCharacters());
     }
 }
