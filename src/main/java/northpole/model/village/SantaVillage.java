@@ -4,12 +4,15 @@ import northpole.command.*;
 import northpole.model.building.Building;
 import northpole.model.building.Cabin;
 import northpole.model.character.Elf;
+import northpole.model.character.GameCharacter;
 import northpole.model.character.Reindeer;
 import northpole.model.character.VisitingChild;
+import northpole.model.event.FuneralEncounter;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Santa's village: it holds the buildings where the characters live.
@@ -21,6 +24,7 @@ public class SantaVillage {
     private final List<Building> buildings;
     private final double maxArea;
     private final int maxCapacity;
+    private static final int NUMBER_OF_TURNS = 10;
 
     /**
      * Creates a village without any building.
@@ -68,8 +72,19 @@ public class SantaVillage {
         return Collections.unmodifiableList(buildings);
     }
 
+    public void passTime(Random random) {
+        FuneralEncounter encounter = new FuneralEncounter();
+        for (Building building : buildings) {
+            building.passTime(random);
 
+            for (GameCharacter character : building.getCharacters()) {
+                character.passTime(random);
+            }
 
+            encounter.trigger(building, random);
+        }
+
+    }
 
 
     public static void main(String[] args) {
@@ -85,7 +100,7 @@ public class SantaVillage {
         cabin1.welcomeCharacter(new Elf("Legolas", 'M', 300));
         cabin2.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
 
-        ConsoleReader reader =new ConsoleReader();
+        ConsoleReader reader = new ConsoleReader();
         SantaClaus santa = SantaClaus.getInstance();
 
         ExamineBuildingCommand examine = new ExamineBuildingCommand(santa, village, reader);
@@ -93,6 +108,12 @@ public class SantaVillage {
         TransferCharacterCommand transfer = new TransferCharacterCommand(santa, village, reader);
 
         Menu menu = new Menu(List.of(examine, clean, transfer), reader);
-        menu.run(3);
+
+        Random random = new Random();
+        for (int i = 0; i < NUMBER_OF_TURNS; i++) {
+            System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
+            village.passTime(random);
+            menu.run(3);
+        }
     }
 }
