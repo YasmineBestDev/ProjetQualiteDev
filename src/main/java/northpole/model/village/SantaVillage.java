@@ -1,13 +1,10 @@
 package northpole.model.village;
 
 import northpole.command.*;
-import northpole.model.building.Building;
-import northpole.model.building.Cabin;
-import northpole.model.character.Elf;
-import northpole.model.character.GameCharacter;
-import northpole.model.character.Reindeer;
-import northpole.model.character.VisitingChild;
+import northpole.model.building.*;
+import northpole.model.character.*;
 import northpole.model.event.FuneralEncounter;
+import northpole.model.food.BasicFood;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -110,21 +107,57 @@ public class SantaVillage {
         }
     }
 
-
-
-    public static void main(String[] args) {
-
+    private static SantaVillage createVillage() {
         SantaVillage village = new SantaVillage(10000.0, 500);
+
+        Reserve reserve = new Reserve(40.0, 50);
+        reserve.addFood(BasicFood.BISCUITS, 20);
 
         Cabin cabin1 = new Cabin(50.0, 10);
         Cabin cabin2 = new Cabin(30.0, 5);
+        Enclosure closedEnclosure = new Enclosure(80.0, 10, false);
+        Enclosure openEnclosure = new Enclosure(80.0, 10, true);
+        Playground playground = new Playground(200.0, 20);
+        MagicSchool school = new MagicSchool(100.0, 15);
+        WorkShop workShop = new WorkShop(80.0, 10);
+        PostOffice postOffice = new PostOffice(60.0, 8);
+        ToyShop toyShop = new ToyShop(70.0, 10);
 
+        village.addBuilding(reserve);
+        village.addBuilding(new CandyShop(60.0, 15, reserve));
         village.addBuilding(cabin1);
         village.addBuilding(cabin2);
+        village.addBuilding(closedEnclosure);
+        village.addBuilding(openEnclosure);
+        village.addBuilding(playground);
+        village.addBuilding(school);
+        village.addBuilding(workShop);
+        village.addBuilding(postOffice);
+        village.addBuilding(toyShop);
+        village.addBuilding(ClockTower.getInstance());
+        village.addBuilding(SantaHouse.getInstance());
 
         cabin1.welcomeCharacter(new Elf("Legolas", 'M', 300));
-        cabin2.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
+        cabin1.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
+        cabin2.welcomeCharacter(new ChristmasFairy("Ryna", 'F', 40));
+        workShop.welcomeCharacter(new Elf("Buddy", 'M', 30));
+        workShop.welcomeCharacter(new ChristmasFairy("Clochette", 'F', 25));
+        postOffice.welcomeCharacter(new PostmanElf("Hermes", 'M', 50));
+        toyShop.welcomeCharacter(new VisitingChild("Emma", 'F', 7));
+        school.welcomeCharacter(new NorthSpirit("Coppola", 'F', 200));
+        playground.welcomeCharacter(new VisitingChild("Lucas", 'M', 8));
+        playground.welcomeCharacter(new Werewolf("Fenrir", 'M', 40));
+        playground.welcomeCharacter(new LivingSnowman("Sid", 'M', 3));
+        closedEnclosure.welcomeCharacter(new Reindeer("Rudolph", 'M', 8));
+        closedEnclosure.welcomeCharacter(new Reindeer("Comet", 'F', 6));
+        openEnclosure.welcomeCharacter(new Werewolf("Robert Pattinson", 'M', 30));
 
+        return village;
+    }
+
+    public static void main(String[] args) {
+
+        SantaVillage village = createVillage();
         ConsoleReader reader = new ConsoleReader();
         SantaClaus santa = village.getSantaClaus();
 
