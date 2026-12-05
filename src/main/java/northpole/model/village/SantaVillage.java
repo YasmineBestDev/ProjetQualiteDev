@@ -86,6 +86,25 @@ public class SantaVillage {
 
     }
 
+    public int countCharacters() {
+        int total = 0;
+        for (Building building : buildings) {
+            total += building.getNumberOfCharacters();
+        }
+        return total;
+    }
+
+    public void displayCharacters() {
+        System.out.println("Personnages du village : " + countCharacters());
+        for (Building building : buildings) {
+            System.out.println(building.getClass().getSimpleName());
+            for (GameCharacter character : building.getCharacters()) {
+                System.out.println("  " + character);
+            }
+        }
+    }
+
+
 
     public static void main(String[] args) {
 
@@ -113,6 +132,7 @@ public class SantaVillage {
         for (int i = 0; i < NUMBER_OF_TURNS; i++) {
             System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
             village.passTime(random);
+            village.displayCharacters();
             menu.run(3);
         }
     }
