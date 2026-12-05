@@ -25,6 +25,7 @@ public class SantaVillage {
     private final double maxArea;
     private final int maxCapacity;
     private static final int NUMBER_OF_TURNS = 10;
+    private final SantaClaus santa;
 
     /**
      * Creates a village without any building.
@@ -36,6 +37,7 @@ public class SantaVillage {
 
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
+        this.santa = SantaClaus.getInstance();
 
         buildings = new ArrayList<>();
 
@@ -70,6 +72,10 @@ public class SantaVillage {
      */
     public List<Building> getBuildings() {
         return Collections.unmodifiableList(buildings);
+    }
+
+    public SantaClaus getSantaClaus() {
+        return santa;
     }
 
     public void passTime(Random random) {
@@ -120,7 +126,7 @@ public class SantaVillage {
         cabin2.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
 
         ConsoleReader reader = new ConsoleReader();
-        SantaClaus santa = SantaClaus.getInstance();
+        SantaClaus santa = village.getSantaClaus();
 
         ExamineBuildingCommand examine = new ExamineBuildingCommand(santa, village, reader);
         CleanBuildingCommand clean = new CleanBuildingCommand(santa, village, reader);
