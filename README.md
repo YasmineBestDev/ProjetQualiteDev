@@ -1,4 +1,41 @@
 # ProjetQualiteDev
+
+## 1. Présentation
+
+### 2. Lancer le jeu
+
+1. **Prérequis** : Java 17 et Maven installés.
+
+2. **Récupérer le projet** : avec un `git clone` du dépôt `YasmineBestDev/ProjetQualiteDev`, puis `cd ProjetQualiteDev`.
+
+3. **Compiler et lancer le jeu** avec deux commandes :
+
+```
+mvn compile
+java -cp target/classes northpole.model.village.SantaVillage
+```
+
+Dans IntelliJ, on peut aussi lancer la méthode `main` de la classe `SantaVillage` avec la flèche verte.
+
+4. **Lancer les tests** : `mvn verify` exécute les tests JUnit et génère le rapport de couverture JaCoCo, disponible dans `target/site/jacoco/index.html`.
+
+## 3. Règles du jeu
+
+Le jeu se joue au tour par tour (10 tours).
+
+Chaque tour, le temps passe : les personnages ont faim, se fatiguent et font du bruit, et les lycanthropes peuvent rencontrer des humanoïdes. Ensuite, le village s'affiche.
+
+On dispose de 3 actions par tour, grâce au menu :
+- examiner un bâtiment ;
+- nettoyer un bâtiment ;
+- transférer un personnage.
+
+Saisir `0` termine le tour.
+## 4. Architecture
+
+
+
+
 ```mermaid
 classDiagram
     class GameCharacter {
@@ -300,4 +337,13 @@ classDiagram
     }
 
 ```
+
+
+## 5. Modèles de conception
+
+## 6. Qualité
+
+## 7. Clôture du travail
+
+## 8. Sources
     
