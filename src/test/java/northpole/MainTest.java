@@ -22,7 +22,7 @@ class MainTest {
     @Test
     void mainRunsWithoutError() {
         InputStream originalIn = System.in;
-        System.setIn(new ByteArrayInputStream("0\n".getBytes()));
+        System.setIn(new ByteArrayInputStream("0\n".repeat(20).getBytes()));
         try {
             assertDoesNotThrow(() -> Main.main(new String[0]));
         } finally {
