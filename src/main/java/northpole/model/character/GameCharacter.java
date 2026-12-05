@@ -2,6 +2,8 @@ package northpole.model.character;
 
 import northpole.model.food.Food;
 
+import java.util.Random;
+
 /**
  * A character of the Northpole village.
  *
@@ -15,6 +17,15 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
     private static final int MAX_INDICATOR_VALUE = 100;
     /* Hunger and tiredness added each time a character moves. */
     private static final int MOVE_COST = 3;
+
+    private static final double HUNGER_CHANCE = 0.5;
+
+    private static final double TIREDNESS_CHANCE = 0.4;
+
+    private static final double NOISE_CHANCE = 0.5;
+
+    private static final int TIME_COST = 5;
+
 
     private final String name;
     private final char gender;
@@ -185,6 +196,22 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
     }
 
     public abstract String makeASound();
+
+
+    public void passTime(Random random) {
+        if (random.nextDouble() < HUNGER_CHANCE) {
+            setHungerMetric(Math.min(MAX_INDICATOR_VALUE, this.hungerMetric + TIME_COST));
+        }
+        if (random.nextDouble() < TIREDNESS_CHANCE) {
+            setTirednessMetric(Math.min(MAX_INDICATOR_VALUE, this.tirednessMetric + TIME_COST));
+        }
+        if (random.nextDouble() < NOISE_CHANCE) {
+            setIsNoisy(true);
+            System.out.println(getName() + " : " + makeASound());
+        } else {
+            setIsNoisy(false);
+        }
+    }
 
     /**
      * Provides a description of the character.
