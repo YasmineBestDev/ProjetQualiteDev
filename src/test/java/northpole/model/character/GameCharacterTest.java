@@ -4,6 +4,8 @@ import northpole.model.food.BasicFood;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
+import java.util.Random;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -135,6 +137,50 @@ class GameCharacterTest {
     void constructor_acceptsAccentedName(){
         GameCharacter santa = new Reindeer("Père Noël", 'M', 8);
         assertEquals("Père Noël", santa.getName());
+    }
+
+    private static Random fixedRandom(double value) {
+        return new Random() {
+            @Override
+            public double nextDouble() {
+                return value;
+            }
+        };
+    }
+
+    @Test
+    void passTime_increasesHungerWhenTheDrawIsLow(){
+        character.passTime(fixedRandom(0.0));
+        assertEquals(5, character.getHungerMetric());
+    }
+
+    @Test
+    void passTime_increasesTirednessWhenTheDrawIsLow(){
+        character.passTime(fixedRandom(0.0));
+        assertEquals(5, character.getTirednessMetric());
+    }
+
+    @Test
+    void passTime_changesNothingWhenTheDrawIsHigh(){
+        character.passTime(fixedRandom(0.99));
+        assertEquals(0, character.getHungerMetric());
+        assertEquals(0, character.getTirednessMetric());
+        assertFalse(character.isNoisy());
+    }
+
+    @Test
+    void passTime_doesNotGoBeyond100(){
+        character.setHungerMetric(98);
+        character.passTime(fixedRandom(0.0));
+        assertEquals(100, character.getHungerMetric());
+    }
+
+    @Test
+    void passTime_makesCharacterNoisyThenSilent(){
+        character.passTime(fixedRandom(0.0));
+        assertTrue(character.isNoisy());
+        character.passTime(fixedRandom(0.99));
+        assertFalse(character.isNoisy());
     }
 
 }
