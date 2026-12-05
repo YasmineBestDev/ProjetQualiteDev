@@ -219,6 +219,20 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
      * @return class name and character attributes.
      */
 
+    public String getSummary() {
+        String summary = getName() + " (" + getClass().getSimpleName() + ")"
+                + " | faim " + getHungerMetric()
+                + " | fatigue " + getTirednessMetric()
+                + " | magie " + getChristmasMagicMetric();
+        if (isResting()) {
+            summary += " | repos";
+        }
+        if (isNoisy()) {
+            summary += " | bruyant";
+        }
+        return summary;
+    }
+
     @Override
     public String toString() {
         return getClass().getSimpleName() + "(" +

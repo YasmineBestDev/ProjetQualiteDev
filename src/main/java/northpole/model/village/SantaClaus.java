@@ -45,7 +45,7 @@ public class SantaClaus {
         System.out.println("  Propreté : " + building.getCleanliness());
         System.out.println("  Personnages (" + building.getNumberOfCharacters() + ") :");
         for (GameCharacter character : building.getCharacters()) {
-            System.out.println("    " + character);
+            System.out.println("    " + character.getSummary());
         }
     }
     /**

@@ -37,7 +37,7 @@ public class TransferCharacterCommand implements Command {
         }
         List<GameCharacter> gameCharacterList= from.getCharacters();
         for (int i = 0; i < gameCharacterList.size(); i++) {
-            System.out.println((i + 1) + ". " + gameCharacterList.get(i));
+            System.out.println((i + 1) + ". " + gameCharacterList.get(i).getSummary());
         }
         int index = reader.readInt("Quel personnage ?") - 1;
         if (index < 0 || index >= gameCharacterList.size()) {
@@ -50,10 +50,10 @@ public class TransferCharacterCommand implements Command {
         }
         try {
             santa.transfer(gameCharacterList.get(index), from, to);
-            System.out.println("Personnage tranféré");
-        }
-        catch (BuildingIsFullException | CharacterAlreadyExistsException | CharacterNotFoundException e) {
-            System.out.println("Impossible : " + e.getMessage());
+            System.out.println("Personnage transféré.");
+        } catch (CharacterNotFoundException | CharacterNotAllowedException
+                 | BuildingIsFullException | CharacterAlreadyExistsException e) {
+            System.out.println("Action impossible : " + e.getMessage());
         }
     }
 

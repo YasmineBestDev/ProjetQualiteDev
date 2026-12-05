@@ -100,9 +100,11 @@ public class SantaVillage {
     public void displayCharacters() {
         System.out.println("Personnages du village : " + countCharacters());
         for (Building building : buildings) {
-            System.out.println(building.getClass().getSimpleName());
-            for (GameCharacter character : building.getCharacters()) {
-                System.out.println("  " + character);
+            if (building.getNumberOfCharacters() > 0) {
+                System.out.println(building.getClass().getSimpleName());
+                for (GameCharacter character : building.getCharacters()) {
+                    System.out.println("  " + character.getSummary());
+                }
             }
         }
     }
