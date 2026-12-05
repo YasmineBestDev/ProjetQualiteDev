@@ -39,10 +39,15 @@ public class SantaClaus {
      */
 
     public void examine(Building building) {
-        System.out.println(building);
+        System.out.println(building.getClass().getSimpleName());
+        System.out.println("  Superficie : " + building.getArea());
+        System.out.println("  Capacité : " + building.getCapacity());
+        System.out.println("  Propreté : " + building.getCleanliness());
+        System.out.println("  Personnages (" + building.getNumberOfCharacters() + ") :");
+        for (GameCharacter character : building.getCharacters()) {
+            System.out.println("    " + character);
+        }
     }
-
-
     /**
      * Asks for the maintenance of a building.
      *
