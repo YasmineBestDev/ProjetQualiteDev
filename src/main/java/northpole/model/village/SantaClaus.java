@@ -43,6 +43,10 @@ public class SantaClaus {
         System.out.println("  Superficie : " + building.getArea());
         System.out.println("  Capacité : " + building.getCapacity());
         System.out.println("  Propreté : " + building.getCleanliness());
+        String details = building.getDetails();
+        if (!details.isEmpty()) {
+            System.out.println(details);
+        }
         System.out.println("  Personnages (" + building.getNumberOfCharacters() + ") :");
         for (GameCharacter character : building.getCharacters()) {
             System.out.println("    " + character.getSummary());

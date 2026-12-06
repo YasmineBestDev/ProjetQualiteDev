@@ -176,6 +176,10 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
         return false;
     }
 
+    public String getDetails() {
+        return "";
+    }
+
     public void passTime(Random random){
         if (random.nextDouble() < DIRTY_CHANCE) {
             dirty();
