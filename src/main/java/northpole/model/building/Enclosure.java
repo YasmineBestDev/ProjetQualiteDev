@@ -25,17 +25,17 @@ public final class Enclosure extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         if (character != null) {
             if (!(character instanceof Creature)) {
-                throw new CharacterNotAllowedException("Un enclos n'accueil que des créatures.");
+                throw new CharacterNotAllowedException("Un enclos n'accueille que des créatures.");
             }
             if (!getCharacters().isEmpty()
                     && getCharacters().get(0).getClass() != character.getClass()) {
-                throw new CharacterNotAllowedException("Un enclos n'accueil qu'un type de créature à la fois.");
+                throw new CharacterNotAllowedException("Un enclos n'accueille qu'un type de créature à la fois.");
             }
         }
-        super.welcomeCharacter(character);
+        super.checkCanWelcome(character);
     }
 
     @Override

@@ -22,11 +22,11 @@ public final class Playground extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         if (character != null && !(character instanceof Entertainable || character instanceof FantasticBeing)) {
-            throw new CharacterNotAllowedException("Une aire de jeu n'accueille que els personnages divertissable ou fantastique.");
+            throw new CharacterNotAllowedException("Une aire de jeu n'accueille que les personnages divertissables ou fantastiques.");
         }
-        super.welcomeCharacter(character);
+        super.checkCanWelcome(character);
     }
 
     @Override

@@ -165,11 +165,11 @@ public class SantaVillage {
 
         cabin1.welcomeCharacter(new Elf("Legolas", 'M', 300));
         cabin1.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
-        cabin2.welcomeCharacter(new ChristmasFairy("Ryna", 'F', 40));
+        cabin2.welcomeCharacter(new ChristmasFairy("Kubrick", 'F', 40));
         workShop.welcomeCharacter(new Elf("Buddy", 'M', 30));
         workShop.welcomeCharacter(new ChristmasFairy("Clochette", 'F', 25));
         postOffice.welcomeCharacter(new PostmanElf("Hermes", 'M', 50));
-        toyShop.welcomeCharacter(new VisitingChild("Emma", 'F', 7));
+        toyShop.welcomeCharacter(new VisitingChild("Matteo", 'F', 7));
         school.welcomeCharacter(new NorthSpirit("Coppola", 'F', 200));
         playground.welcomeCharacter(new VisitingChild("Lucas", 'M', 8));
         playground.welcomeCharacter(new Werewolf("Fenrir", 'M', 40));

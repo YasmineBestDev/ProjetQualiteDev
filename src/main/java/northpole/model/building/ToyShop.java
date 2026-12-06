@@ -19,11 +19,11 @@ public final class ToyShop extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         if (character != null && !(character instanceof Humanoid && character instanceof Entertainable)) {
             throw new CharacterNotAllowedException("Une boutique de jeu n'accueil que les humanoïdes.");
         }
-        super.welcomeCharacter(character);
+        super.checkCanWelcome(character);
     }
 
     @Override

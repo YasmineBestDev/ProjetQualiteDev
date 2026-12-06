@@ -47,8 +47,8 @@ public final class Reserve extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
-        throw new CharacterNotAllowedException("Une réserve n'accueil pas de personnages.");
+    protected void checkCanWelcome(GameCharacter character) {
+        throw new CharacterNotAllowedException("Une réserve n'accueille pas de personnages.");
     }
     
     public void runActivities(){}
