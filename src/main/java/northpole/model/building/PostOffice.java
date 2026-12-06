@@ -18,11 +18,11 @@ public final class PostOffice extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         if (character != null && !(character instanceof PostmanElf)) {
             throw new CharacterNotAllowedException("Un bureau de poste n'accueil que des elfes postiers.");
         }
-        super.welcomeCharacter(character);
+        super.checkCanWelcome(character);
     }
 
     @Override

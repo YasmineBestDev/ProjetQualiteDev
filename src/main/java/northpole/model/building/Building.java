@@ -82,30 +82,54 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
     }
 
     /**
-     * Welcomes a character into the building.
+     * Checks that a character can be welcomed, without changing the building.
+     * Subclasses add their own rule here, then call super.checkCanWelcome(character).
      *
-     * @param character
+     * @param character the character to check
      * @throws IllegalArgumentException if character is null
      * @throws BuildingIsFullException if building is full
-     * @throws CharacterAlreadyExistsException is the character is already in the building
+     * @throws CharacterAlreadyExistsException if the character is already in the building
      **/
-
-    public void welcomeCharacter(GameCharacter character){
-        if (character == null){
+    protected void checkCanWelcome(GameCharacter character) {
+        if (character == null) {
             throw new IllegalArgumentException("Cannot welcome an empty object.");
         }
-        if (numberOfCharacters == capacity){
+        if (numberOfCharacters == capacity) {
             throw new BuildingIsFullException("Building is full and cannot welcome another character.");
         }
-        if (characters.contains(character)){
+        if (characters.contains(character)) {
             throw new CharacterAlreadyExistsException("Building already contains the specified character.");
-        }
-        else {
-            characters.add(character);
-            numberOfCharacters++;
         }
     }
 
+    /**
+     * Welcomes a character into the building.
+     *
+     * @param character the character to welcome
+     * @throws IllegalArgumentException if character is null
+     * @throws BuildingIsFullException if building is full
+     * @throws CharacterAlreadyExistsException if the character is already in the building
+     **/
+    public void welcomeCharacter(GameCharacter character) {
+        checkCanWelcome(character);
+        characters.add(character);
+        numberOfCharacters++;
+    }
+
+    /**
+     * Tells whether a character can be welcomed, without changing the building.
+     *
+     * @param character the character to check
+     * @return true if the building would accept the character
+     */
+    public boolean canWelcome(GameCharacter character) {
+        try {
+            checkCanWelcome(character);
+            return true;
+        } catch (CharacterNotAllowedException | BuildingIsFullException | CharacterAlreadyExistsException e) {
+            return false;
+        }
+    }
     /**
      * Removes a character from the building.
      *
@@ -150,6 +174,10 @@ public abstract sealed class Building permits Playground, CandyShop, MagicSchool
 
     public boolean isOpen() {
         return false;
+    }
+
+    public String getDetails() {
+        return "";
     }
 
     public void passTime(Random random){

@@ -17,17 +17,17 @@ public final class Cabin extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         if (character != null) {
             if (!(character instanceof Humanoid)) {
-                throw new CharacterNotAllowedException("Un chalet n'accueil qu des humanoïdes.");
+                throw new CharacterNotAllowedException("Un chalet n'accueille que des humanoïdes.");
             }
             if (!getCharacters().isEmpty()
                     && getCharacters().get(0).getGender() != character.getGender()) {
                 throw new CharacterNotAllowedException("Un chalet ne peut pas être mixte.");
             }
         }
-        super.welcomeCharacter(character);
+        super.checkCanWelcome(character);
     }
 
     @Override

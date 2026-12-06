@@ -38,7 +38,7 @@ public final class ClockTower extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         throw new CharacterNotAllowedException("The clock tower welcomes no character.");
     }
 

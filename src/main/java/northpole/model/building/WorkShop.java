@@ -19,11 +19,11 @@ public final class WorkShop extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         if (character != null && !(character instanceof Elf || character instanceof ChristmasFairy)) {
             throw new CharacterNotAllowedException("Un atelier n'accueil que des lutins et des fées de Noël.");
         }
-        super.welcomeCharacter(character);
+        super.checkCanWelcome(character);
     }
 
     @Override

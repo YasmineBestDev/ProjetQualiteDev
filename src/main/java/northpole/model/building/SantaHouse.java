@@ -21,7 +21,7 @@ public final class SantaHouse extends Building {
     }
 
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         throw new CharacterNotAllowedException("La maison du père noël n'accueil pas de personnages.");
     }
     

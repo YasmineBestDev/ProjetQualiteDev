@@ -26,6 +26,10 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
 
     private static final int TIME_COST = 5;
 
+    private static final int HUNGRY_LEVEL = 10;
+
+    private static final int HUNGER_MAGIC_LOSS = 10;
+
 
     private final String name;
     private final char gender;
@@ -210,6 +214,9 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
             System.out.println(getName() + " : " + makeASound());
         } else {
             setIsNoisy(false);
+        }
+        if (hungerMetric >= HUNGRY_LEVEL) {
+            decreaseChristmasMagic(HUNGER_MAGIC_LOSS);
         }
     }
 

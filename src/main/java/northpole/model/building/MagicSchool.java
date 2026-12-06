@@ -17,11 +17,11 @@ public final class MagicSchool extends Building {
     }
     
     @Override
-    public void welcomeCharacter(GameCharacter character) {
+    protected void checkCanWelcome(GameCharacter character) {
         if (character != null && !(character instanceof FantasticBeing)) {
             throw new CharacterNotAllowedException("Une école de magie n'accueille que les créatures fantastiques.");
         }
-        super.welcomeCharacter(character);
+        super.checkCanWelcome(character);
     }
 
     @Override

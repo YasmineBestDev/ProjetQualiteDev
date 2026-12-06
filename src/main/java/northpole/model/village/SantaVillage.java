@@ -23,6 +23,8 @@ public class SantaVillage {
     private final int maxCapacity;
     private static final int NUMBER_OF_TURNS = 10;
     private final SantaClaus santa;
+    private static final int WIN_THRESHOLD = 1000;
+    private static final int LOSE_THRESHOLD = 500;
 
     /**
      * Creates a village without any building.
@@ -97,6 +99,28 @@ public class SantaVillage {
         return total;
     }
 
+    public int getTotalMagic() {
+        return ClockTower.getInstance().getTotalMagic(buildings);
+    }
+
+    public GameStatus getStatus() {
+        int totalMagic = getTotalMagic();
+        if (totalMagic > WIN_THRESHOLD) {
+            return GameStatus.WON;
+        }
+        if (totalMagic < LOSE_THRESHOLD) {
+            return GameStatus.LOST;
+        }
+        return GameStatus.IN_PROGRESS;
+    }
+
+    public void displayMagic() {
+        System.out.println("Magie de Noël totale : " + getTotalMagic()
+                + " (victoire au-dessus de " + WIN_THRESHOLD
+                + ", défaite en dessous de " + LOSE_THRESHOLD + ")");
+    }
+
+
     public void displayCharacters() {
         System.out.println("Personnages du village : " + countCharacters());
         for (Building building : buildings) {
@@ -141,11 +165,11 @@ public class SantaVillage {
 
         cabin1.welcomeCharacter(new Elf("Legolas", 'M', 300));
         cabin1.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
-        cabin2.welcomeCharacter(new ChristmasFairy("Ryna", 'F', 40));
+        cabin2.welcomeCharacter(new ChristmasFairy("Kubrick", 'F', 40));
         workShop.welcomeCharacter(new Elf("Buddy", 'M', 30));
         workShop.welcomeCharacter(new ChristmasFairy("Clochette", 'F', 25));
         postOffice.welcomeCharacter(new PostmanElf("Hermes", 'M', 50));
-        toyShop.welcomeCharacter(new VisitingChild("Emma", 'F', 7));
+        toyShop.welcomeCharacter(new VisitingChild("Matteo", 'F', 7));
         school.welcomeCharacter(new NorthSpirit("Coppola", 'F', 200));
         playground.welcomeCharacter(new VisitingChild("Lucas", 'M', 8));
         playground.welcomeCharacter(new Werewolf("Fenrir", 'M', 40));
@@ -170,11 +194,23 @@ public class SantaVillage {
         Menu menu = new Menu(List.of(examine, clean, transfer), reader);
 
         Random random = new Random();
-        for (int i = 0; i < NUMBER_OF_TURNS; i++) {
+
+        GameStatus status = GameStatus.IN_PROGRESS;
+        for (int i = 0; i < NUMBER_OF_TURNS && status == GameStatus.IN_PROGRESS; i++) {
             System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
             village.passTime(random);
             village.displayCharacters();
+            village.displayMagic();
             menu.run(3);
+            status = village.getStatus();
+        }
+
+        if (status == GameStatus.WON) {
+            System.out.println("Victoire ! La magie de Noël est assez forte : le Père Noël lance la tournée !");
+        } else if (status == GameStatus.LOST) {
+            System.out.println("Défaite... la magie de Noël est trop faible, la tournée est annulée.");
+        } else {
+            System.out.println("Fin des " + NUMBER_OF_TURNS + " tours : la magie n'a pas suffi pour lancer la tournée.");
         }
     }
 }

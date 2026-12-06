@@ -183,4 +183,36 @@ class GameCharacterTest {
         assertFalse(character.isNoisy());
     }
 
+    @Test
+    void passTimeAffamePerdDeLaMagie() {
+        GameCharacter rudolph = new Reindeer("Rudolph", 'M', 8);
+        Random alwaysHungry = fixedRandom(0.0);
+
+        for (int i = 0; i < 10; i++) {
+            rudolph.passTime(alwaysHungry);
+        }
+
+        assertTrue(rudolph.getChristmasMagicMetric() < 50);
+    }
+
+    @Test
+    void passTimeNonAffameNePerdPasDeMagie() {
+        GameCharacter rudolph = new Reindeer("Rudolph", 'M', 8);
+        Random neverHungry = fixedRandom(0.99);
+
+        for (int i = 0; i < 10; i++) {
+            rudolph.passTime(neverHungry);
+        }
+
+        assertEquals(50, rudolph.getChristmasMagicMetric());
+    }
+
+    @Test
+    void getSummaryDecritLePersonnage() {
+        GameCharacter rudolph = new Reindeer("Rudolph", 'M', 8);
+
+        assertEquals("Rudolph (Reindeer) | faim 0 | fatigue 0 | magie 50", rudolph.getSummary());
+    }
+
+
 }
