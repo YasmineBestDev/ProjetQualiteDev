@@ -5,6 +5,7 @@ import northpole.model.character.GameCharacter;
 import northpole.model.exceptions.*;
 import northpole.model.village.SantaClaus;
 import northpole.model.village.SantaVillage;
+import java.util.ArrayList;
 
 import java.util.List;
 
@@ -39,17 +40,30 @@ public class TransferCharacterCommand implements Command {
         for (int i = 0; i < gameCharacterList.size(); i++) {
             System.out.println((i + 1) + ". " + gameCharacterList.get(i).getSummary());
         }
-        int index = reader.readInt("Quel personnage ?") - 1;
+        int index = reader.readInt("Quel personnage ? ") - 1;
         if (index < 0 || index >= gameCharacterList.size()) {
             System.out.println("Choix invalide");
             return;
         }
-        Building to = reader.chooseBuilding(village, "Bâtiment d'arrivée ? ");
+        GameCharacter character = gameCharacterList.get(index);
+
+        List<Building> destinations = new ArrayList<>();
+        for (Building building : village.getBuildings()) {
+            if (building.canWelcome(character)) {
+                destinations.add(building);
+            }
+        }
+        if (destinations.isEmpty()) {
+            System.out.println("Ce personnage ne peut aller dans aucun bâtiment.");
+            return;
+        }
+
+        Building to = reader.chooseBuilding(destinations, "Bâtiment d'arrivée ? ");
         if (to == null) {
             return;
         }
         try {
-            santa.transfer(gameCharacterList.get(index), from, to);
+            santa.transfer(character, from, to);
             System.out.println("Personnage transféré.");
         } catch (CharacterNotFoundException | CharacterNotAllowedException
                  | BuildingIsFullException | CharacterAlreadyExistsException e) {

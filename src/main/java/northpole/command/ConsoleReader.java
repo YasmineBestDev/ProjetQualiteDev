@@ -28,17 +28,20 @@ public class ConsoleReader {
     }
 
     public Building chooseBuilding(SantaVillage village, String prompt) {
-        List<Building> buildingList = village.getBuildings();
-        for (int i = 0; i < village.getBuildings().size(); i++) {
-            System.out.println((i + 1) + ". " + buildingList.get(i).getClass().getSimpleName());
+        return chooseBuilding(village.getBuildings(), prompt);
+    }
+
+    public Building chooseBuilding(List<Building> buildings, String prompt) {
+        for (int i = 0; i < buildings.size(); i++) {
+            System.out.println((i + 1) + ". " + buildings.get(i).getClass().getSimpleName());
         }
         int index = readInt(prompt) - 1;
-        if (index < 0 || index >= buildingList.size()) {
+        if (index < 0 || index >= buildings.size()) {
             System.out.println("Choix invalide");
             return null;
         }
 
-        return buildingList.get(index);
+        return buildings.get(index);
     }
 
 }
