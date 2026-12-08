@@ -25,7 +25,7 @@ public class ExamineBuildingCommand implements Command {
 
     @Override
     public void execute() {
-        Building building = reader.chooseBuilding(village, "Quel batiment ? ");
+        Building building = reader.chooseBuilding(village, "Quel bâtiment ? ");
         if (building == null) {
             return;
         }
@@ -34,6 +34,6 @@ public class ExamineBuildingCommand implements Command {
 
     @Override
     public String getLabel() {
-        return "Examiner un batiment";
+        return "Examiner un bâtiment";
     }
 }
