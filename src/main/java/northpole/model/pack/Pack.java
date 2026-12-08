@@ -117,26 +117,28 @@ public final class Pack {
             }
         }
 
-        public void addMember(Werewolf w) {
-            if (w == null) {
-                throw new IllegalArgumentException("Le loup ne peut pas être nul.");
-            }
-            if (members.contains(w)) {
-                throw new IllegalArgumentException("Ce loup est déjà membre de cette meute.");
-            }
-            if (!w.isLone()) {
-                throw new IllegalArgumentException("Ce loup appartient déjà à une autre meute.");
-            }
-            members.add(w);
-            w.joinPack(this);
-        }
+    }
 
-        public void removeMember(Werewolf w) {
-            if (w != null && members.remove(w)) {
-                w.leavePack();
-                if (alphaCouple != null && (w.equals(getAlphaMale()) || w.equals(getAlphaFemale()))) {
-                    alphaCouple = null;
-                }
+    public void addMember(Werewolf w) {
+        if (w == null) {
+            throw new IllegalArgumentException("Le loup ne peut pas être nul.");
+        }
+        if (members.contains(w)) {
+            throw new IllegalArgumentException("Ce loup est déjà membre de cette meute.");
+        }
+        if (!w.isLone()) {
+            throw new IllegalArgumentException("Ce loup appartient déjà à une autre meute.");
+        }
+        members.add(w);
+        w.joinPack(this);
+    }
+
+    public void removeMember(Werewolf w) {
+        if (w != null && members.remove(w)) {
+            w.leavePack();
+            if (alphaCouple != null && (w.equals(getAlphaMale()) || w.equals(getAlphaFemale()))) {
+                alphaCouple = null;
             }
         }
+    }
 }
