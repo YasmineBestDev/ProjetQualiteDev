@@ -63,7 +63,14 @@ public class Couple {
         for (int i = 0; i < numberOfBabies; i++) {
             // Nom unique : "Bebe 1", "Bebe 2", ...
             numberOfBabiesBorn++;
-            String name = "Bebe " + numberOfBabiesBorn;
+            StringBuilder suffix = new StringBuilder();
+            int n = numberOfBabiesBorn;
+            while (n > 0) {
+                n--;
+                suffix.insert(0, (char) ('A' + n % 26));
+                n = n / 26;
+            }
+            String name = "Bebe " + suffix;
             // Sexe tiré à pile ou face
             char gender = 'F';
             if (random.nextBoolean()) {
@@ -75,3 +82,4 @@ public class Couple {
         return babies;
     }
 }
+
