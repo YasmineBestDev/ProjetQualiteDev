@@ -22,7 +22,7 @@ public class Couple {
 
     private final Werewolf male;
     private final Werewolf female;
-    private int numberOfBabiesBorn;
+    private static int numberOfBabiesBorn;
 
     public Couple(Werewolf male, Werewolf female) {
         if (male == null || female == null || male.getSex() != Sex.MALE || female.getSex() != Sex.FEMALE) {
