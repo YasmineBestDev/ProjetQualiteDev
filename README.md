@@ -1,45 +1,86 @@
 # ProjetQualiteDev
+
+## 1. Présentation
+
+### 2. Lancer le jeu
+
+1. **Prérequis** : Java 17 et Maven installés.
+
+2. **Récupérer le projet** : avec un `git clone` du dépôt `YasmineBestDev/ProjetQualiteDev`, puis `cd ProjetQualiteDev`.
+
+3. **Compiler et lancer le jeu** avec deux commandes :
+
+```
+mvn compile
+java -cp target/classes northpole.model.village.SantaVillage
+```
+
+Dans IntelliJ, on peut aussi lancer la méthode `main` de la classe `SantaVillage` avec la flèche verte.
+
+4. **Lancer les tests** : `mvn verify` exécute les tests JUnit et génère le rapport de couverture JaCoCo, disponible dans `target/site/jacoco/index.html`.
+
+## 3. Règles du jeu
+
+Le jeu se joue au tour par tour (10 tours).
+
+Chaque tour, le temps passe : les personnages ont faim, se fatiguent et font du bruit, et les lycanthropes peuvent rencontrer des humanoïdes. Ensuite, le village s'affiche.
+
+On dispose de 3 actions par tour, grâce au menu :
+- examiner un bâtiment ;
+- nettoyer un bâtiment ;
+- transférer un personnage.
+
+Saisir `0` termine le tour.
+## 4. Architecture
+
+
+
+
 ```mermaid
 classDiagram
-
-    class Character {
+    class GameCharacter {
         <<sealed_abstract>>
-        -name : String;
-        -gender : char;
-        -age : int;
-        -hungerMetric : int;
-        -tirednessMetric : int;
-        -isResting : boolean;
-        -isNoisy: boolean;
-        -christmasMagicMetric : int;
-        #makeASound() String;
-        #move() void;
-        #eat() void;
-        #rest() void;
-        #workOut() void;
-        #increaseChristmasMagic() void;
-        #decreaseChristmasMagic() void;
-        #performsActivity() void;
+        -name String
+        -gender char
+        -age int
+        -hungerMetric int
+        -tirednessMetric int
+        -isResting boolean
+        -isNoisy boolean
+        -christmasMagicMetric int
+        +makeASound()* String
+        +move() void
+        +eat(Food food) void
+        +rest() void
+        +becomeActive() void
+        +increaseChristmasMagic(int amount) void
+        +decreaseChristmasMagic(int amount) void
+        +toString() String
     }
 
     class Humanoid {
-
+        <<sealed_abstract>>
     }
 
     class Elf {
-
+        <<final>>
+        -ElfState state
+        +becomePrankster() void
+        +becomeNormal() void
+        +playPrank(Prank prank, List~GameCharacter~ witnesses) void
     }
 
     class PostmanElf {
-
+        <<final>>
     }
 
     class ChristmasFairy {
-
+        <<final>>
     }
 
     class VisitingChild {
-
+        <<final>>
+        +increaseChristmasMagic(int amount) void
     }
 
     Humanoid <|-- Elf
@@ -48,70 +89,78 @@ classDiagram
     Humanoid <|-- VisitingChild
 
     class Creature {
-
+        <<sealed_abstract>>
     }
 
-    Creature ..> Humanoid : devours
+    Creature ..> Humanoid: devours
 
     class Reindeer {
-
+        <<final>>
     }
 
     class Werewolf {
-
+        <<final>>
     }
 
     class LivingSnowman {
-
+        <<final>>
+        -int timeIndoors
+        +melt() void
+        -boolean melted
+        +stayIndoors() void
+        +leaveIndoors() void
+        +isMelted() boolean
     }
 
     class NorthSpirit {
-
+        <<final>>
     }
 
     Creature <|-- Reindeer
     Creature <|-- Werewolf
     Creature <|-- LivingSnowman
     Creature <|-- NorthSpirit
+    GameCharacter <|-- Humanoid
+    GameCharacter <|-- Creature
 
-    Character <|-- Humanoid
-    Character <|-- Creature
-    
     class BasicFood {
         <<enumeration>>
         BISCUITS,
-        HOT CHOCOLATE,
+        HOT_CHOCOLATE,
         MARSHMALLOWS,
         OATMEAL
+        -int nutritionalValue
+        +getNutritionalValue() int
     }
 
     class Sweet {
         <<enumeration>>
-        CANDY CANE,
+        CANDY_CANE,
         CANDY
+        -int nutritionalValue
+        +getNutritionalValue() int
     }
 
     class Food {
         <<sealed_interface>>
-        #getNutritionalValue() int
+        +getNutritionalValue() int
     }
 
     Food <|.. BasicFood
     Food <|.. Sweet
-    
-    Character --> Food: eats
+    GameCharacter ..> Food: eats
 
     class Entertainable {
         <<interface>>
-        #entertain() void;
+        +entertain() void
     }
 
     Entertainable <|.. Elf
-    Entertainable <|.. VisitingChild 
+    Entertainable <|.. VisitingChild
 
     class Worker {
         <<interface>>
-        #work() void;
+        +work() void
     }
 
     Worker <|.. Elf
@@ -120,7 +169,7 @@ classDiagram
 
     class FantasticBeing {
         <<interface>>
-        #behaveFantastically() void;
+        +behaveFantastically() void
     }
 
     FantasticBeing <|.. Elf
@@ -131,30 +180,33 @@ classDiagram
 
     class ElfState {
         <<interface>>
+        +prank(Prank prank, List~GameCharacter~ witnesses) void
     }
 
     class PranksterState {
-
+        +prank(Prank prank, List~GameCharacter~ witnesses) void
     }
 
     class NormalState {
-
+        +prank(Prank prank, List~GameCharacter~ witnesses) void
     }
-
+    Elf --> ElfState : state
     ElfState <|.. PranksterState
     ElfState <|.. NormalState
 
-
     class Prank {
         <<enumeration>>
-        MAGIC MILK,
+        MAGIC_MILK,
         SOCK_SOUP,
         ROLLED_TOILET_PAPER,
-        GOOGLY_EYES,
+        WIGGLY_EYES,
         ZIP_LINE
+        -int prankIntensity
+        +getPrankIntensity() int
     }
 
-    PranksterState --> Prank
+    PranksterState ..> Prank : uses
+    ElfState ..> Prank : uses
     
     class FuneralEncounter {
         -double RESTING_CHANCE$
@@ -162,20 +214,28 @@ classDiagram
         -double WEREWOLF_MULTIPLIER$
         -int WITNESS_MAGIC_LOSS$
         -Random random
-        +trigger(List~Building~ buildings)
-        ~computeDevourChance(Humanoid, Creature) double
+        +trigger(List~Building~ buildings) void
+        ~ computeDevourChance(Humanoid, Creature) double
     }
+    FuneralEncounter ..> Building
+    FuneralEncounter ..> Humanoid
+    FuneralEncounter ..> Creature
 
     class Building {
         <<sealed_abstract>>
-        -double area;
-        -int capacity;
-        -Cleanliness cleanliness;
-        -int numberOfCharacters;
-        -List~Character~ characters;
-        #toString() String;
-        #welcome() void;
-        #clean() void;
+        -double area
+        -int capacity
+        -Cleanliness cleanliness
+        -int numberOfCharacters
+        -List~GameCharacter~ characters
+        +toString() String
+        +welcome(GameCharacter c) void
+        +clean() void
+        +canAccept(GameCharacter c) boolean
+        +leave(GameCharacter c) void
+        +isOpen() boolean
+        +canBeMaintained() boolean
+        +runActivities() void
     }
 
     class Cleanliness {
@@ -185,50 +245,46 @@ classDiagram
         GOOD
     }
 
-    Building --> Cleanliness : cleanliness
-
+    Building --> Cleanliness: cleanliness
+    Building "1" --> "*" GameCharacter
     class SantaHouse {
-
     }
 
     class ClockTower {
-
+        +getTotalMagic() int
+        +getTime() String
     }
 
     class Cabin {
-
     }
 
     class Enclosure {
-
+        -boolean open
     }
 
     class CandyShop {
-
     }
 
     class Workshop {
-
     }
 
     class PostOffice {
-
     }
 
     class MagicSchool {
-
     }
 
     class ToyShop {
-
     }
 
     class Playground {
-
     }
 
     class Reserve {
-
+        -Map~Food,Integer~ stock
+        -int maxQuantity
+        +addFood(Food food, int quantity) void
+        +takeFood(Food food) boolean
     }
 
     Building <|-- SantaHouse
@@ -242,28 +298,52 @@ classDiagram
     Building <|-- ToyShop
     Building <|-- Playground
     Building <|-- Reserve
+    CandyShop ..> Reserve
+    Reserve ..> Food: stocks
 
     class SantaClaus {
         <<singleton>>
-        -SantaClaus INSTANCE$
+        -INSTANCE$ SantaClaus
         -SantaClaus()
         +getInstance()$ SantaClaus
-        +examine(Building building)
-        +requestMaintenance(Building building)
-        +transfer(Character character, Building from, Building to)
+        +examine(Building building) void
+        +requestMaintenance(Building building) void
+        +transfer(GameCharacter character, Building from, Building to) void
     }
 
     class SantaVillage {
-        -SantaClaus INSTANCE$
-        -maxArea double;
-        -maxCapacity int;
-        
+        -SantaClaus santaClaus
+        -maxArea double
+        -maxCapacity int
+        -List~Building~ buildings
+        -int winThreshold
+        -int loseThreshold
+        +displayNumberCharacters() void
+        +displayBuildingsCharacters() void
     }
 
+    SantaVillage --> SantaClaus
+    SantaVillage "1" --> "*" Building
 
-
-
-
+    class Main {
+        -MAX_ACTIONS: int
+        +main(String[] args) void
+        +hungerThread() void
+        +cleanlinessThread() void
+        +foodThread() void
+        +soundThread() void
+        +funeralThread() void
+        +userHandler() void
+    }
 
 ```
+
+
+## 5. Modèles de conception
+
+## 6. Qualité
+
+## 7. Clôture du travail
+
+## 8. Sources
     
