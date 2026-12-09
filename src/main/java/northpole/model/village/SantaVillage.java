@@ -24,7 +24,7 @@ public class SantaVillage {
     private final int maxCapacity;
     private static final int NUMBER_OF_TURNS = 10;
     private final SantaClaus santa;
-    private static final int WIN_THRESHOLD = 1000;
+    private static final int WIN_THRESHOLD = 1500;
     private static final int LOSE_THRESHOLD = 500;
     private Colony colony;
 
@@ -220,6 +220,8 @@ public class SantaVillage {
             System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
             village.passTime(random);
             village.displayCharacters();
+            System.out.println("--- Colonie de lycanthropes ---");
+            viewColony.execute();
             village.displayMagic();
             menu.run(3);
             status = village.getStatus();

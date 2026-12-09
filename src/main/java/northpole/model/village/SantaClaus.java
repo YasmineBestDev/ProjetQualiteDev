@@ -2,7 +2,9 @@ package northpole.model.village;
 
 import northpole.model.building.Building;
 import northpole.model.character.GameCharacter;
+import northpole.model.character.Werewolf;
 import northpole.model.exceptions.BuildingIsOccupiedException;
+import northpole.model.exceptions.CharacterNotAllowedException;
 import northpole.model.exceptions.CharacterNotFoundException;
 
 /**
@@ -77,6 +79,13 @@ public class SantaClaus {
     public void transfer(GameCharacter gameCharacter, Building from, Building to) {
         if (!from.getCharacters().contains(gameCharacter)) {
             throw new CharacterNotFoundException("The characters you're asking for is not here or doesn't exist");
+        }
+
+        // Un lycanthrope qui vit en meute ne peut pas être déplacé tout seul
+        if (gameCharacter instanceof Werewolf werewolf) {
+            if (!werewolf.isLone()) {
+                throw new CharacterNotAllowedException("Un lycanthrope de meute ne peut pas être déplacé seul.");
+            }
         }
         to.welcomeCharacter(gameCharacter);
         from.removeCharacter(gameCharacter);
