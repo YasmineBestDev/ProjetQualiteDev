@@ -14,17 +14,23 @@ import java.util.Random;
  */
 public class Couple {
 
+    // Une portée compte de 1 à 7 bébés (règle du sujet)
     public static final int MIN_BABIES = 1;
     public static final int MAX_BABIES = 7;
+
+    // Caractéristiques d'un bébé : 1 an, force entre 10 et 30
     private static final int BABY_AGE = 1;
     private static final int BABY_MIN_STRENGTH = 10;
     private static final int BABY_STRENGTH_RANGE = 21;
 
+    // Partagé par tous les couples, pour que chaque bébé ait un nom unique
+    private static int numberOfBabiesBorn;
+
     private final Werewolf male;
     private final Werewolf female;
-    private int numberOfBabiesBorn;
 
     public Couple(Werewolf male, Werewolf female) {
+        // Un couple, c'est forcément un mâle et une femelle
         if (male == null || female == null || male.getSex() != Sex.MALE || female.getSex() != Sex.FEMALE) {
             throw new IllegalArgumentException("A couple needs a male and a female.");
         }
@@ -40,6 +46,7 @@ public class Couple {
         return female;
     }
 
+    /** True if this werewolf is one of the two partners. */
     public boolean includes(Werewolf werewolf) {
         return werewolf == male || werewolf == female;
     }
@@ -50,11 +57,14 @@ public class Couple {
 
     /** The couple has between 1 and 7 baby werewolves. */
     public List<Werewolf> haveBabies(Random random) {
+        // Nombre de bébés au hasard, de 1 à 7
         int numberOfBabies = MIN_BABIES + random.nextInt(MAX_BABIES - MIN_BABIES + 1);
         List<Werewolf> babies = new ArrayList<>();
         for (int i = 0; i < numberOfBabies; i++) {
+            // Nom unique : "Bebe 1", "Bebe 2", ...
             numberOfBabiesBorn++;
             String name = "Bebe " + numberOfBabiesBorn;
+            // Sexe tiré à pile ou face
             char gender = 'F';
             if (random.nextBoolean()) {
                 gender = 'M';
