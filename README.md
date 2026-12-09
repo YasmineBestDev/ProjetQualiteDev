@@ -2,6 +2,8 @@
 
 ## 1. Présentation
 
+Ce projet a été développé par Yasmine, Adam Mankai et Gabriel Gouin en suivant les consignes des tp de Mickael Martin Nevot. Il a nécessité plusieurs semaines de travail et consiste en l'implémentation d'une simulation d'un village du père noël vivant et composé de différents types de créatures et de bâtiments. De nombreux évènements peuvent arriver dans ce village notamment des rencontres funèbres où malhreureusement dse pauvres créatures innocentes se font dévorer vivants par de terrifiant loup-garous présent dans les environ sous forme de meutes organisé suivant une hiérarchie stricte ne profitant pas aux plus faibles. Heureusement la magie de noël reste présente dans ce merveilleux village, du moins tant que vous vous en occupez...
+
 ### 2. Lancer le jeu
 
 1. **Prérequis** : Java 17 et Maven installés.
@@ -341,9 +343,19 @@ classDiagram
 
 ## 5. Modèles de conception
 
+
+
 ## 6. Qualité
+
+
 
 ## 7. Clôture du travail
 
+Cette SAE nous a permis de progresser énormément dans le langage de programmation JAVA notamment dans l'implémentation de design pattern(modèle de conception en français), tel que le singleton pour la création du Père-Noël ou encore l'état comme vu plus haut.  
+Cependant le point le plus important ou nous avons progressé et appris de nos erreurs est celui de l'organisation du travail en équipe. Même après quasiment un an et demi de projet de groupe à l'IUT nous nous sommes rendu compte de la difficulté de développer un projet dans lequel de nombreuses dépendances existe et qui ont créé une quantité considérable de problèmes lors de l'implémentation de la colonie de lycanthrope. Une mauvaise répartition des tâches a conduit à des difficulté de fusionner le travail afin de tester le projet et tout autant problèmatique à des impossibilité de merge sur le dépôt git.  
+Heureusement nous avons réussi à surmonter ce problème et à finaliser un travail qualitatif qui nous pensons répondra aux attentes du sujet.
+
 ## 8. Sources
+
+https://www.mickael-martin-nevot.com/
     
