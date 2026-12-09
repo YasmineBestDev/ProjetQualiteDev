@@ -14,13 +14,19 @@ import java.util.Random;
  */
 public final class Werewolf extends Creature implements FantasticBeing {
 
+    // Symboles de rang : '-' veut dire "pas de rang" (loup solitaire)
     public static final char NO_RANK = '-';
     public static final char ALPHA = 'α';
     public static final char OMEGA = 'ω';
+
+    // Valeurs utilisées quand on ne précise ni la force ni l'impétuosité
     public static final int DEFAULT_STRENGTH = 50;
     public static final int DEFAULT_IMPULSIVENESS = 10;
 
+    // Les points du rang comptent 2 fois dans le niveau
     private static final int RANK_WEIGHT = 2;
+
+    // Paliers de niveau et chances de quitter la meute en devenant humain
     private static final int LOW_LEVEL = 50;
     private static final int MEDIUM_LEVEL = 100;
     private static final int HIGH_LEVEL = 150;
@@ -28,15 +34,16 @@ public final class Werewolf extends Creature implements FantasticBeing {
     private static final double LEAVE_CHANCE_MEDIUM_LEVEL = 0.5;
     private static final double LEAVE_CHANCE_HIGH_LEVEL = 0.2;
 
-    private final Sex sex;
-    private Age ageCategory;
-    private final int strength;
-    private final int impulsivenessFactor;
-    private int dominationsExercised;
-    private int dominationsSuffered;
-    private char rank = NO_RANK;
-    private Pack pack;
+    private final Sex sex;                  // ne change jamais
+    private Age ageCategory;                // jeune, adulte ou vieux : change avec grow()
+    private final int strength;             // force du loup
+    private final int impulsivenessFactor;  // un loup impétueux s'attaque à plus fort que lui
+    private int dominationsExercised;       // nombre de fois où il a dominé un autre loup
+    private int dominationsSuffered;        // nombre de fois où il a été dominé
+    private char rank = NO_RANK;            // lettre grecque, '-' s'il est solitaire
+    private Pack pack;                      // sa meute, null s'il est solitaire
 
+    // Constructeur simple : force et impétuosité par défaut
     public Werewolf(String name, char gender, int age) {
         this(name, gender, age, DEFAULT_STRENGTH, DEFAULT_IMPULSIVENESS);
     }
@@ -46,6 +53,7 @@ public final class Werewolf extends Creature implements FantasticBeing {
         if (strength < 0 || impulsivenessFactor < 0) {
             throw new IllegalArgumentException("Strength and impulsiveness cannot be negative.");
         }
+        // On déduit le sexe et la catégorie d'âge des valeurs données
         this.sex = Sex.fromGender(gender);
         this.ageCategory = Age.fromAge(age);
         this.strength = strength;
@@ -88,6 +96,8 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return pack;
     }
 
+    //  Le niveau du loup
+
     /** Domination factor: the dominations exercised minus the dominations suffered. */
     public int getDominationFactor() {
         return dominationsExercised - dominationsSuffered;
@@ -95,6 +105,7 @@ public final class Werewolf extends Creature implements FantasticBeing {
 
     /** Points given by the rank: alpha gives the most points, omega gives the least. */
     private int getRankPoints() {
+        // Position de la lettre dans "αβγδ...ω" : α est en position 0
         int position = Pack.GREEK_RANKS.indexOf(rank);
         if (position < 0) {
             return 0;
@@ -130,6 +141,8 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return sex == Sex.FEMALE;
     }
 
+    //  Hurlements
+
     /** A resting werewolf can neither howl nor hear. */
     public boolean canHowl() {
         return !isResting();
@@ -154,14 +167,19 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return canHear();
     }
 
+    //  Domination
+
     /** A werewolf can try to dominate a target if the target is not too strong for it. */
     public boolean canTryToDominate(Werewolf target) {
+        // On ne s'attaque pas soi-même
         if (target == this) {
             return false;
         }
+        // La femelle α ne peut jamais être dominée
         if (target.isAlphaFemale()) {
             return false;
         }
+        // La cible ne doit pas être trop forte (l'impétuosité fait surestimer ses forces)
         int maxStrength = strength + impulsivenessFactor;
         if (target.strength > maxStrength) {
             return false;
@@ -174,6 +192,7 @@ public final class Werewolf extends Creature implements FantasticBeing {
         if (!canTryToDominate(target)) {
             return false;
         }
+        // L'agresseur gagne s'il a un meilleur niveau, ou si la cible est ω
         boolean aggressorIsStronger = getLevel() > target.getLevel();
         if (aggressorIsStronger || target.isOmega()) {
             swapRanks(target);
@@ -181,6 +200,7 @@ public final class Werewolf extends Creature implements FantasticBeing {
             target.dominationsSuffered++;
             return true;
         }
+        // Sinon la cible résiste et c'est l'agresseur qui perd la face
         dominationsSuffered++;
         return false;
     }
@@ -195,6 +215,7 @@ public final class Werewolf extends Creature implements FantasticBeing {
     /** Loses one rank, but never goes down to omega (omega is declared, not reached). */
     public void lowerRank() {
         int position = Pack.GREEK_RANKS.indexOf(rank);
+        // ψ est l'avant-dernière lettre : on ne descend jamais jusqu'à ω, qui se déclare
         int lastNormalRank = Pack.GREEK_RANKS.length() - 2;
         if (position < 0) {
             return;
@@ -206,10 +227,14 @@ public final class Werewolf extends Creature implements FantasticBeing {
         resetDominations();
     }
 
+    //  Lien avec la meute
+
+    /** Called by the pack when it adds this werewolf. */
     public void joinPack(Pack pack) {
         this.pack = pack;
     }
 
+    /** Asks the pack to remove this werewolf (the pack then calls clearPack). */
     public void leavePack() {
         if (pack != null) {
             pack.removeMember(this);
@@ -226,6 +251,8 @@ public final class Werewolf extends Creature implements FantasticBeing {
         dominationsExercised = 0;
         dominationsSuffered = 0;
     }
+
+    //  Transformation en humain
 
     /** Chance to leave the pack and the enclosure when turning human: the higher the level, the lower the chance. */
     public double getLeaveChance() {
@@ -244,12 +271,15 @@ public final class Werewolf extends Creature implements FantasticBeing {
 
     /** @return true if the werewolf leaves its pack (and the enclosure) for good */
     public boolean goHuman(Random random) {
+        // On tire un nombre entre 0 et 1 : s'il est sous la chance de partir, le loup part
         if (random.nextDouble() < getLeaveChance()) {
             leavePack();
             return true;
         }
         return false;
     }
+
+    //  Vieillissement et affichage
 
     public void grow() {
         ageCategory = ageCategory.next();
@@ -269,6 +299,8 @@ public final class Werewolf extends Creature implements FantasticBeing {
     public String toString() {
         return getName() + " (" + rank + ")";
     }
+
+    // Hérité du TD3 (interface FantasticBeing)
 
     @Override
     public void behaveFantastically() {
