@@ -4,7 +4,7 @@
 
 Tu diriges le Père Noël (`SantaClaus`, unique) dans son village (`SantaVillage`). Le village contient des bâtiments, et chaque bâtiment contient des personnages. Le temps passe tout seul : les personnages ont faim et se fatiguent, les bâtiments se salissent, des événements aléatoires arrivent. À chaque intervalle de temps, le joueur n'a qu'un nombre limité d'actions.
 
-- **Victoire** : le niveau total de magie de Noël du village dépasse un seuil qui dépend de la difficulté choisie au lancement : 1100 en facile, 1250 en moyen, 1350 en difficile. La tournée du Père Noël est alors lancée.
+- **Victoire** : le niveau total de magie de Noël du village dépasse un seuil qui dépend de la difficulté choisie au lancement : 1070 en facile, 1105 en moyen, 1145 en difficile. La tournée du Père Noël est alors lancée.
 - **Défaite** : ce niveau total tombe sous 700, quelle que soit la difficulté.
 - La magie totale est calculée par la tour de l'horloge, en additionnant la magie de tous les personnages présents dans les bâtiments.
 

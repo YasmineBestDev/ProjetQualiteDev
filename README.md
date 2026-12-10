@@ -398,6 +398,7 @@ Heureusement nous avons réussi à surmonter ce problème et à finaliser un tra
 https://www.mickael-martin-nevot.com/
 
   - Adam Mankai : assistant Claude pour : L'équilibrage du jeu (seuils de victoire, les niveaux de difficulté;) la Javadoc; La reformulation de passages du README, une partie des tests.
+  - Gabriel Gouin: assistant Claude pour: une partie des test, aide pour la méthode buildhierarchie dans la classe pack
 
 ## 9. Où trouver chaque point du barème
 
