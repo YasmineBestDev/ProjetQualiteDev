@@ -24,7 +24,7 @@ public class SantaVillage {
     private final int maxCapacity;
     private static final int NUMBER_OF_TURNS = 10;
     private final SantaClaus santa;
-    private static final int WIN_THRESHOLD = 1500;
+    private static final int WIN_THRESHOLD = 1400;
     private static final int LOSE_THRESHOLD = 500;
     private Colony colony;
 
