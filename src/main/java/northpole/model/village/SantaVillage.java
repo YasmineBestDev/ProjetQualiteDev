@@ -24,8 +24,8 @@ public class SantaVillage {
     private final int maxCapacity;
     private static final int NUMBER_OF_TURNS = 10;
     private final SantaClaus santa;
-    private static final int WIN_THRESHOLD = 1400;
-    private static final int LOSE_THRESHOLD = 500;
+    private Difficulty difficulty = Difficulty.MEDIUM;
+    private static final int LOSE_THRESHOLD = 700;
     private Colony colony;
 
     /**
@@ -118,7 +118,7 @@ public class SantaVillage {
 
     public GameStatus getStatus() {
         int totalMagic = getTotalMagic();
-        if (totalMagic > WIN_THRESHOLD) {
+        if (totalMagic > difficulty.getWinThreshold()) {
             return GameStatus.WON;
         }
         if (totalMagic < LOSE_THRESHOLD) {
@@ -129,7 +129,7 @@ public class SantaVillage {
 
     public void displayMagic() {
         System.out.println("Magie de Noël totale : " + getTotalMagic()
-                + " (victoire au-dessus de " + WIN_THRESHOLD
+                + " (victoire au-dessus de " + difficulty.getWinThreshold()
                 + ", défaite en dessous de " + LOSE_THRESHOLD + ")");
     }
 
@@ -198,13 +198,19 @@ public class SantaVillage {
         village.setColony(new Colony(openEnclosure));
 
         return village;
+    }
 
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
     }
 
     public static void main(String[] args) {
 
         SantaVillage village = createVillage();
         ConsoleReader reader = new ConsoleReader();
+        System.out.println("Difficulté : 1. Facile  2. Moyen  3. Difficile");
+        int choice = reader.readInt("Votre choix ? ");
+        village.setDifficulty(Difficulty.fromChoice(choice));
         SantaClaus santa = village.getSantaClaus();
 
         ExamineBuildingCommand examine = new ExamineBuildingCommand(santa, village, reader);

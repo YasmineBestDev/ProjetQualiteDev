@@ -30,7 +30,7 @@ public class Colony implements Iterable<Pack> {
     public static final int SEASON_LENGTH = 3;
 
     // Chances (entre 0 et 1) que chaque événement arrive à un tour
-    public static final double BIRTH_CHANCE = 0.5;
+    public static final double BIRTH_CHANCE = 0.25;
     public static final double AGING_CHANCE = 0.05;
     public static final double HOWL_CHANCE = 0.4;
     public static final double TRANSFORM_CHANCE = 0.02;
@@ -38,7 +38,8 @@ public class Colony implements Iterable<Pack> {
     public static final double OMEGA_LEAVE_CHANCE = 0.1;
     public static final double PACK_HOWL_CHANCE = 0.5;
     private static final String PACK_LOCATION = "l'enclos";
-
+    /** Au-delà de cette taille, une meute n'a plus de nouvelles naissances. */
+    public static final int MAX_PACK_SIZE = 12;
     private final Enclosure enclosure;
     private final List<Pack> packs = new ArrayList<>();
     private final HowlExchange howlExchange = new HowlExchange();
@@ -162,7 +163,8 @@ public class Colony implements Iterable<Pack> {
 
     void breed(Random random) {
         for (Pack pack : packs) {
-            if (random.nextDouble() < BIRTH_CHANCE) {
+            boolean packNotFull = pack.getMembers().size() < MAX_PACK_SIZE;
+            if (packNotFull && random.nextDouble() < BIRTH_CHANCE) {
                 bringBabiesIntoEnclosure(pack, random);
             }
         }
