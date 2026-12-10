@@ -36,7 +36,7 @@ Nous avons implémenté de nombreuses exceptions pour la classe Building dans le
 Concernant les test nous avons décidé de leur créer un fichier. On a décidé d'écrire les test à l'aide de JUNIT 5 et en compilant les test avec maven. Nous utilisons aussi une CI sur github pour vérifier la compatibilité des PR. 
 
 ### 9. Equilibrage de la simulation
-Nous avons décidé de créer 3 niveaux de difficultés permettant de s'adapter à tout le monde, les conditions pour gagner sont donc 
+Nous avons décidé de créer 3 niveaux de difficultés permettant de s'adapter à tout le monde, les conditions pour gagner sont donc de dépasser un certain niveau de magie de noël, 1100 en facile, 1250 en moyen, 1350 en difficile. Et si par malheur la magie de noël s'effondre en dessous de 700 le joueur à alors perdu la partie. Après plusieurs test nous avons aussi ajuster le niveaux de magie gagné en fonction de la présence de tel personnages dans tel bâtiments pour une expérience plus ludique et agréable.
 
 
 
