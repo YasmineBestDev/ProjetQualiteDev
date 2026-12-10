@@ -343,11 +343,49 @@ classDiagram
 
 ## 5. Modèles de conception
 
+**Singleton** : `SantaClaus`, `ClockTower` et `SantaHouse`.
+- *Quoi* : la classe n'a qu'une seule instance, qu'on récupère avec `getInstance()`.
+- *Pourquoi* : il n'y a qu'un Père Noël, une tour de l'horloge et une maison du Père Noël dans le village. Le constructeur est privé, donc personne ne peut en créer un deuxième par erreur.
+
+**Commande (Command)** : `Command`, `Menu`, `ExamineBuildingCommand`, `CleanBuildingCommand`, `TransferCharacterCommand`, `ViewColonyCommand`.
+- *Quoi* : chaque action du menu est un objet avec une méthode `execute()` et un libellé.
+- *Pourquoi* : pour ajouter une action (comme « Voir la colonie »), on crée une classe et on l'ajoute à la liste du menu, sans changer le code du menu.
+
+**État (State)** : `ElfState`, avec `PranksterState` et `NormalState`.
+- *Quoi* : l'elfe garde un objet « état » qui décide de son comportement.
+- *Pourquoi* : un elfe farceur et un elfe normal ne réagissent pas pareil. Le changement d'état remplace de gros `if` dans `Elf`. Ici il n'y a que deux états, donc le gain est petit. Le pattern serait encore plus utile avec plus d'états.
+- *Pourquoi pas Décorateur* : un décorateur ajoute un comportement par-dessus un autre, et on peut en empiler plusieurs. Ici les deux états s'excluent, l'elfe est farceur ou normal, jamais les deux, et il peut redevenir normal. Il garde un seul objet « état » qu'il remplace, donc c'est un État.
+
+**Méthode patron (Template Method)** : `Building`, avec `runActivities()`.
+- *Quoi* : la méthode `passTime(Random random)` de `Building` fixe les étapes d'un tour dans le bâtiment : le bâtiment peut se salir, puis il lance ses activités avec `runActivities()` (méthode abstraite), puis il s'occupe des bonhommes de neige présents.
+- *Pourquoi* : chaque bâtiment a ses propres activités (le Terrain de jeux, l'École de magie, l'Atelier…), mais le déroulé d'un tour reste le même pour tous. Ce déroulé est écrit une seule fois dans `Building`, et les sous-classes ne redéfinissent que `runActivities()`.
+- *Remarque* : `ClockTower`, `SantaHouse` et `Reserve` ont un `runActivities()` vide. Ces bâtiments n'ont pas d'activité propre, et la méthode sert juste de point d'accroche.
+
+
+**Types scellés (`sealed`)** : `GameCharacter permits Humanoid, Creature` et `Building permits Playground, CandyShop, MagicSchool, …`.
+- *Pourquoi* : le compilateur connaît toutes les sous-classes possibles. On ne peut pas ajouter un type de personnage ou de bâtiment par erreur, et les `instanceof` sont sûrs.
+
+**Itérateur** : `Colony implements Iterable<Pack>`.
+- *Pourquoi* : on parcourt les meutes avec `for (Pack pack : colony)`, sans exposer la liste interne.
+
+**Généricité** : `Colony.pickOne(List<T>, Random)`.
+- *Pourquoi* : on tire un élément au hasard dans une liste de n'importe quel type (loups, loups qui hurlent…) avec une seule méthode.
+
+**Tri** : `Pack.sortByStrength`.
+- *Quoi* : un tri par insertion écrit à la main, du plus fort au plus faible.
+
+**Énumérations avec attributs** : `Age`, `Sex`, `Difficulty` (chaque valeur porte son libellé ou son seuil).
+
 
 
 ## 6. Qualité
 
-
+- **Tests** : 269 tests JUnit 5.
+- **Intégration continue** : GitHub Actions lance `mvn verify` à chaque pull request. Une PR rouge ne peut pas être fusionnée.
+- **Hasard maîtrisé** : le `Random` est donné de l'extérieur aux classes de la colonie, donc les tests peuvent le fixer et donnent toujours le même résultat.
+- **Git** : une branche par sujet, des pull requests relues par un autre membre de l'équipe, des messages de commit en français.
+- **Équilibrage** : les seuils de victoire ont été réglés en mesurant la magie sur des parties automatiques.
+- **Javadoc** : générée avec `mvn javadoc:javadoc`.
 
 ## 7. Clôture du travail
 
@@ -358,4 +396,28 @@ Heureusement nous avons réussi à surmonter ce problème et à finaliser un tra
 ## 8. Sources
 
 https://www.mickael-martin-nevot.com/
-    
+
+  - Adam Mankai : assistant Claude pour : L'équilibrage du jeu (seuils de victoire, les niveaux de difficulté;) la Javadoc; La reformulation de passages du README, une partie des tests.
+
+## 9. Où trouver chaque point du barème
+
+| Point du barème | Où le trouver |
+|---|---|
+| Fonctionnel (village, TD3) | Lancer le jeu : section 2. Règles : section 3. Code : `src/main/java/northpole/model/` (dossiers `village`, `building`, `character`) |
+| Fonctionnalités perfectionnées (colonie, TD4) | Classes `Colony` (`model/colony`), `Pack`, `Couple`, `Werewolf`, `Howl`, `HowlExchange`. Niveaux de difficulté : `Difficulty` |
+| Tests unitaires et intégration continue | Tests : `src/test/java/northpole/` (dossiers `command` et `model`, plus `MainTest.java`), 269 tests JUnit 5. CI : `.github/workflows/ci.yml` |
+| Qualité du code | Code relu en Pull Request par un autre membre du groupe. Noms simples, `if` toujours avec accolades, commentaires en français, Javadoc en anglais (section 6) |
+| Architecture | Section 4 (diagramme UML) et paquets `northpole.model.*` et `northpole.command` |
+| Javadoc | Dans les sources. Génération : `mvn javadoc:javadoc`, résultat dans `target/site/apidocs/index.html` |
+| README | Ce fichier |
+| Documents (conception, clôture, manuel) | `docs/conception.md`, `docs/cloture.md`, `docs/manuel-utilisation.md` |
+| Liste des sources (usage de l'IA) | Section 8 de ce fichier |
+| Gestion de version (Git) | Historique des commits, branches `feature/*` et Pull Requests du dépôt GitHub |
+| Gestion de projet | Onglet *Issues* du dépôt GitHub |
+| Threads | Non réalisés : ils sont prévus dans l'UML du TD3 (méthodes `…Thread`) mais ne sont pas implémentés dans le code |
+| Tri | `Pack.sortByStrength` : tri par insertion écrit à la main (`northpole/model/pack/Pack.java`) |
+| Généricité | `Colony.pickOne` : méthode générique `<T> T pickOne(List<T>, Random)` (`northpole/model/colony/Colony.java`), utilisée à plusieurs endroits de `Colony` |
+| Collections et itérateurs | `Colony implements Iterable<Pack>` (on peut écrire `for (Pack pack : colony)`). Listes dans `Pack`, `Building` et `Colony` |
+| Types scellés (`sealed`) | `GameCharacter` (autorisés : `Humanoid`, `Creature`), `Building`, `Food` (`northpole/model/…`) |
+| Modèles de conception | Commande : `northpole/command`. Singleton : `SantaClaus`, `ClockTower`, `SantaHouse` (`getInstance()`). État : `ElfState`, `PranksterState`, `NormalState` (`northpole/model/prank`). Méthode patron : `Building.passTime()` et `runActivities()` |
+| Exceptions | 6 exceptions dans `northpole/model/exceptions` : `CharacterAlreadyExistsException`, `CharacterNotAllowedException`, `CharacterNotFoundException`, `BuildingAlreadyCleanException`, `BuildingIsFullException`, `BuildingIsOccupiedException` |
