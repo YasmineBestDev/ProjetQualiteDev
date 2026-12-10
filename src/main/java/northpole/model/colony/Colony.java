@@ -26,32 +26,72 @@ import java.util.Random;
 public class Colony implements Iterable<Pack> {
 
     // Une année dure 10 tours, la saison des amours dure les 3 premiers
+    /**
+     * Number of turns in a year.
+     */
     public static final int YEAR_LENGTH = 10;
+    /**
+     * Number of turns of the breeding season, at the start of each year.
+     */
     public static final int SEASON_LENGTH = 3;
 
     // Chances (entre 0 et 1) que chaque événement arrive à un tour
+    /**
+     * Chance that a pack has babies, each turn of the breeding season.
+     */
     public static final double BIRTH_CHANCE = 0.25;
+    /**
+     * Chance that a werewolf gets older, each turn.
+     */
     public static final double AGING_CHANCE = 0.05;
+    /**
+     * Chance that a werewolf howls in the colony, each turn.
+     */
     public static final double HOWL_CHANCE = 0.4;
+    /**
+     * Chance that a werewolf turns human, each turn.
+     */
     public static final double TRANSFORM_CHANCE = 0.02;
+    /**
+     * Chance that a challenger beaten by the alpha male leaves the pack.
+     */
     public static final double CHALLENGER_LEAVE_CHANCE = 0.3;
+    /**
+     * Chance that an omega leaves its pack, each turn.
+     */
     public static final double OMEGA_LEAVE_CHANCE = 0.1;
+    /**
+     * Chance that a spontaneous howl is a pack howl (if not, it is a domination howl).
+     */
     public static final double PACK_HOWL_CHANCE = 0.5;
     private static final String PACK_LOCATION = "l'enclos";
-    /** Au-delà de cette taille, une meute n'a plus de nouvelles naissances. */
+
     public static final int MAX_PACK_SIZE = 12;
 
-    /** Magie de Noël d'un nouveau-né : 0, pour qu'une portée ne fasse pas gagner la partie. */
+    /**
+     * Magie de Noël d'un nouveau-né : 0, pour qu'une portée ne fasse pas gagner la partie.
+     */
     public static final int BABY_MAGIC = 0;
     private final Enclosure enclosure;
     private final List<Pack> packs = new ArrayList<>();
     private final HowlExchange howlExchange = new HowlExchange();
     private int turn;
 
+    /**
+     * Creates a colony that lives in an enclosure.
+     *
+     * @param enclosure the enclosure where the werewolves live
+     */
     public Colony(Enclosure enclosure) {
         this.enclosure = enclosure;
     }
 
+    /**
+     * Adds a pack to the colony, if it is not already there.
+     *
+     * @param pack the pack to add
+     * @throws IllegalArgumentException if the pack is null
+     */
     public void addPack(Pack pack) {
         if (pack == null) {
             throw new IllegalArgumentException("A colony cannot contain a null pack.");
@@ -61,22 +101,31 @@ public class Colony implements Iterable<Pack> {
         }
     }
 
+    /**
+     * {@return the packs of the colony}
+     */
     public List<Pack> getPacks() {
         return packs;
     }
 
-    /** Lets us write: for (Pack pack : colony). */
+    /**
+     * Lets us write: for (Pack pack : colony).
+     */
     @Override
     public Iterator<Pack> iterator() {
         return packs.iterator();
     }
 
-    /** True during the first turns of each year. */
+    /**
+     * True during the first turns of each year.
+     */
     public boolean isBreedingSeason() {
         return turn % YEAR_LENGTH < SEASON_LENGTH;
     }
 
-    /** All the werewolves of the enclosure, in a pack or not. */
+    /**
+     * All the werewolves of the enclosure, in a pack or not.
+     */
     public List<Werewolf> getWerewolves() {
         List<Werewolf> werewolves = new ArrayList<>();
         for (GameCharacter character : enclosure.getCharacters()) {
@@ -88,7 +137,9 @@ public class Colony implements Iterable<Pack> {
         return werewolves;
     }
 
-    /** The werewolves that have no pack. */
+    /**
+     * The werewolves that have no pack.
+     */
     public List<Werewolf> getSolitaries() {
         List<Werewolf> solitaries = new ArrayList<>();
         for (Werewolf werewolf : getWerewolves()) {
@@ -99,7 +150,9 @@ public class Colony implements Iterable<Pack> {
         return solitaries;
     }
 
-    /** Displays every pack with its ranking, then the solitary werewolves. */
+    /**
+     * Displays every pack with its ranking, then the solitary werewolves.
+     */
     public String getSummary() {
         String summary = "";
         for (Pack pack : packs) {
@@ -115,6 +168,11 @@ public class Colony implements Iterable<Pack> {
     // Un tour de la colonie : les 6 actions
 
 
+    /**
+     * Runs one turn of the colony: the 6 actions, then the cleaning of the packs.
+     *
+     * @param random the source of randomness
+     */
     public void passTime(Random random) {
         turn = turn + 1;
 
@@ -152,7 +210,9 @@ public class Colony implements Iterable<Pack> {
         System.out.println("Une nouvelle meute se forme : " + pack);
     }
 
-    /** True if the list contains at least one adult of this sex. */
+    /**
+     * True if the list contains at least one adult of this sex.
+     */
     private boolean hasAdult(List<Werewolf> werewolves, Sex sex) {
         for (Werewolf werewolf : werewolves) {
             if (werewolf.getAgeCategory() == Age.ADULT && werewolf.getSex() == sex) {
@@ -312,7 +372,9 @@ public class Colony implements Iterable<Pack> {
         }
     }
 
-    /** The werewolves that are able to howl (not resting). */
+    /**
+     * The werewolves that are able to howl (not resting).
+     */
     private List<Werewolf> getHowlers() {
         List<Werewolf> howlers = new ArrayList<>();
         for (Werewolf werewolf : getWerewolves()) {
@@ -323,7 +385,9 @@ public class Colony implements Iterable<Pack> {
         return howlers;
     }
 
-    /** A spontaneous howl is a pack howl or a domination howl: the other types are only answers. */
+    /**
+     * A spontaneous howl is a pack howl or a domination howl: the other types are only answers.
+     */
     private HowlType chooseHowlType(Random random) {
         // La soumission et l'agressivité n'existent que comme réponses à une domination
         if (random.nextDouble() < PACK_HOWL_CHANCE) {
@@ -332,7 +396,9 @@ public class Colony implements Iterable<Pack> {
         return HowlType.DOMINATION;
     }
 
-    /** The answers to a howl: first from the pack of the emitter, then from the other packs. */
+    /**
+     * The answers to a howl: first from the pack of the emitter, then from the other packs.
+     */
     public List<Howl> emitHowl(Howl howl, Random random) {
         Pack emitterPack = howl.getEmitter().getPack();
         List<Howl> answers = new ArrayList<>();
@@ -374,7 +440,9 @@ public class Colony implements Iterable<Pack> {
 
     // Entretien des meutes
 
-    /** If a pack lost a partner of its alpha couple, a new couple is formed. */
+    /**
+     * If a pack lost a partner of its alpha couple, a new couple is formed.
+     */
     private void repairAlphaCouples() {
         for (Pack pack : packs) {
             repairAlphaCouple(pack);
@@ -382,24 +450,31 @@ public class Colony implements Iterable<Pack> {
     }
 
     private void repairAlphaCouple(Pack pack) {
+        // Il y a déjà un couple α : rien à réparer
         if (pack.getLeadingCouple() != null) {
             return;
         }
+        // Le nouveau mâle α sera le mâle adulte le plus fort
         Werewolf strongestMale = findStrongestAdultMale(pack);
+        // Sans mâle adulte ou sans femelle adulte, on ne peut pas faire de couple
         if (strongestMale == null) {
             return;
         }
         if (!hasAdult(pack.getMembers(), Sex.FEMALE)) {
             return;
         }
+        // formCouple choisit lui-même la meilleure femelle adulte
         pack.formCouple(strongestMale);
         System.out.println("Nouveau " + pack.getLeadingCouple().getSummary());
     }
 
     private Werewolf findStrongestAdultMale(Pack pack) {
+        // best garde le plus fort trouvé jusqu'ici
         Werewolf best = null;
         for (Werewolf member : pack.getMembers()) {
+            // On ne regarde que les mâles adultes
             if (member.getSex() == Sex.MALE && member.getAgeCategory() == Age.ADULT) {
+                // Le premier trouvé, ou un plus fort que best, devient le nouveau best
                 if (best == null || member.getStrength() > best.getStrength()) {
                     best = member;
                 }
@@ -409,16 +484,22 @@ public class Colony implements Iterable<Pack> {
     }
 
     private void removeEmptyPacks() {
+        // On ne peut pas supprimer pendant la boucle : on note d'abord les meutes vides
         List<Pack> emptyPacks = new ArrayList<>();
         for (Pack pack : packs) {
             if (pack.getMembers().isEmpty()) {
                 emptyPacks.add(pack);
             }
         }
+        // Puis on les supprime toutes d'un coup
         packs.removeAll(emptyPacks);
     }
-    /** Picks one element at random in a list: it works for a list of any type. */
+
+    /**
+     * Picks one element at random in a list: it works for a list of any type.
+     */
     private static <T> T pickOne(List<T> elements, Random random) {
+        // nextInt(taille) donne une place entre 0 et taille - 1
         return elements.get(random.nextInt(elements.size()));
     }
 }

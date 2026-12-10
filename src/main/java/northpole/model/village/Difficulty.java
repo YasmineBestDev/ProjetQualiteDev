@@ -7,9 +7,9 @@ package northpole.model.village;
  */
 public enum Difficulty {
 
-    EASY("Facile", 1070),
-    MEDIUM("Moyen", 1095),
-    HARD("Difficile", 1175);
+    EASY("Facile", 1040),
+    MEDIUM("Moyen", 1070),
+    HARD("Difficile", 1105);
 
     private final String label;
     private final int winThreshold;
