@@ -40,6 +40,9 @@ public class Colony implements Iterable<Pack> {
     private static final String PACK_LOCATION = "l'enclos";
     /** Au-delà de cette taille, une meute n'a plus de nouvelles naissances. */
     public static final int MAX_PACK_SIZE = 12;
+
+    /** Magie de Noël d'un nouveau-né : 0, pour qu'une portée ne fasse pas gagner la partie. */
+    public static final int BABY_MAGIC = 0;
     private final Enclosure enclosure;
     private final List<Pack> packs = new ArrayList<>();
     private final HowlExchange howlExchange = new HowlExchange();
@@ -174,6 +177,8 @@ public class Colony implements Iterable<Pack> {
         int born = 0;
         // reproduce() crée les bébés et les met dans la meute
         for (Werewolf baby : pack.reproduce(random)) {
+            // Un nouveau-né a peu de magie de Noël
+            baby.setChristmasMagicMetric(BABY_MAGIC);
             try {
                 // Il faut aussi les mettre dans l'enclos
                 enclosure.welcomeCharacter(baby);
@@ -220,8 +225,10 @@ public class Colony implements Iterable<Pack> {
         if (!aggressor.canTryToDominate(target)) {
             return;
         }
-        // Deux loups du même rang : échanger leurs rangs ne changerait rien
-        if (aggressor.getRank() == target.getRank()) {
+        // Un loup ne s'attaque qu'à un loup de rang plus haut que le sien.
+        // En grec, α < β < γ ... < ω : la lettre la plus petite est le rang le plus haut.
+        // Même rang ou rang plus bas : on ne change rien.
+        if (aggressor.getRank() <= target.getRank()) {
             return;
         }
         // Seul un mâle peut attaquer le mâle α

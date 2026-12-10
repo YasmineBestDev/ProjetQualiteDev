@@ -28,7 +28,7 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
 
     private static final int HUNGRY_LEVEL = 10;
 
-    private static final int HUNGER_MAGIC_LOSS = 10;
+    private static final int HUNGER_MAGIC_LOSS = 5;
 
 
     private final String name;
