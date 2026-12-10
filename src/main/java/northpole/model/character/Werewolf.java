@@ -14,13 +14,23 @@ import java.util.Random;
  */
 public final class Werewolf extends Creature implements FantasticBeing {
 
-    // Symboles de rang : '-' veut dire "pas de rang" (loup solitaire)
+    // Les symboles de rang : '-' veut dire "pas de rang" (loup solitaire)
+
+    /** Rank symbol of a lone werewolf (it has no pack, so no rank). */
     public static final char NO_RANK = '-';
+
+    /** Rank symbol of the alpha werewolves. */
     public static final char ALPHA = 'α';
+
+    /** Rank symbol of the omega werewolves. */
     public static final char OMEGA = 'ω';
 
-    // Valeurs utilisées quand on ne précise ni la force ni l'impétuosité
+    // Valeurs utilisées quand on ne donne ni la force ni l'impétuosité
+
+    /** Strength given to a werewolf when none is chosen. */
     public static final int DEFAULT_STRENGTH = 50;
+
+    /** Impulsiveness given to a werewolf when none is chosen. */
     public static final int DEFAULT_IMPULSIVENESS = 10;
 
     // Les points du rang comptent 2 fois dans le niveau
@@ -37,17 +47,33 @@ public final class Werewolf extends Creature implements FantasticBeing {
     private final Sex sex;                  // ne change jamais
     private Age ageCategory;                // jeune, adulte ou vieux : change avec grow()
     private final int strength;             // force du loup
-    private final int impulsivenessFactor;  // un loup impétueux s'attaque à plus fort que lui
+    private final int impulsivenessFactor;  // un loup impétueux attaque plus fort que lui
     private int dominationsExercised;       // nombre de fois où il a dominé un autre loup
     private int dominationsSuffered;        // nombre de fois où il a été dominé
     private char rank = NO_RANK;            // lettre grecque, '-' s'il est solitaire
     private Pack pack;                      // sa meute, null s'il est solitaire
 
-    // Constructeur simple : force et impétuosité par défaut
+    /**
+     * Creates a werewolf with the default strength and impulsiveness.
+     *
+     * @param name   the name of the werewolf
+     * @param gender 'M' for a male, 'F' for a female
+     * @param age    the age in years
+     */
     public Werewolf(String name, char gender, int age) {
         this(name, gender, age, DEFAULT_STRENGTH, DEFAULT_IMPULSIVENESS);
     }
 
+    /**
+     * Creates a werewolf.
+     *
+     * @param name                the name of the werewolf
+     * @param gender              'M' for a male, 'F' for a female
+     * @param age                 the age in years
+     * @param strength            the strength (0 or more)
+     * @param impulsivenessFactor the impulsiveness (0 or more)
+     * @throws IllegalArgumentException if the strength or the impulsiveness is negative
+     */
     public Werewolf(String name, char gender, int age, int strength, int impulsivenessFactor) {
         super(name, gender, age);
         if (strength < 0 || impulsivenessFactor < 0) {
@@ -60,45 +86,94 @@ public final class Werewolf extends Creature implements FantasticBeing {
         this.impulsivenessFactor = impulsivenessFactor;
     }
 
+    /**
+     * Returns the sex of the werewolf.
+     *
+     * @return the sex
+     */
     public Sex getSex() {
         return sex;
     }
 
+    /**
+     * Returns the age category of the werewolf (young, adult or old).
+     *
+     * @return the age category
+     */
     public Age getAgeCategory() {
         return ageCategory;
     }
 
+    /**
+     * Returns the strength of the werewolf.
+     *
+     * @return the strength
+     */
     public int getStrength() {
         return strength;
     }
 
+    /**
+     * Returns the impulsiveness of the werewolf.
+     *
+     * @return the impulsiveness
+     */
     public int getImpulsivenessFactor() {
         return impulsivenessFactor;
     }
 
+    /**
+     * Returns how many times the werewolf dominated another one.
+     *
+     * @return the number of dominations exercised
+     */
     public int getDominationsExercised() {
         return dominationsExercised;
     }
 
+    /**
+     * Returns how many times the werewolf was dominated.
+     *
+     * @return the number of dominations suffered
+     */
     public int getDominationsSuffered() {
         return dominationsSuffered;
     }
 
+    /**
+     * Returns the rank of the werewolf.
+     *
+     * @return a Greek letter, or '-' if the werewolf is alone
+     */
     public char getRank() {
         return rank;
     }
 
+    /**
+     * Changes the rank of the werewolf (the pack checks the rank before calling this).
+     *
+     * @param rank the new rank
+     */
     public void setRank(char rank) {
         this.rank = rank;
     }
 
+    /**
+     * Returns the pack of the werewolf.
+     *
+     * @return the pack, or null if the werewolf is alone
+     */
     public Pack getPack() {
         return pack;
     }
 
-    //  Le niveau du loup
+    // Le niveau du loup
 
-    /** Domination factor: the dominations exercised minus the dominations suffered. */
+    /**
+     * Returns the domination factor: the dominations exercised minus the dominations suffered.
+     *
+     * @return the domination factor
+     */
     public int getDominationFactor() {
         return dominationsExercised - dominationsSuffered;
     }
@@ -113,7 +188,11 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return Pack.GREEK_RANKS.length() - position;
     }
 
-    /** Level of the werewolf: age bonus + strength + domination factor + rank points. */
+    /**
+     * Returns the level of the werewolf: age bonus + strength + domination factor + rank points.
+     *
+     * @return the level
+     */
     public int getLevel() {
         int level = ageCategory.getLevelBonus();
         level = level + strength;
@@ -122,18 +201,38 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return level;
     }
 
+    /**
+     * Tells if the werewolf is alone (it has no pack).
+     *
+     * @return true if the werewolf has no pack
+     */
     public boolean isLone() {
         return pack == null;
     }
 
+    /**
+     * Tells if the werewolf is an alpha.
+     *
+     * @return true if the rank is alpha
+     */
     public boolean isAlpha() {
         return rank == ALPHA;
     }
 
+    /**
+     * Tells if the werewolf is an omega.
+     *
+     * @return true if the rank is omega
+     */
     public boolean isOmega() {
         return rank == OMEGA;
     }
 
+    /**
+     * Tells if the werewolf is the alpha female.
+     *
+     * @return true if the rank is alpha and the sex is female
+     */
     public boolean isAlphaFemale() {
         if (rank != ALPHA) {
             return false;
@@ -141,17 +240,33 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return sex == Sex.FEMALE;
     }
 
-    //  Hurlements
+    // Les hurlements
 
-    /** A resting werewolf can neither howl nor hear. */
+    /**
+     * Tells if the werewolf can howl: a resting werewolf cannot.
+     *
+     * @return true if the werewolf is not resting
+     */
     public boolean canHowl() {
         return !isResting();
     }
 
+    /**
+     * Tells if the werewolf can hear a howl: a resting werewolf cannot.
+     *
+     * @return true if the werewolf is not resting
+     */
     public boolean canHear() {
         return !isResting();
     }
 
+    /**
+     * Makes the werewolf howl.
+     *
+     * @param type the type of the howl
+     * @return the howl that was emitted
+     * @throws IllegalStateException if the werewolf is resting
+     */
     public Howl howl(HowlType type) {
         if (!canHowl()) {
             throw new IllegalStateException("A resting werewolf cannot howl.");
@@ -159,7 +274,12 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return new Howl(type, this);
     }
 
-    /** @return true if the werewolf was able to hear the howl */
+    /**
+     * Makes the werewolf listen to a howl.
+     *
+     * @param howl the howl to listen to
+     * @return true if the werewolf was able to hear the howl
+     */
     public boolean listen(Howl howl) {
         if (howl == null) {
             return false;
@@ -167,9 +287,14 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return canHear();
     }
 
-    //  Domination
+    // La domination
 
-    /** A werewolf can try to dominate a target if the target is not too strong for it. */
+    /**
+     * Tells if the werewolf can try to dominate a target: the target must not be too strong.
+     *
+     * @param target the werewolf to dominate
+     * @return true if the attack is allowed
+     */
     public boolean canTryToDominate(Werewolf target) {
         // On ne s'attaque pas soi-même
         if (target == this) {
@@ -187,7 +312,12 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return true;
     }
 
-    /** @return true if the domination succeeds, false if it is not possible or if the target resists */
+    /**
+     * Tries to dominate another werewolf. If it works, the two werewolves swap their ranks.
+     *
+     * @param target the werewolf to dominate
+     * @return true if the domination succeeds, false if it is not possible or if the target resists
+     */
     public boolean dominate(Werewolf target) {
         if (!canTryToDominate(target)) {
             return false;
@@ -212,7 +342,7 @@ public final class Werewolf extends Creature implements FantasticBeing {
         other.rank = myRank;
     }
 
-    /** Loses one rank, but never goes down to omega (omega is declared, not reached). */
+    /** Goes down by one rank, but never reaches omega (omega is declared, not reached). */
     public void lowerRank() {
         int position = Pack.GREEK_RANKS.indexOf(rank);
         // ψ est l'avant-dernière lettre : on ne descend jamais jusqu'à ω, qui se déclare
@@ -227,9 +357,13 @@ public final class Werewolf extends Creature implements FantasticBeing {
         resetDominations();
     }
 
-    //  Lien avec la meute
+    // Le lien avec la meute
 
-    /** Called by the pack when it adds this werewolf. */
+    /**
+     * Called by the pack when it adds this werewolf.
+     *
+     * @param pack the pack that the werewolf joins
+     */
     public void joinPack(Pack pack) {
         this.pack = pack;
     }
@@ -241,20 +375,26 @@ public final class Werewolf extends Creature implements FantasticBeing {
         }
     }
 
-    /** Called by the pack when it removes this werewolf: back to solitary life. */
+    /** Called by the pack when it removes this werewolf: back to a lone life. */
     public void clearPack() {
         pack = null;
         rank = NO_RANK;
     }
 
+    /** Sets the dominations exercised and suffered back to zero. */
     public void resetDominations() {
         dominationsExercised = 0;
         dominationsSuffered = 0;
     }
 
-    //  Transformation en humain
+    // La transformation en humain
 
-    /** Chance to leave the pack and the enclosure when turning human: the higher the level, the lower the chance. */
+    /**
+     * Returns the chance to leave the pack and the enclosure when turning human.
+     * The higher the level, the lower the chance.
+     *
+     * @return a chance between 0 and 1
+     */
     public double getLeaveChance() {
         int level = getLevel();
         if (level < LOW_LEVEL) {
@@ -269,7 +409,12 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return 0.0;
     }
 
-    /** @return true if the werewolf leaves its pack (and the enclosure) for good */
+    /**
+     * Turns the werewolf into a human: by chance, it leaves its pack for good.
+     *
+     * @param random the source of randomness
+     * @return true if the werewolf leaves its pack (and the enclosure)
+     */
     public boolean goHuman(Random random) {
         // On tire un nombre entre 0 et 1 : s'il est sous la chance de partir, le loup part
         if (random.nextDouble() < getLeaveChance()) {
@@ -279,8 +424,9 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return false;
     }
 
-    //  Vieillissement et affichage
+    // Le vieillissement et l'affichage
 
+    /** Makes the werewolf grow older: it goes to the next age category. */
     public void grow() {
         ageCategory = ageCategory.next();
     }
@@ -300,7 +446,7 @@ public final class Werewolf extends Creature implements FantasticBeing {
         return getName() + " (" + rank + ")";
     }
 
-    // Hérité du TD3 (interface FantasticBeing)
+    // Ce qui vient du TD3 (interface FantasticBeing)
 
     @Override
     public void behaveFantastically() {

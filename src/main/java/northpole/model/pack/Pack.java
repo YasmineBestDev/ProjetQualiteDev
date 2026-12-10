@@ -16,21 +16,28 @@ import java.util.Random;
  */
 public final class Pack {
 
+    /** The ranks, from the highest (α) to the lowest (ω). */
     public static final String GREEK_RANKS = "αβγδεζηθικλμνξοπρστυφχψω";
 
     private static final char BETA = 'β';
     private static final char GAMMA = 'γ';
-    // A new rank is opened when a wolf is 10 points weaker than the leader of the current rank
+    // On ouvre un nouveau rang quand un loup a 10 points de moins que le chef du rang actuel
     private static final int RANK_STRENGTH_GAP = 10;
-    // ψ is the last rank we can give: ω is only given by declareOmega
+    // ψ est le dernier rang qu'on peut donner : ω ne se donne qu'avec declareOmega
     private static final int LAST_NORMAL_RANK = GREEK_RANKS.length() - 2;
-    // Under this domination factor, a wolf loses one rank
+    // Sous ce facteur de domination, un loup perd un rang
     private static final int DOMINATION_THRESHOLD = -2;
 
     private final String location;
     private final List<Werewolf> members = new ArrayList<>();
     private Couple alphaCouple;
 
+    /**
+     * Creates an empty pack.
+     *
+     * @param location the place where the pack lives
+     * @throws IllegalArgumentException if the location is null or empty
+     */
     public Pack(String location) {
         if (location == null || location.isBlank()) {
             throw new IllegalArgumentException("Le lieu ne peut pas être nul ou vide.");
@@ -38,18 +45,38 @@ public final class Pack {
         this.location = location;
     }
 
+    /**
+     * Returns the place where the pack lives.
+     *
+     * @return the location
+     */
     public String getLocation() {
         return location;
     }
 
+    /**
+     * Returns the members of the pack. The list cannot be changed.
+     *
+     * @return the members
+     */
     public List<Werewolf> getMembers() {
         return Collections.unmodifiableList(members);
     }
 
+    /**
+     * Returns the alpha couple of the pack.
+     *
+     * @return the couple, or null if the pack has no couple
+     */
     public Couple getLeadingCouple() {
         return alphaCouple;
     }
 
+    /**
+     * Returns the alpha male of the pack.
+     *
+     * @return the alpha male, or null if the pack has no couple
+     */
     public Werewolf getAlphaMale() {
         if (alphaCouple == null) {
             return null;
@@ -57,6 +84,11 @@ public final class Pack {
         return alphaCouple.getMale();
     }
 
+    /**
+     * Returns the alpha female of the pack.
+     *
+     * @return the alpha female, or null if the pack has no couple
+     */
     public Werewolf getAlphaFemale() {
         if (alphaCouple == null) {
             return null;
@@ -64,7 +96,13 @@ public final class Pack {
         return alphaCouple.getFemale();
     }
 
-    /** Gives a rank to a member. */
+    /**
+     * Gives a rank to a member of the pack.
+     *
+     * @param wolf the member
+     * @param rank a letter of {@link #GREEK_RANKS}
+     * @throws IllegalArgumentException if the wolf is not a member or the rank is unknown
+     */
     public void setRank(Werewolf wolf, char rank) {
         if (wolf == null || !members.contains(wolf)) {
             throw new IllegalArgumentException("Le loup n'est pas membre de cette meute.");
@@ -75,7 +113,12 @@ public final class Pack {
         wolf.setRank(rank);
     }
 
-    /** Makes an adult member an omega. */
+    /**
+     * Makes an adult member an omega.
+     *
+     * @param wolf the member
+     * @throws IllegalArgumentException if the wolf is not a member, is an alpha or is not an adult
+     */
     public void declareOmega(Werewolf wolf) {
         if (wolf == null || !members.contains(wolf)) {
             throw new IllegalArgumentException("Le loup n'est pas membre de cette meute.");
@@ -89,6 +132,12 @@ public final class Pack {
         setRank(wolf, Werewolf.OMEGA);
     }
 
+    /**
+     * Adds a lone werewolf to the pack.
+     *
+     * @param wolf the werewolf to add
+     * @throws IllegalArgumentException if the wolf is null, already in this pack or in another pack
+     */
     public void addMember(Werewolf wolf) {
         if (wolf == null) {
             throw new IllegalArgumentException("Le loup ne peut pas être nul.");
@@ -103,7 +152,12 @@ public final class Pack {
         wolf.joinPack(this);
     }
 
-    /** Removes a wolf. If it was in the alpha couple, the pack has no couple anymore. */
+    /**
+     * Removes a werewolf from the pack. If it was in the alpha couple, the pack has no couple anymore.
+     *
+     * @param wolf the member to remove
+     * @throws IllegalArgumentException if the wolf is not a member
+     */
     public void removeMember(Werewolf wolf) {
         if (wolf == null || !members.remove(wolf)) {
             throw new IllegalArgumentException("Le loup n'est pas membre de cette meute.");
@@ -115,9 +169,13 @@ public final class Pack {
     }
 
     /**
-     * Builds the hierarchy of a new pack from lone wolves:
-     * the strongest adult male and adult female form the alpha couple,
-     * weak adults become omega, the others get a rank according to their strength.
+     * Builds the hierarchy of a new pack from lone werewolves.
+     * The strongest adult male and adult female form the alpha couple,
+     * the weak adults become omega, the others get a rank according to their strength.
+     *
+     * @param wolves the lone werewolves that form the pack
+     * @throws IllegalArgumentException if the list is empty, has a bad werewolf or has no adult male and female
+     * @throws IllegalStateException    if the pack already has members
      */
     public void buildHierarchy(List<Werewolf> wolves) {
         if (wolves == null || wolves.isEmpty()) {
@@ -135,11 +193,11 @@ public final class Pack {
             }
         }
 
-        // Strongest wolves first
+        // On trie les loups du plus fort au plus faible
         List<Werewolf> sorted = new ArrayList<>(wolves);
         sorted.sort((wolf1, wolf2) -> Integer.compare(wolf2.getStrength(), wolf1.getStrength()));
 
-        // The first adult male and the first adult female of the list are the strongest
+        // Le premier mâle adulte et la première femelle adulte de la liste sont les plus forts
         Werewolf alphaMale = null;
         Werewolf alphaFemale = null;
         int totalStrength = 0;
@@ -159,6 +217,7 @@ public final class Pack {
         }
         Couple newCouple = new Couple(alphaMale, alphaFemale);
 
+        // On donne un rang à chaque loup, du plus fort au plus faible
         double averageStrength = (double) totalStrength / sorted.size();
         int rankIndex = 0;
         int leaderStrength = 0;
@@ -184,6 +243,7 @@ public final class Pack {
         alphaCouple = newCouple;
     }
 
+    /** An adult weaker than the average of the group becomes an omega. */
     private boolean isWeakAdult(Werewolf wolf, double averageStrength) {
         if (wolf.getAgeCategory() != Age.ADULT) {
             return false;
@@ -195,6 +255,10 @@ public final class Pack {
      * Forms a new alpha couple around a male who has just beaten the alpha male.
      * His partner is the adult female with the highest level.
      * The former couple takes the rank the challenger had before.
+     *
+     * @param newAlphaMale the male who becomes the alpha male
+     * @throws IllegalArgumentException if he is not a member, not an adult male, or already the alpha male
+     * @throws IllegalStateException    if the pack has no adult female
      */
     public void formCouple(Werewolf newAlphaMale) {
         if (newAlphaMale == null || !members.contains(newAlphaMale)) {
@@ -206,7 +270,7 @@ public final class Pack {
         if (newAlphaMale == getAlphaMale()) {
             throw new IllegalArgumentException("Ce loup est déjà le mâle α de la meute.");
         }
-        // The partner is chosen first, because the level depends on the rank
+        // On choisit la partenaire en premier, car le niveau dépend du rang
         Werewolf newAlphaFemale = findBestAdultFemale();
         if (newAlphaFemale == null) {
             throw new IllegalStateException("Aucune femelle adulte dans la meute.");
@@ -216,14 +280,14 @@ public final class Pack {
         Werewolf formerFemale = getAlphaFemale();
         if (formerMale != null) {
             if (formerMale.isAlpha()) {
-                // The domination did not swap the ranks yet: the former alpha male takes the challenger's rank
+                // La domination n'a pas encore échangé les rangs : l'ancien mâle α prend le rang du challenger
                 setRank(formerMale, getRankToGive(newAlphaMale));
             }
-            // The former alpha female takes the rank of her former partner
+            // L'ancienne femelle α prend le rang de son ancien partenaire
             setRank(formerFemale, formerMale.getRank());
         }
 
-        // A wolf still α here has lost her partner: she goes down to β
+        // Un loup encore α ici a perdu son partenaire : il descend en β
         for (Werewolf wolf : members) {
             if (wolf.isAlpha()) {
                 setRank(wolf, BETA);
@@ -242,7 +306,13 @@ public final class Pack {
         return challenger.getRank();
     }
 
-    /** The alpha couple has babies: they are γ, or β if nobody in the pack is β yet. */
+    /**
+     * The alpha couple has babies: they are added to the pack with the rank γ,
+     * or β if nobody in the pack is β yet.
+     *
+     * @param random the source of randomness
+     * @return the new babies (an empty list if the pack has no couple)
+     */
     public List<Werewolf> reproduce(Random random) {
         if (alphaCouple == null) {
             return Collections.emptyList();
@@ -259,6 +329,7 @@ public final class Pack {
         return babies;
     }
 
+    /** True if at least one member has this rank. */
     private boolean hasRank(char rank) {
         for (Werewolf wolf : members) {
             if (wolf.getRank() == rank) {
@@ -268,7 +339,7 @@ public final class Pack {
         return false;
     }
 
-    /** Wolves with a low domination factor lose one rank (not the alphas, not the omegas). */
+    /** Werewolves with a low domination factor lose one rank (not the alphas, not the omegas). */
     public void decreaseRanks() {
         for (Werewolf wolf : members) {
             if (canLoseRank(wolf)) {
@@ -277,6 +348,7 @@ public final class Pack {
         }
     }
 
+    /** True if the werewolf can lose one rank now. */
     private boolean canLoseRank(Werewolf wolf) {
         if (wolf.getDominationFactor() >= DOMINATION_THRESHOLD) {
             return false;
@@ -284,10 +356,11 @@ public final class Pack {
         if (wolf.isAlpha() || wolf.isOmega()) {
             return false;
         }
-        // The last wolf of its sex at this rank must not leave it
+        // Le dernier loup de son sexe à ce rang ne doit pas le quitter
         return countSameRankAndSex(wolf) > 1;
     }
 
+    /** Counts the members with the same rank and the same sex as this werewolf (itself included). */
     private int countSameRankAndSex(Werewolf wolf) {
         int count = 0;
         for (Werewolf member : members) {
@@ -311,9 +384,14 @@ public final class Pack {
         return best;
     }
 
-    /** The ranking of the pack: one block per occupied rank, from α to ω. */
+    /**
+     * Returns the ranking of the pack: one block per rank that is used, from α to ω.
+     *
+     * @return the ranking as a text
+     */
     public String ranking() {
         String result = "";
+        // On parcourt les rangs dans l'ordre, de α à ω
         for (int i = 0; i < GREEK_RANKS.length(); i++) {
             char letter = GREEK_RANKS.charAt(i);
             String line = "";
@@ -329,7 +407,11 @@ public final class Pack {
         return result;
     }
 
-    /** The characteristics of every member, one wolf per line. */
+    /**
+     * Returns the characteristics of every member, one werewolf per line.
+     *
+     * @return the text with all the members
+     */
     public String toStringMembers() {
         String result = "";
         for (Werewolf member : members) {
