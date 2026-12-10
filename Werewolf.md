@@ -56,6 +56,7 @@ classDiagram
         +getRankOf(Werewolf w) Character
         +setRank(Werewolf w, char rank) void
         +buildHierarchy(List~Werewolf~ wolves) void
+        -sortByStrength(List~Werewolf~ wolves) void$
         +addMember(Werewolf w) void
         +removeMember(Werewolf w) void
         +formCouple(Werewolf maleAlpha) void

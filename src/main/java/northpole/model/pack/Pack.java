@@ -137,7 +137,7 @@ public final class Pack {
 
         // Strongest wolves first
         List<Werewolf> sorted = new ArrayList<>(wolves);
-        sorted.sort((wolf1, wolf2) -> Integer.compare(wolf2.getStrength(), wolf1.getStrength()));
+        sortByStrength(sorted);
 
         // The first adult male and the first adult female of the list are the strongest
         Werewolf alphaMale = null;
@@ -183,6 +183,23 @@ public final class Pack {
         }
         alphaCouple = newCouple;
     }
+
+    /**
+     * Sorts the wolves from the strongest to the weakest (insertion sort).
+     * The sort is stable: wolves with the same strength keep their order.
+     */
+    private static void sortByStrength(List<Werewolf> wolves) {
+        for (int i = 1; i < wolves.size(); i++) {
+            Werewolf current = wolves.get(i);
+            int j = i - 1;
+            while (j >= 0 && wolves.get(j).getStrength() < current.getStrength()) {
+                wolves.set(j + 1, wolves.get(j));
+                j = j - 1;
+            }
+            wolves.set(j + 1, current);
+        }
+    }
+
 
     private boolean isWeakAdult(Werewolf wolf, double averageStrength) {
         if (wolf.getAgeCategory() != Age.ADULT) {
