@@ -61,7 +61,7 @@ public class Couple {
         int numberOfBabies = MIN_BABIES + random.nextInt(MAX_BABIES - MIN_BABIES + 1);
         List<Werewolf> babies = new ArrayList<>();
         for (int i = 0; i < numberOfBabies; i++) {
-            // Nom unique : "Bebe 1", "Bebe 2", ...
+            // Nom unique : "Bebe A", "Bebe B", ...
             numberOfBabiesBorn++;
             StringBuilder suffix = new StringBuilder();
             int n = numberOfBabiesBorn;
