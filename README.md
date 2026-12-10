@@ -2,7 +2,7 @@
 
 ## 1. Présentation
 
-Ce projet a été développé par Yasmine, Adam Mankai et Gabriel Gouin en suivant les consignes des tp de Mickael Martin Nevot. Il a nécessité plusieurs semaines de travail et consiste en l'implémentation d'une simulation d'un village du père noël vivant et composé de différents types de créatures et de bâtiments. De nombreux évènements peuvent arriver dans ce village notamment des rencontres funèbres où malhreureusement dse pauvres créatures innocentes se font dévorer vivants par de terrifiant loup-garous présent dans les environ sous forme de meutes organisé suivant une hiérarchie stricte ne profitant pas aux plus faibles. Heureusement la magie de noël reste présente dans ce merveilleux village, du moins tant que vous vous en occupez...
+Ce projet a été développé par Yasmine Djebir, Adam Mankai et Gabriel Gouin en suivant les consignes des tp de Mickael Martin Nevot. Il a nécessité plusieurs semaines de travail et consiste en l'implémentation d'une simulation d'un village du père noël vivant et composé de différents types de créatures et de bâtiments. De nombreux évènements peuvent arriver dans ce village notamment des rencontres funèbres où malhreureusement dse pauvres créatures innocentes se font dévorer vivants par de terrifiant loup-garous présent dans les environ sous forme de meutes organisé suivant une hiérarchie stricte ne profitant pas aux plus faibles. Heureusement la magie de noël reste présente dans ce merveilleux village, du moins tant que vous vous en occupez...
 
 ### 2. Lancer le jeu
 

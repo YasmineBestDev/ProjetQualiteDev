@@ -195,7 +195,7 @@ public final class Pack {
 
         // On trie les loups du plus fort au plus faible
         List<Werewolf> sorted = new ArrayList<>(wolves);
-        sorted.sort((wolf1, wolf2) -> Integer.compare(wolf2.getStrength(), wolf1.getStrength()));
+        sortByStrength(sorted);
 
         // Le premier mâle adulte et la première femelle adulte de la liste sont les plus forts
         Werewolf alphaMale = null;
@@ -241,6 +241,23 @@ public final class Pack {
             }
         }
         alphaCouple = newCouple;
+    }
+
+
+    /**
+     * Sorts the wolves from the strongest to the weakest (insertion sort).
+     * The sort is stable: wolves with the same strength keep their order.
+     */
+    private static void sortByStrength(List<Werewolf> wolves) {
+        for (int i = 1; i < wolves.size(); i++) {
+            Werewolf current = wolves.get(i);
+            int j = i - 1;
+            while (j >= 0 && wolves.get(j).getStrength() < current.getStrength()) {
+                wolves.set(j + 1, wolves.get(j));
+                j = j - 1;
+            }
+            wolves.set(j + 1, current);
+        }
     }
 
     /** An adult weaker than the average of the group becomes an omega. */
