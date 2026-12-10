@@ -277,6 +277,10 @@ public class SantaVillage {
         for (int i = 0; i < NUMBER_OF_TURNS && status == GameStatus.IN_PROGRESS; i++) {
             System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
             // Le temps passe, puis on affiche le village et la colonie.
+            System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
+            // La tour de l'horloge donne l'heure.
+            System.out.println("Heure : " + ClockTower.getInstance().getTime());
+            // Le temps passe, puis on affiche le village et la colonie.
             village.passTime(random);
             village.displayCharacters();
             System.out.println("--- Colonie de lycanthropes ---");
