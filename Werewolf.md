@@ -1,4 +1,4 @@
-```mermaid
+0```mermaid
 classDiagram
 
     class Werewolf {

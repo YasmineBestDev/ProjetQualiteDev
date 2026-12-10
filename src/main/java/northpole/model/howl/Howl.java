@@ -1,6 +1,7 @@
 package northpole.model.howl;
 
 import northpole.model.character.Werewolf;
+import northpole.model.colors.*;
 
 /**
  * A howl emitted by a lycanthrope.

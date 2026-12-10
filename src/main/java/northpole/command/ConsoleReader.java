@@ -2,6 +2,7 @@ package northpole.command;
 
 import northpole.model.building.Building;
 import northpole.model.village.SantaVillage;
+import northpole.model.colors.Colors;
 
 import java.util.List;
 import java.util.Scanner;
@@ -57,7 +58,7 @@ public class ConsoleReader {
     public Building chooseBuilding(List<Building> buildings, String prompt) {
         // Les numéros affichés commencent à 1.
         for (int i = 0; i < buildings.size(); i++) {
-            System.out.println((i + 1) + ". " + buildings.get(i).getClass().getSimpleName());
+            System.out.println(Colors.RED + (i + 1) + ". " + Colors.RESET + buildings.get(i).getClass().getSimpleName());
         }
         // On enlève 1, car la liste commence à 0.
         int index = readInt(prompt) - 1;

@@ -5,6 +5,7 @@ import northpole.model.building.*;
 import northpole.model.character.*;
 import northpole.model.event.FuneralEncounter;
 import northpole.model.food.BasicFood;
+import northpole.model.colors.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -160,17 +161,17 @@ public class SantaVillage {
 
     /** Prints the total magic with the win and lose thresholds. */
     public void displayMagic() {
-        System.out.println("Magie de Noël totale : " + getTotalMagic()
+        System.out.println(Colors.GREEN + "Magie de Noël totale : " + getTotalMagic()
                 + " (victoire au-dessus de " + difficulty.getWinThreshold()
-                + ", défaite en dessous de " + LOSE_THRESHOLD + ")");
+                + ", défaite en dessous de " + LOSE_THRESHOLD + ")\n" + Colors.RESET);
     }
 
     /** Prints the characters of each building that is not empty. */
     public void displayCharacters() {
-        System.out.println("Personnages du village : " + countCharacters());
+        System.out.println(Colors.RED + "Personnages du village : " + countCharacters() + Colors.RESET);
         for (Building building : buildings) {
             if (building.getNumberOfCharacters() > 0) {
-                System.out.println(building.getClass().getSimpleName());
+                System.out.println(Colors.GREEN + "* " + building.getClass().getSimpleName() + Colors.RESET);
                 for (GameCharacter character : building.getCharacters()) {
                     System.out.println("  " + character.getSummary());
                 }
@@ -255,8 +256,10 @@ public class SantaVillage {
     public static void main(String[] args) {
 
         SantaVillage village = createVillage();
-        ConsoleReader reader = new ConsoleReader();
+                ConsoleReader reader = new ConsoleReader();
 
+        System.out.println(Colors.GREEN + "\n=========================`* " + Colors.GREEN + "BIENVENUE" + Colors.RED + Colors.GREEN + " *`=========================\n" + Colors.RESET);
+        System.out.println("Vous êtes dans le village du Père Noël ! Ce village dynamique a besoin d'être entretenu par vous.\nL'objectif est d'augmenter la magie de Noël tout en gérant les événements qui surviennent, en s'occupant des personnages et en veillant à la bonne gestion du village.\nVous disposez de 10 tours. Vous remportez la victoire si votre magie de Noël dépasse le seuil de la difficulté choisie, et vous perdez si elle passe sous 700. À chaque tour, vous disposez de 3 actions.\nBonne chance !\n");
         // Le joueur choisit la difficulté.
         System.out.println("Difficulté : 1. Facile  2. Moyen  3. Difficile");
         int choice = reader.readInt("Votre choix ? ");
@@ -275,11 +278,15 @@ public class SantaVillage {
         // On joue au plus NUMBER_OF_TURNS tours, et on s'arrête dès la victoire ou la défaite.
         GameStatus status = GameStatus.IN_PROGRESS;
         for (int i = 0; i < NUMBER_OF_TURNS && status == GameStatus.IN_PROGRESS; i++) {
-            System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
+         
+            System.out.println(Colors.RED + "### TOUR " + (i + 1) + " SUR " + NUMBER_OF_TURNS + " ###\n" + Colors.RESET);
+            // La tour de l'horloge donne l'heure.
+          
+            System.out.println("Heure : " + ClockTower.getInstance().getTime());
             // Le temps passe, puis on affiche le village et la colonie.
             village.passTime(random);
             village.displayCharacters();
-            System.out.println("--- Colonie de lycanthropes ---");
+            System.out.println(Colors.RED + "\n### COLONIE DE LYCANTHROPES ###\n" + Colors.RESET);
             viewColony.execute();
             village.displayMagic();
             // Le joueur a 3 actions par tour.
@@ -288,7 +295,7 @@ public class SantaVillage {
         }
 
         if (status == GameStatus.WON) {
-            System.out.println("Victoire ! La magie de Noël est assez forte : le Père Noël lance la tournée !");
+            System.out.println("Victoire ! La magie de Noël est assez élevée : le Père Noël lance la tournée !");
         } else if (status == GameStatus.LOST) {
             System.out.println("Défaite... la magie de Noël est trop faible, la tournée est annulée.");
         } else {

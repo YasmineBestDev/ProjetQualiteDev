@@ -1,6 +1,7 @@
 package northpole.command;
 
 import java.util.List;
+import northpole.model.colors.*;
 
 /**
  * Menu that lets the player direct Santa Claus with a limited number of actions.
@@ -34,11 +35,11 @@ public class Menu {
         int actions = 0;
         // Le menu revient tant qu'il reste des actions.
         while (actions < maxActions) {
-            System.out.println("Actions restantes : " + (maxActions - actions));
-            for (int i = 0; i < commands.size(); i++) {
-                System.out.println((i + 1) + ". " + commands.get(i).getLabel());
+            System.out.println(Colors.YELLOW + "Actions restantes : " + (maxActions - actions) + Colors.RESET);
+                      for (int i = 0; i < commands.size(); i++) {
+                System.out.println(Colors.RED + (i + 1) + ". " + Colors.RESET + commands.get(i).getLabel());
             }
-            System.out.println("0. Terminer le tour");
+            System.out.println(Colors.RED + "0." + Colors.RESET + " Terminer le tour");
             int choice = reader.readInt("> ");
             if (choice == 0) {
                 // 0 : le joueur termine son tour.

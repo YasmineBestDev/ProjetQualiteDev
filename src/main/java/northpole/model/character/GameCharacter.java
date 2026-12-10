@@ -3,6 +3,8 @@ package northpole.model.character;
 import northpole.model.food.Food;
 
 import java.util.Random;
+import northpole.model.colors.*;
+
 
 /**
  * A character of the Northpole village.
@@ -287,7 +289,7 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
         // Le personnage peut faire du bruit.
         if (random.nextDouble() < NOISE_CHANCE) {
             setIsNoisy(true);
-            System.out.println(getName() + " : " + makeASound());
+            System.out.println(Colors.CYAN + getName() + Colors.RESET + " : " + makeASound());
         } else {
             setIsNoisy(false);
         }
@@ -297,6 +299,7 @@ public abstract sealed class GameCharacter permits Humanoid, Creature {
         }
     }
 
+    
     /**
      * Provides a description of the character.
      *

@@ -40,7 +40,7 @@ public class TransferCharacterCommand implements Command {
         for (int i = 0; i < gameCharacterList.size(); i++) {
             System.out.println((i + 1) + ". " + gameCharacterList.get(i).getSummary());
         }
-        int index = reader.readInt("Quel personnage ? ") - 1;
+        int index = reader.readInt("Sélectionnez le personnage.") - 1;
         if (index < 0 || index >= gameCharacterList.size()) {
             System.out.println("Choix invalide");
             return;
