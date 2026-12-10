@@ -22,14 +22,22 @@ public class SantaVillage {
     private final List<Building> buildings;
     private final double maxArea;
     private final int maxCapacity;
+    // Nombre de tours d'une partie.
     private static final int NUMBER_OF_TURNS = 10;
     private final SantaClaus santa;
+    // La difficulté donne le seuil de victoire. Moyen par défaut.
     private Difficulty difficulty = Difficulty.MEDIUM;
+    // En dessous de ce total de magie de Noël, la partie est perdue.
     private static final int LOSE_THRESHOLD = 700;
+    // La colonie de loups-garous (elle peut être absente).
     private Colony colony;
 
     /**
      * Creates a village without any building.
+     *
+     * @param maxArea     the maximum total area of the buildings
+     * @param maxCapacity the maximum total capacity of the buildings
+     * @throws IllegalArgumentException if the area or the capacity is not positive
      */
     public SantaVillage(double maxArea, int maxCapacity) {
         if (maxArea <= 0 || maxCapacity <= 0) {
@@ -41,25 +49,25 @@ public class SantaVillage {
         this.santa = SantaClaus.getInstance();
 
         buildings = new ArrayList<>();
-
-
     }
 
     /**
      * Adds a building to the village.
      *
      * @param building the building to add
+     * @throws IllegalStateException if the village has no room left for it
      */
     public void addBuilding(Building building) {
+        // On additionne la surface et la capacité de tous les bâtiments.
         double totalArea = building.getArea();
         int totalCapacity = building.getCapacity();
 
         for (Building other : buildings) {
             totalArea += other.getArea();
             totalCapacity += other.getCapacity();
-
         }
 
+        // Le village refuse un bâtiment s'il dépasse la surface ou la capacité maximales.
         if (totalArea > maxArea || totalCapacity > maxCapacity) {
             throw new IllegalStateException("The village cannot accept this building ");
         }
@@ -75,19 +83,33 @@ public class SantaVillage {
         return Collections.unmodifiableList(buildings);
     }
 
+    /** {@return Santa Claus} */
     public SantaClaus getSantaClaus() {
         return santa;
     }
 
+    /** {@return the colony of werewolves, or null if there is none} */
     public Colony getColony() {
         return colony;
     }
 
+    /**
+     * Sets the colony of werewolves.
+     *
+     * @param colony the colony
+     */
     public void setColony(Colony colony) {
         this.colony = colony;
     }
 
+    /**
+     * Lets one turn pass: the colony, then each building with its characters,
+     * then the funeral encounters.
+     *
+     * @param random the random generator
+     */
     public void passTime(Random random) {
+        // La colonie vit son tour en premier.
         if (colony != null) {
             colony.passTime(random);
         }
@@ -95,15 +117,17 @@ public class SantaVillage {
         for (Building building : buildings) {
             building.passTime(random);
 
+            // Chaque personnage du bâtiment vit son tour.
             for (GameCharacter character : building.getCharacters()) {
                 character.passTime(random);
             }
 
+            // Une rencontre funèbre peut avoir lieu dans le bâtiment.
             encounter.trigger(building, random);
         }
-
     }
 
+    /** {@return the number of characters in all the buildings} */
     public int countCharacters() {
         int total = 0;
         for (Building building : buildings) {
@@ -112,10 +136,17 @@ public class SantaVillage {
         return total;
     }
 
+    /** {@return the total Christmas magic of the village, given by the clock tower} */
     public int getTotalMagic() {
         return ClockTower.getInstance().getTotalMagic(buildings);
     }
 
+    /**
+     * Gives the state of the game: won above the win threshold of the
+     * difficulty, lost under the lose threshold, otherwise in progress.
+     *
+     * @return the game status
+     */
     public GameStatus getStatus() {
         int totalMagic = getTotalMagic();
         if (totalMagic > difficulty.getWinThreshold()) {
@@ -127,13 +158,14 @@ public class SantaVillage {
         return GameStatus.IN_PROGRESS;
     }
 
+    /** Prints the total magic with the win and lose thresholds. */
     public void displayMagic() {
         System.out.println("Magie de Noël totale : " + getTotalMagic()
                 + " (victoire au-dessus de " + difficulty.getWinThreshold()
                 + ", défaite en dessous de " + LOSE_THRESHOLD + ")");
     }
 
-
+    /** Prints the characters of each building that is not empty. */
     public void displayCharacters() {
         System.out.println("Personnages du village : " + countCharacters());
         for (Building building : buildings) {
@@ -146,9 +178,11 @@ public class SantaVillage {
         }
     }
 
+    // Crée le village de départ : les bâtiments, puis les personnages.
     private static SantaVillage createVillage() {
         SantaVillage village = new SantaVillage(10000.0, 500);
 
+        // La réserve de nourriture, utilisée par la confiserie.
         Reserve reserve = new Reserve(40.0, 50);
         reserve.addFood(BasicFood.BISCUITS, 20);
 
@@ -162,6 +196,7 @@ public class SantaVillage {
         PostOffice postOffice = new PostOffice(60.0, 8);
         ToyShop toyShop = new ToyShop(70.0, 10);
 
+        // On ajoute les bâtiments au village.
         village.addBuilding(reserve);
         village.addBuilding(new CandyShop(60.0, 15, reserve));
         village.addBuilding(cabin1);
@@ -176,6 +211,7 @@ public class SantaVillage {
         village.addBuilding(ClockTower.getInstance());
         village.addBuilding(SantaHouse.getInstance());
 
+        // On place les personnages dans les bâtiments.
         cabin1.welcomeCharacter(new Elf("Legolas", 'M', 300));
         cabin1.welcomeCharacter(new VisitingChild("gabou", 'M', 9));
         cabin2.welcomeCharacter(new ChristmasFairy("Kubrick", 'F', 40));
@@ -190,55 +226,5 @@ public class SantaVillage {
         playground.welcomeCharacter(new LivingSnowman("Sid", 'M', 3));
         closedEnclosure.welcomeCharacter(new Reindeer("Rudolph", 'M', 8));
         closedEnclosure.welcomeCharacter(new Reindeer("Comet", 'F', 6));
-        openEnclosure.welcomeCharacter(new Werewolf("Robert Pattinson", 'M', 30));
-        openEnclosure.welcomeCharacter(new Werewolf("Isabelle Adjani", 'F', 25, 55, 10));
-        openEnclosure.welcomeCharacter(new Werewolf("Robert De Niro", 'M', 30, 65, 10));
-        openEnclosure.welcomeCharacter(new Werewolf("Florence Pugh", 'F', 22, 45, 10));
-        openEnclosure.welcomeCharacter(new Werewolf("Al pacino", 'M', 28, 60, 10));
-        village.setColony(new Colony(openEnclosure));
 
-        return village;
-    }
-
-    public void setDifficulty(Difficulty difficulty) {
-        this.difficulty = difficulty;
-    }
-
-    public static void main(String[] args) {
-
-        SantaVillage village = createVillage();
-        ConsoleReader reader = new ConsoleReader();
-        System.out.println("Difficulté : 1. Facile  2. Moyen  3. Difficile");
-        int choice = reader.readInt("Votre choix ? ");
-        village.setDifficulty(Difficulty.fromChoice(choice));
-        SantaClaus santa = village.getSantaClaus();
-
-        ExamineBuildingCommand examine = new ExamineBuildingCommand(santa, village, reader);
-        CleanBuildingCommand clean = new CleanBuildingCommand(santa, village, reader);
-        TransferCharacterCommand transfer = new TransferCharacterCommand(santa, village, reader);
-        ViewColonyCommand viewColony = new ViewColonyCommand(village);
-        Menu menu = new Menu(List.of(examine, clean, transfer, viewColony), reader);
-
-        Random random = new Random();
-
-        GameStatus status = GameStatus.IN_PROGRESS;
-        for (int i = 0; i < NUMBER_OF_TURNS && status == GameStatus.IN_PROGRESS; i++) {
-            System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
-            village.passTime(random);
-            village.displayCharacters();
-            System.out.println("--- Colonie de lycanthropes ---");
-            viewColony.execute();
-            village.displayMagic();
-            menu.run(3);
-            status = village.getStatus();
-        }
-
-        if (status == GameStatus.WON) {
-            System.out.println("Victoire ! La magie de Noël est assez forte : le Père Noël lance la tournée !");
-        } else if (status == GameStatus.LOST) {
-            System.out.println("Défaite... la magie de Noël est trop faible, la tournée est annulée.");
-        } else {
-            System.out.println("Fin des " + NUMBER_OF_TURNS + " tours : la magie n'a pas suffi pour lancer la tournée.");
-        }
-    }
-}
+        // Les loups-garous vivent dans l'enclos ouvert, où la colonie se forme.
