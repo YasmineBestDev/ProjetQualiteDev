@@ -4,7 +4,7 @@
 
 Tu diriges le Père Noël (`SantaClaus`, unique) dans son village (`SantaVillage`). Le village contient des bâtiments, et chaque bâtiment contient des personnages. Le temps passe tout seul : les personnages ont faim et se fatiguent, les bâtiments se salissent, des événements aléatoires arrivent. À chaque intervalle de temps, le joueur n'a qu'un nombre limité d'actions.
 
-- **Victoire** : le niveau total de magie de Noël du village dépasse un seuil qui dépend de la difficulté choisie au lancement : 1070 en facile, 1105 en moyen, 1145 en difficile. La tournée du Père Noël est alors lancée.
+- **Victoire** : le niveau total de magie de Noël du village dépasse un seuil qui dépend de la difficulté choisie au lancement : 1040 en facile, 1070 en moyen, 1105 en difficile. La tournée du Père Noël est alors lancée.
 - **Défaite** : ce niveau total tombe sous 700, quelle que soit la difficulté.
 - La magie totale est calculée par la tour de l'horloge, en additionnant la magie de tous les personnages présents dans les bâtiments.
 
@@ -179,9 +179,9 @@ Au lancement, le joueur choisit la difficulté : 1 pour facile, 2 pour moyen, 3 
 
 | Difficulté | Magie totale pour gagner |
 | --- | --- |
-| Facile | plus de 1100 |
-| Moyen | plus de 1250 |
-| Difficile | plus de 1350 |
+| Facile | plus de 1040|
+| Moyen | plus de 1070 |
+| Difficile | plus de 1105 |
 
 Le seuil de défaite (moins de 700) est le même pour les trois. La magie totale et ces seuils sont affichés pendant la partie.
 
@@ -232,7 +232,7 @@ Valeurs lues dans le code au moment de la rédaction ; elles se règlent pendant
 | Poids du rang dans le niveau | 2 | `Werewolf` |
 | Tours avant la fonte d'un bonhomme de neige | 3 | `LivingSnowman` |
 | Chance de salissure par tour | 20 %| `Building` |
-| Seuil de victoire | 1100 (facile), 1250 (moyen), 1350 (difficile) | `Difficulty` |
+| Seuil de victoire | 1040 (facile), 1070 (moyen), 1105 (difficile) | `Difficulty` |
 | Seuil de défaite | 700 | `SantaVillage` |
 
 

@@ -90,7 +90,7 @@ Le choix d'exceptions non vérifiées évite d'écrire `throws` dans toutes les 
 
 ### 9. Équilibrage de la simulation
 
-Le joueur choisit une difficulté au lancement. Seul le seuil de victoire change : plus de 1070 de magie en facile, 1095 en moyen, 1125 en difficile. La défaite est la même pour tous : magie sous 700.
+Le joueur choisit une difficulté au lancement. Seul le seuil de victoire change : plus de 1070 de magie en facile, 1070 en moyen, 1105 en difficile. La défaite est la même pour tous : magie sous 700.
 
 La magie de départ est d'environ 1000 (18 personnages à 50, plus les gains du premier tour). Nous avons réglé les seuils avec des parties où le joueur ne fait rien, avec un modèle de simulation pour estimer un joueur actif, et avec des parties réelles pour vérifier. Les mesures ont conduit à trois réglages :
 - la perte de magie due à la faim est passée de 10 à 5 points par tour ;

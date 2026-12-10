@@ -215,8 +215,7 @@ classDiagram
         -double NOISY_CHANCE$
         -double WEREWOLF_MULTIPLIER$
         -int WITNESS_MAGIC_LOSS$
-        -Random random
-        +trigger(List~Building~ buildings) void
+        +trigger(Building building, Random random) void
         ~ computeDevourChance(Humanoid, Creature) double
     }
     FuneralEncounter ..> Building
@@ -231,13 +230,13 @@ classDiagram
         -int numberOfCharacters
         -List~GameCharacter~ characters
         +toString() String
-        +welcome(GameCharacter c) void
+        +welcomeCharacter(GameCharacter character) void
         +clean() void
-        +canAccept(GameCharacter c) boolean
-        +leave(GameCharacter c) void
+        +canWelcome(GameCharacter character) boolean
+        +removeCharacter(GameCharacter character) void
         +isOpen() boolean
-        +canBeMaintained() boolean
-        +runActivities() void
+        +passTime(Random random) void
+        +runActivities()* void
     }
 
     class Cleanliness {
@@ -253,7 +252,7 @@ classDiagram
     }
 
     class ClockTower {
-        +getTotalMagic() int
+        +getTotalMagic(List~Building~ buildings) int
         +getTime() String
     }
 
@@ -267,7 +266,7 @@ classDiagram
     class CandyShop {
     }
 
-    class Workshop {
+    class WorkShop {
     }
 
     class PostOffice {
@@ -287,6 +286,8 @@ classDiagram
         -int maxQuantity
         +addFood(Food food, int quantity) void
         +takeFood(Food food) boolean
+        +getStock(Food food) int
+        +passTime(Random random) void
     }
 
     Building <|-- SantaHouse
@@ -294,7 +295,7 @@ classDiagram
     Building <|-- Cabin
     Building <|-- Enclosure
     Building <|-- CandyShop
-    Building <|-- Workshop
+    Building <|-- WorkShop
     Building <|-- PostOffice
     Building <|-- MagicSchool
     Building <|-- ToyShop
@@ -305,40 +306,317 @@ classDiagram
 
     class SantaClaus {
         <<singleton>>
-        -INSTANCE$ SantaClaus
+        -santa SantaClaus$
         -SantaClaus()
         +getInstance()$ SantaClaus
         +examine(Building building) void
-        +requestMaintenance(Building building) void
+        +requestCleaning(Building building) void
         +transfer(GameCharacter character, Building from, Building to) void
     }
 
     class SantaVillage {
-        -SantaClaus santaClaus
+        -SantaClaus santa
         -maxArea double
         -maxCapacity int
         -List~Building~ buildings
-        -int winThreshold
-        -int loseThreshold
-        +displayNumberCharacters() void
-        +displayBuildingsCharacters() void
+        -Difficulty difficulty
+        -Colony colony
+        -int NUMBER_OF_TURNS$
+        -int LOSE_THRESHOLD$
+        +passTime(Random random) void
+        +countCharacters() int
+        +getTotalMagic() int
+        +getStatus() GameStatus
+        +displayCharacters() void
+        +displayMagic() void
+        +main(String[] args)$ void
     }
 
     SantaVillage --> SantaClaus
     SantaVillage "1" --> "*" Building
 
     class Main {
-        -MAX_ACTIONS: int
-        +main(String[] args) void
-        +hungerThread() void
-        +cleanlinessThread() void
-        +foodThread() void
-        +soundThread() void
-        +funeralThread() void
-        +userHandler() void
+        +main(String[] args)$ void
     }
 
+    Main ..> SantaVillage
+
 ```
+
+### Compléments : colonie, menu et difficulté
+
+Le diagramme ci-dessus est celui du TD3 (le village). Les diagrammes suivants montrent les classes ajoutées ensuite : la colonie de lycanthropes (TD4), puis le menu, la difficulté et l'état de la partie.
+
+**La colonie de lycanthropes (TD4)** (le même diagramme est dans `Werewolf.md`)
+
+```mermaid
+classDiagram
+
+    class Werewolf {
+        <<final>>
+        -sex Sex
+        -ageCategory Age
+        -strength int
+        -impulsivenessFactor int
+        -dominationsExercised int
+        -dominationsSuffered int
+        -rank char
+        -pack Pack
+        +getSex() Sex
+        +getAgeCategory() Age
+        +getStrength() int
+        +getImpulsivenessFactor() int
+        +getDominationsExercised() int
+        +getDominationsSuffered() int
+        +getRank() char
+        +setRank(char rank) void
+        +getPack() Pack
+        +getLevel() int
+        +getDominationFactor() int
+        +isLone() boolean
+        +isAlpha() boolean
+        +isOmega() boolean
+        +isAlphaFemale() boolean
+        +canHowl() boolean
+        +canHear() boolean
+        +howl(HowlType type) Howl
+        +listen(Howl howl) boolean
+        +canTryToDominate(Werewolf target) boolean
+        +dominate(Werewolf target) boolean
+        +lowerRank() void
+        +joinPack(Pack pack) void
+        +leavePack() void
+        +clearPack() void
+        +resetDominations() void
+        +getLeaveChance() double
+        +goHuman(Random random) boolean
+        +grow() void
+        +getSummary() String
+        +toString() String
+    }
+
+    class Creature {
+        <<sealed_abstract>>
+    }
+
+    class Howl {
+        -type HowlType
+        -emitter Werewolf
+        +getType() HowlType
+        +getEmitter() Werewolf
+        +getSummary() String
+    }
+
+    class HowlExchange {
+        +packAnswers(Howl howl, Collection~Werewolf~ packMembers, Random random) List~Howl~
+        +outsideAnswers(Howl howl, Collection~Werewolf~ listeners, Random random) List~Howl~
+    }
+
+    class Pack {
+        <<final>>
+        -location String
+        -members List~Werewolf~
+        -alphaCouple Couple
+        +getLocation() String
+        +getMembers() List~Werewolf~
+        +getLeadingCouple() Couple
+        +getAlphaMale() Werewolf
+        +getAlphaFemale() Werewolf
+        +setRank(Werewolf wolf, char rank) void
+        +declareOmega(Werewolf wolf) void
+        +buildHierarchy(List~Werewolf~ wolves) void
+        -sortByStrength(List~Werewolf~ wolves) void$
+        +addMember(Werewolf wolf) void
+        +removeMember(Werewolf wolf) void
+        +formCouple(Werewolf newAlphaMale) void
+        +reproduce(Random random) List~Werewolf~
+        +decreaseRanks() void
+        +ranking() String
+        +toStringMembers() String
+        +toString() String
+    }
+
+    class Couple {
+        -male Werewolf
+        -female Werewolf
+        +getMale() Werewolf
+        +getFemale() Werewolf
+        +includes(Werewolf werewolf) boolean
+        +haveBabies(Random random) List~Werewolf~
+        +getSummary() String
+    }
+
+    class Colony {
+        -enclosure Enclosure
+        -packs List~Pack~
+        -howlExchange HowlExchange
+        -turn int
+        +addPack(Pack pack) void
+        +getPacks() List~Pack~
+        +iterator() Iterator~Pack~
+        +isBreedingSeason() boolean
+        +getWerewolves() List~Werewolf~
+        +getSolitaries() List~Werewolf~
+        +getSummary() String
+        +passTime(Random random) void
+        +emitHowl(Howl howl, Random random) List~Howl~
+        ~foundNewPack() void
+        ~breed(Random random) void
+        ~evolveHierarchies(Random random) void
+        ~ageWerewolves(Random random) void
+        ~exchangeHowls(Random random) void
+        ~transformWerewolves(Random random) void
+        -tryToDominate(Pack pack, Werewolf aggressor, Werewolf target, Random random) void
+        -aggressorWins(Pack pack, Werewolf aggressor, Werewolf target, boolean targetWasAlphaMale) void
+        -aggressorLoses(Pack pack, Werewolf aggressor, Werewolf target, boolean targetWasAlphaMale, Random random) void
+        -makeOmegasLeave(Pack pack, Random random) void
+        -repairAlphaCouples() void
+        -removeEmptyPacks() void
+        -pickOne(List~T~ elements, Random random)$ T
+    }
+
+    class Iterable {
+        <<interface>>
+        +iterator() Iterator
+    }
+
+    class Age {
+        <<enumeration>>
+        YOUNG
+        ADULT
+        OLD
+        +next() Age
+    }
+
+    class Sex {
+        <<enumeration>>
+        MALE
+        FEMALE
+    }
+
+    class HowlType {
+        <<enumeration>>
+        PACK
+        DOMINATION
+        SUBMISSION
+        AGGRESSIVENESS
+    }
+
+    Creature <|-- Werewolf
+    Iterable <|.. Colony
+    Werewolf --> Age
+    Werewolf --> Sex
+    Werewolf ..> Howl : emet
+    Howl --> HowlType
+    Howl --> Werewolf : emetteur
+    HowlExchange ..> Howl : reponses
+    Pack "0..1" o-- "0..*" Werewolf : membres
+    Pack "1" o-- "0..1" Couple : couple alpha
+    Couple "0..1" o-- "2" Werewolf : male, femelle
+    Colony "1" o-- "0..*" Pack
+    Colony --> HowlExchange
+    Colony --> Enclosure
+    Colony ..> Werewolf : solitaires
+
+```
+
+**Le menu (paquet `command`), le patron Commande**
+
+```mermaid
+classDiagram
+    class Command {
+        <<interface>>
+        +execute() void
+        +getLabel() String
+    }
+
+    class Menu {
+        -List~Command~ commands
+        -ConsoleReader reader
+        +run(int maxActions) void
+    }
+
+    class ConsoleReader {
+        -Scanner scanner
+        +readInt(String prompt) int
+        +chooseBuilding(SantaVillage village, String prompt) Building
+        +chooseBuilding(List~Building~ buildings, String prompt) Building
+    }
+
+    class ExamineBuildingCommand {
+        -SantaClaus santa
+        -SantaVillage village
+        -ConsoleReader reader
+    }
+
+    class CleanBuildingCommand {
+        -SantaClaus santa
+        -SantaVillage village
+        -ConsoleReader reader
+    }
+
+    class TransferCharacterCommand {
+        -SantaClaus santa
+        -SantaVillage village
+        -ConsoleReader reader
+    }
+
+    class ViewColonyCommand {
+        -SantaVillage village
+    }
+
+    Command <|.. ExamineBuildingCommand
+    Command <|.. CleanBuildingCommand
+    Command <|.. TransferCharacterCommand
+    Command <|.. ViewColonyCommand
+    Menu "1" --> "*" Command : commands
+    Menu --> ConsoleReader
+    ExamineBuildingCommand --> ConsoleReader
+    CleanBuildingCommand --> ConsoleReader
+    TransferCharacterCommand --> ConsoleReader
+    ExamineBuildingCommand --> SantaClaus
+    CleanBuildingCommand --> SantaClaus
+    TransferCharacterCommand --> SantaClaus
+    ExamineBuildingCommand --> SantaVillage
+    CleanBuildingCommand --> SantaVillage
+    TransferCharacterCommand --> SantaVillage
+    ViewColonyCommand --> SantaVillage
+```
+
+**La difficulté et l'état de la partie**
+
+```mermaid
+classDiagram
+    class SantaVillage {
+        -Difficulty difficulty
+        -Colony colony
+        +setDifficulty(Difficulty difficulty) void
+        +getStatus() GameStatus
+        +passTime(Random random) void
+    }
+
+    class Difficulty {
+        <<enumeration>>
+        EASY
+        MEDIUM
+        HARD
+        -String label
+        -int winThreshold
+        +getWinThreshold() int
+        +fromChoice(int choice)$ Difficulty
+    }
+
+    class GameStatus {
+        <<enumeration>>
+        IN_PROGRESS
+        WON
+        LOST
+    }
+
+    SantaVillage --> Difficulty
+    SantaVillage ..> GameStatus : getStatus
+```
+
 
 
 ## 5. Modèles de conception
