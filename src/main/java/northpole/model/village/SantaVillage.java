@@ -228,3 +228,71 @@ public class SantaVillage {
         closedEnclosure.welcomeCharacter(new Reindeer("Comet", 'F', 6));
 
         // Les loups-garous vivent dans l'enclos ouvert, où la colonie se forme.
+        openEnclosure.welcomeCharacter(new Werewolf("Robert Pattinson", 'M', 30));
+        openEnclosure.welcomeCharacter(new Werewolf("Isabelle Adjani", 'F', 25, 55, 10));
+        openEnclosure.welcomeCharacter(new Werewolf("Robert De Niro", 'M', 30, 65, 10));
+        openEnclosure.welcomeCharacter(new Werewolf("Florence Pugh", 'F', 22, 45, 10));
+        openEnclosure.welcomeCharacter(new Werewolf("Al Pacino", 'M', 28, 60, 10));
+        village.setColony(new Colony(openEnclosure));
+
+        return village;
+    }
+
+    /**
+     * Sets the difficulty, which gives the win threshold.
+     *
+     * @param difficulty the difficulty chosen by the player
+     */
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
+    }
+
+    /**
+     * Starts the game: asks for the difficulty, then plays the turns.
+     *
+     * @param args not used
+     */
+    public static void main(String[] args) {
+
+        SantaVillage village = createVillage();
+        ConsoleReader reader = new ConsoleReader();
+
+        // Le joueur choisit la difficulté.
+        System.out.println("Difficulté : 1. Facile  2. Moyen  3. Difficile");
+        int choice = reader.readInt("Votre choix ? ");
+        village.setDifficulty(Difficulty.fromChoice(choice));
+        SantaClaus santa = village.getSantaClaus();
+
+        // Les actions du menu : une commande par action.
+        ExamineBuildingCommand examine = new ExamineBuildingCommand(santa, village, reader);
+        CleanBuildingCommand clean = new CleanBuildingCommand(santa, village, reader);
+        TransferCharacterCommand transfer = new TransferCharacterCommand(santa, village, reader);
+        ViewColonyCommand viewColony = new ViewColonyCommand(village);
+        Menu menu = new Menu(List.of(examine, clean, transfer, viewColony), reader);
+
+        Random random = new Random();
+
+        // On joue au plus NUMBER_OF_TURNS tours, et on s'arrête dès la victoire ou la défaite.
+        GameStatus status = GameStatus.IN_PROGRESS;
+        for (int i = 0; i < NUMBER_OF_TURNS && status == GameStatus.IN_PROGRESS; i++) {
+            System.out.println("--- Tour " + (i + 1) + " sur " + NUMBER_OF_TURNS + " ---");
+            // Le temps passe, puis on affiche le village et la colonie.
+            village.passTime(random);
+            village.displayCharacters();
+            System.out.println("--- Colonie de lycanthropes ---");
+            viewColony.execute();
+            village.displayMagic();
+            // Le joueur a 3 actions par tour.
+            menu.run(3);
+            status = village.getStatus();
+        }
+
+        if (status == GameStatus.WON) {
+            System.out.println("Victoire ! La magie de Noël est assez forte : le Père Noël lance la tournée !");
+        } else if (status == GameStatus.LOST) {
+            System.out.println("Défaite... la magie de Noël est trop faible, la tournée est annulée.");
+        } else {
+            System.out.println("Fin des " + NUMBER_OF_TURNS + " tours : la magie n'a pas suffi pour lancer la tournée.");
+        }
+    }
+}
