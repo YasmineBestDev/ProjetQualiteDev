@@ -52,6 +52,6 @@ public class Howl {
      * @return the text, for example "gabouCri : hurlement de meute"
      */
     public String getSummary() {
-        return Colors.YELLOW + emitter.getName() + Colors.RESET + " : " + type.getLabel();
+        return emitter.getName() + " : " + type.getLabel();
     }
 }
