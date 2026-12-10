@@ -1,6 +1,7 @@
 package northpole.model.howl;
 
 import northpole.model.character.Werewolf;
+import northpole.model.colors.*;
 
 /**
  * A howl emitted by a lycanthrope.
@@ -29,6 +30,6 @@ public class Howl {
     }
 
     public String getSummary() {
-        return emitter.getName() + " : " + type.getLabel();
+        return Colors.YELLOW + emitter.getName() + Colors.RESET + " : " + type.getLabel();
     }
 }

@@ -12,6 +12,7 @@ import northpole.model.howl.Howl;
 import northpole.model.howl.HowlExchange;
 import northpole.model.howl.HowlType;
 import northpole.model.pack.Pack;
+import northpole.model.colors.*;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -141,7 +142,7 @@ public class Colony implements Iterable<Pack> {
         Pack pack = new Pack(PACK_LOCATION);
         pack.buildHierarchy(solitaries);
         packs.add(pack);
-        System.out.println("Une nouvelle meute se forme : " + pack);
+        System.out.println(Colors.YELLOW + "Une nouvelle meute se forme : " + Colors.RESET + pack);
     }
 
     /** True if the list contains at least one adult of this sex. */
@@ -178,7 +179,7 @@ public class Colony implements Iterable<Pack> {
             }
         }
         if (born > 0) {
-            System.out.println(born + " bébé(s) naissent dans la meute de " + pack.getLocation());
+            System.out.println(Colors.YELLOW + born + " bébé(s) naissent dans la meute de " + pack.getLocation() + Colors.RESET);
         }
     }
 
@@ -228,7 +229,7 @@ public class Colony implements Iterable<Pack> {
     }
 
     private void aggressorWins(Pack pack, Werewolf aggressor, Werewolf target, boolean targetWasAlphaMale) {
-        System.out.println(aggressor.getName() + " domine " + target.getName());
+        System.out.println(Colors.YELLOW + aggressor.getName() + " domine " + target.getName() + Colors.RESET);
         if (!targetWasAlphaMale) {
             return;
         }
@@ -237,7 +238,7 @@ public class Colony implements Iterable<Pack> {
         }
         // Le mâle α a été battu donc l'agresseur devient le nouveau mâle α
         pack.formCouple(aggressor);
-        System.out.println("Nouveau " + pack.getLeadingCouple().getSummary());
+        System.out.println(Colors.YELLOW + "Nouveau " + pack.getLeadingCouple().getSummary() + Colors.RESET);
     }
 
     private void aggressorLoses(Pack pack, Werewolf aggressor, Werewolf target,
@@ -248,7 +249,7 @@ public class Colony implements Iterable<Pack> {
         }
         // Un challenger battu par le mâle α peut quitter la meute
         if (random.nextDouble() < CHALLENGER_LEAVE_CHANCE) {
-            System.out.println(aggressor.getName() + " quitte la meute et devient solitaire");
+            System.out.println(Colors.YELLOW + aggressor.getName() + " quitte la meute et devient solitaire" + Colors.RESET);
             pack.removeMember(aggressor);
         }
     }
@@ -257,7 +258,7 @@ public class Colony implements Iterable<Pack> {
         for (Werewolf member : new ArrayList<>(pack.getMembers())) {
             if (member.isOmega()) {
                 if (random.nextDouble() < OMEGA_LEAVE_CHANCE) {
-                    System.out.println(member.getName() + " (ω) quitte la meute et devient solitaire");
+                    System.out.println(Colors.YELLOW + member.getName() + " (ω) quitte la meute et devient solitaire" + Colors.RESET);
                     pack.removeMember(member);
                 }
             }
@@ -270,7 +271,7 @@ public class Colony implements Iterable<Pack> {
         for (Werewolf werewolf : getWerewolves()) {
             if (random.nextDouble() < AGING_CHANCE) {
                 werewolf.grow();
-                System.out.println(werewolf.getName() + " vieillit");
+                System.out.println(Colors.YELLOW + werewolf.getName() + " vieillit" + Colors.RESET);
             }
         }
     }
@@ -346,9 +347,9 @@ public class Colony implements Iterable<Pack> {
         // goHuman() décide si le loup part pour de bon, selon son niveau
         if (werewolf.goHuman(random)) {
             enclosure.removeCharacter(werewolf);
-            System.out.println(werewolf.getName() + " se transforme en humain et quitte l'enclos");
+            System.out.println(Colors.YELLOW + werewolf.getName() + " se transforme en humain et quitte l'enclos" + Colors.RESET);
         } else {
-            System.out.println(werewolf.getName() + " se transforme en humain mais reste parmi les siens");
+            System.out.println(Colors.YELLOW + werewolf.getName() + " se transforme en humain mais reste parmi les siens" + Colors.RESET);
         }
     }
 
@@ -373,7 +374,7 @@ public class Colony implements Iterable<Pack> {
             return;
         }
         pack.formCouple(strongestMale);
-        System.out.println("Nouveau " + pack.getLeadingCouple().getSummary());
+        System.out.println(Colors.YELLOW + "Nouveau " + pack.getLeadingCouple().getSummary() + Colors.RESET);
     }
 
     private Werewolf findStrongestAdultMale(Pack pack) {

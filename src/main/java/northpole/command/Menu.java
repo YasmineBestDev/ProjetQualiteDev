@@ -1,6 +1,7 @@
 package northpole.command;
 
 import java.util.List;
+import northpole.model.colors.*;
 
 
 /**
@@ -24,12 +25,12 @@ public class Menu {
     public void run(int maxActions) {
         int actions = 0;
         while (actions < maxActions) {
-            System.out.println("Actions restantes : " + (maxActions - actions));
+            System.out.println(Colors.YELLOW + "Actions restantes : " + (maxActions - actions) + Colors.RESET);
             for (int i = 0; i < commands.size(); i++) {
-                System.out.println((i + 1) + ". " + commands.get(i).getLabel());
+                System.out.println(Colors.RED + (i + 1) + ". " + Colors.RESET + commands.get(i).getLabel());
 
             }
-            System.out.println("0. Terminer le tour");
+            System.out.println(Colors.RED + "0." + Colors.RESET + " Terminer le tour");
             int choice = reader.readInt("> ");
             if (choice == 0) {
                 return;

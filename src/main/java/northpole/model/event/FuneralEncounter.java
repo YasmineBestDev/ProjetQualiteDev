@@ -8,6 +8,7 @@ import northpole.model.character.GameCharacter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import northpole.model.colors.*;
 
 /**
  * Funeral encounters, in which creatures devour humanoids.
@@ -90,7 +91,7 @@ public class FuneralEncounter {
         for (Humanoid victim : devoured) {
             building.removeCharacter(victim);
             humanoids.remove(victim);
-            System.out.println(creature.getName() + " a dévoré " + victim.getName() + " !");
+            System.out.println(Colors.YELLOW + creature.getName() + " a dévoré " + victim.getName() + " !" + Colors.RESET);
         }
 
         if (!devoured.isEmpty()) {

@@ -3,6 +3,7 @@ package northpole.model.pack;
 import northpole.model.character.Age;
 import northpole.model.character.Sex;
 import northpole.model.character.Werewolf;
+import northpole.model.colors.Colors;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -344,6 +345,6 @@ public final class Pack {
         if (alphaCouple != null) {
             couple = alphaCouple.getSummary();
         }
-        return "Meute [lieu : " + location + ", effectif : " + members.size() + ", couple α : " + couple + "]";
+        return Colors.PURPLE + "Meute [lieu : " + location + ", effectif : " + members.size() + ", couple α : " + couple + "]" + Colors.RESET;
     }
 }
