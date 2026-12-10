@@ -201,8 +201,8 @@ public class Colony implements Iterable<Pack> {
             return;
         }
         // On tire deux loups au hasard : un agresseur et une cible
-        Werewolf aggressor = members.get(random.nextInt(members.size()));
-        Werewolf target = members.get(random.nextInt(members.size()));
+        Werewolf aggressor = pickOne(members, random);
+        Werewolf target = pickOne(members, random);
 
         tryToDominate(pack, aggressor, target, random);
         pack.decreaseRanks();
@@ -294,7 +294,7 @@ public class Colony implements Iterable<Pack> {
             return;
         }
         // Un loup au hasard hurle, avec un type de hurlement au hasard
-        Werewolf emitter = howlers.get(random.nextInt(howlers.size()));
+        Werewolf emitter = pickOne(howlers, random);
         Howl howl = emitter.howl(chooseHowlType(random));
 
         System.out.println(howl.getSummary());
@@ -407,5 +407,9 @@ public class Colony implements Iterable<Pack> {
             }
         }
         packs.removeAll(emptyPacks);
+    }
+    /** Picks one element at random in a list: it works for a list of any type. */
+    private static <T> T pickOne(List<T> elements, Random random) {
+        return elements.get(random.nextInt(elements.size()));
     }
 }
