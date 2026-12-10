@@ -36,7 +36,7 @@ public class Colony implements Iterable<Pack> {
     public static final double TRANSFORM_CHANCE = 0.02;
     public static final double CHALLENGER_LEAVE_CHANCE = 0.3;
     public static final double OMEGA_LEAVE_CHANCE = 0.1;
-
+    public static final double PACK_HOWL_CHANCE = 0.5;
     private static final String PACK_LOCATION = "l'enclos";
 
     private final Enclosure enclosure;
@@ -130,6 +130,10 @@ public class Colony implements Iterable<Pack> {
     // ---------- Action 1 : fonder une meute ----------
 
     void foundNewPack() {
+        // Une seule meute à un endroit donné
+        if (!packs.isEmpty()) {
+            return;
+        }
         List<Werewolf> solitaries = getSolitaries();
         // Il faut un mâle adulte ET une femelle adulte parmi les solitaires
         if (!hasAdult(solitaries, Sex.MALE)) {
@@ -212,6 +216,10 @@ public class Colony implements Iterable<Pack> {
         }
         //  pas soi-même, pas la femelle α, pas une cible trop forte
         if (!aggressor.canTryToDominate(target)) {
+            return;
+        }
+        // Deux loups du même rang : échanger leurs rangs ne changerait rien
+        if (aggressor.getRank() == target.getRank()) {
             return;
         }
         // Seul un mâle peut attaquer le mâle α
@@ -306,10 +314,13 @@ public class Colony implements Iterable<Pack> {
         return howlers;
     }
 
-    /** A random type among the types of howl. */
+    /** A spontaneous howl is a pack howl or a domination howl: the other types are only answers. */
     private HowlType chooseHowlType(Random random) {
-        HowlType[] types = HowlType.values();
-        return types[random.nextInt(types.length)];
+        // La soumission et l'agressivité n'existent que comme réponses à une domination
+        if (random.nextDouble() < PACK_HOWL_CHANCE) {
+            return HowlType.PACK;
+        }
+        return HowlType.DOMINATION;
     }
 
     /** The answers to a howl: first from the pack of the emitter, then from the other packs. */
