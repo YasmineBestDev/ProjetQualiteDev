@@ -1,13 +1,11 @@
 # Manuel du village du Père Noël et de la colonie de lycanthropes
 
-*Projet Qualité de développement : TD4-2 (village du Père Noël) et TD4 (colonie de lycanthropes). Les noms entre parenthèses sont ceux des classes Java.*
-
 ## 1. Le jeu en bref
 
 Tu diriges le Père Noël (`SantaClaus`, unique) dans son village (`SantaVillage`). Le village contient des bâtiments, et chaque bâtiment contient des personnages. Le temps passe tout seul : les personnages ont faim et se fatiguent, les bâtiments se salissent, des événements aléatoires arrivent. À chaque intervalle de temps, le joueur n'a qu'un nombre limité d'actions.
 
-- **Victoire** : le niveau total de magie de Noël du village dépasse un seuil. La tournée du Père Noël est alors lancée.
-- **Défaite** : ce niveau total devient trop faible.
+- **Victoire** : le niveau total de magie de Noël du village dépasse un seuil qui dépend de la difficulté choisie au lancement : 1100 en facile, 1250 en moyen, 1350 en difficile. La tournée du Père Noël est alors lancée.
+- **Défaite** : ce niveau total tombe sous 700, quelle que soit la difficulté.
 - La magie totale est calculée par la tour de l'horloge, en additionnant la magie de tous les personnages présents dans les bâtiments.
 
 ## 2. Les personnages
@@ -135,8 +133,8 @@ Tous les rangs n'ont pas à être occupés : une meute peut n'avoir que des α, 
 
 ### 5.5 La reproduction
 
-- Seul le couple α se reproduit, et seulement pendant la **saison des amours** : les 3 premiers tours de chaque année de 10 tours. À chaque tour de saison, une meute a une chance sur deux d'avoir une portée.
-- Une portée compte de **1 à 7** petits, de sexe aléatoire, âgés de 1 an, de force comprise entre 10 et 30, nommés Bebe 1, Bebe 2, etc.
+- Seul le couple α se reproduit, et seulement pendant la **saison des amours** : les 3 premiers tours de chaque année de 10 tours. À chaque tour de saison, une meute a une chance sur quatre d'avoir une portée, à condition de compter moins de 12 loups : au-delà, elle n'a plus de nouvelles naissances.
+- Une portée compte de **1 à 7** petits, de sexe aléatoire, âgés de 1 an, de force comprise entre 10 et 30, nommés Bebe A, Bebe B, etc.
 - Les petits ont le rang γ, ou β si la meute n'a pas encore de β. Ils sont aussi accueillis dans l'enclos ; si l'enclos est plein, le petit est refusé et retiré de la meute.
 
 ### 5.6 Les hurlements
@@ -165,7 +163,7 @@ Sinon, le loup reste parmi les siens. Le départ d'un α peut bouleverser la meu
 Une colonie regroupe les meutes d'un même enclos. À chaque tour, dans cet ordre :
 
 1. **Fonder une meute** si les solitaires comptent un mâle adulte et une femelle adulte.
-2. **Naissances**, pendant la saison des amours seulement.
+2. **Naissances**, pendant la saison des amours seulement, et seulement dans les meutes de moins de 12 loups.
 3. **Évolution de la hiérarchie** : dans chaque meute, un loup tiré au hasard tente de dominer un autre ; les rangs descendent naturellement ; les ω peuvent partir.
 4. **Vieillissement** : chaque loup a 5 % de chances de grandir d'une catégorie.
 5. **Hurlements.**
@@ -175,7 +173,19 @@ Ensuite, la colonie reforme les couples α incomplets et supprime les meutes vid
 
 ## 6. Jouer
 
-### 6.1 Les actions du Père Noël
+### 6.1 La difficulté
+
+Au lancement, le joueur choisit la difficulté : 1 pour facile, 2 pour moyen, 3 pour difficile (tout autre choix donne moyen). Elle ne change que la magie de Noël nécessaire pour gagner :
+
+| Difficulté | Magie totale pour gagner |
+| --- | --- |
+| Facile | plus de 1100 |
+| Moyen | plus de 1250 |
+| Difficile | plus de 1350 |
+
+Le seuil de défaite (moins de 700) est le même pour les trois. La magie totale et ces seuils sont affichés pendant la partie.
+
+### 6.2 Les actions du Père Noël
 
 Le joueur choisit dans un menu, avec un nombre d'actions limité à chaque intervalle de temps :
 
@@ -183,7 +193,7 @@ Le joueur choisit dans un menu, avec un nombre d'actions limité à chaque inter
 2. **Demander l'entretien d'un bâtiment** : possible seulement s'il est sale et vide.
 3. **Transférer un personnage** d'un bâtiment à un autre : refusé si le bâtiment d'arrivée est plein ou n'accepte pas ce personnage (voir la section 4).
 
-### 6.2 Ce que la simulation fait toute seule
+### 6.3 Ce que la simulation fait toute seule
 
 - Elle affame et fatigue des personnages au hasard.
 - Elle salit des bâtiments au hasard.
@@ -192,9 +202,9 @@ Le joueur choisit dans un menu, avec un nombre d'actions limité à chaque inter
 - Elle déclenche des rencontres funèbres.
 - Elle fait vivre la colonie de loups-garous (section 5.8).
 
-### 6.3 Conseils, déduits des règles
+### 6.4 Conseils,
 
-- Garde les loups-garous en enclos : ils croisent les humanoïdes à la confiserie, à l'école de magie et à l'aire de jeux, et les rencontres funèbres touchent surtout les humanoïdes qui se reposent.
+- Garde les loups-garous en enclos : ils croisent les humanoïdes à la confiserie, à l'école de magie et à l'aire de jeux.
 - Place les bonshommes de neige dans un bâtiment ouvert (aire de jeux ou enclos ouvert) : en bâtiment fermé, ils fondent en 3 tours.
 - Nettoie les bâtiments sales dès qu'ils sont vides, car l'entretien est impossible tant que quelqu'un s'y trouve.
 - Fais passer les personnages affamés par la confiserie, et fais travailler ou jouer les autres : chaque activité rapporte de la magie de Noël.
@@ -207,7 +217,8 @@ Valeurs lues dans le code au moment de la rédaction ; elles se règlent pendant
 | --- | --- | --- |
 | Durée d'une année | 10 tours | `Colony` |
 | Durée de la saison des amours | 3 tours | `Colony` |
-| Chance de portée par tour de saison | 50 % | `Colony` |
+| Chance de portée par tour de saison | 25 % | `Colony` |
+| Taille de meute au-delà de laquelle il n'y a plus de naissances | 12 loups | `Colony` |
 | Chance de vieillir | 5 % | `Colony` |
 | Chance de hurlement | 40 % | `Colony` |
 | Chance de transformation en humain | 2 % | `Colony` |
@@ -221,5 +232,7 @@ Valeurs lues dans le code au moment de la rédaction ; elles se règlent pendant
 | Poids du rang dans le niveau | 2 | `Werewolf` |
 | Tours avant la fonte d'un bonhomme de neige | 3 | `LivingSnowman` |
 | Chance de salissure par tour | 20 %| `Building` |
+| Seuil de victoire | 1100 (facile), 1250 (moyen), 1350 (difficile) | `Difficulty` |
+| Seuil de défaite | 700 | `SantaVillage` |
 
 
